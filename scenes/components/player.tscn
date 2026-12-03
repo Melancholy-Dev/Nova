@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bvlrrlfax8cvn"]
+
+[ext_resource type="Script" uid="uid://bdqwuc1gog3v6" path="res://scripts/components/player.gd" id="1_6mmc7"]
+[ext_resource type="Script" uid="uid://dhcuhufmlu1ao" path="res://scripts/components/movement_component.gd" id="2_h3cwf"]
+[ext_resource type="Texture2D" uid="uid://cqae37iqx17hw" path="res://assets/characters/nova.png" id="2_sjsxr"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h3cwf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_sjsxr")
+}],
+"loop": 1,
+"name": &"down",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_sykla"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g8nj8"]
+radius = 0.71875
+height = 3.3152542
+
+[node name="Player" type="CharacterBody3D" unique_id=482957940 node_paths=PackedStringArray("mc")]
+script = ExtResource("1_6mmc7")
+mc = NodePath("Components/MovementComponent")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=555946725]
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_h3cwf")
+animation = &"down"
+autoplay = "down"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1350030430]
+visible = false
+mesh = SubResource("CapsuleMesh_sykla")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=884472198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.001, 0)
+shape = SubResource("CapsuleShape3D_g8nj8")
+
+[node name="Components" type="Node" parent="." unique_id=2005209774]
+
+[node name="MovementComponent" type="Node" parent="Components" unique_id=1106244511 node_paths=PackedStringArray("p")]
+script = ExtResource("2_h3cwf")
+p = NodePath("../..")

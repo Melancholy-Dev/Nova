@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dshpftrer3k5t"]
+
+[ext_resource type="Shader" uid="uid://flofkj6tr0ys" path="res://resources/shaders/screen_pixelation.gdshader" id="1_bm083"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3o6ig"]
+render_priority = -1
+shader = ExtResource("1_bm083")
+shader_parameter/pixel_size = 3.0
+shader_parameter/effect_mix = 0.999999977648
+
+[sub_resource type="QuadMesh" id="QuadMesh_edha8"]
+size = Vector2(4, 2.4)
+
+[node name="PixelArtPostProcess" type="MeshInstance3D" unique_id=1995416460]
+material_override = SubResource("ShaderMaterial_3o6ig")
+mesh = SubResource("QuadMesh_edha8")

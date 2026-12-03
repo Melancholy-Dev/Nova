@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://buqpmjgw2mjky"]
 
 [ext_resource type="Script" uid="uid://bdqwuc1gog3v6" path="res://scripts/components/player.gd" id="1_uwrxv"]
-[ext_resource type="PackedScene" uid="uid://br7tuvmwwg2cf" path="res://assets/models/glb/chair.glb" id="2_yqjtg"]
+[ext_resource type="PackedScene" path="res://scenes/components/pixel_art_post_process.tscn" id="2_r7wc8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8cj0n"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -18,9 +18,6 @@ glow_enabled = true
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_7e6ji"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_15yr6"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_yqjtg"]
-size = Vector3(1.5526733, 1, 2.0002441)
 
 [node name="Game" type="Node3D" unique_id=1817819819]
 
@@ -53,22 +50,5 @@ transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90
 
 [node name="Objects" type="Node3D" parent="." unique_id=1327514387]
 
-[node name="Chair1" type="StaticBody3D" parent="Objects" unique_id=907120481]
-
-[node name="Chair" parent="Objects/Chair1" unique_id=786190592 instance=ExtResource("2_yqjtg")]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Chair1" unique_id=1150295951]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27633667, 0.5592316, 0.00061035156)
-shape = SubResource("BoxShape3D_yqjtg")
-
-[node name="Chair2" type="StaticBody3D" parent="Objects" unique_id=1114519756]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1, 0, 0)
-
-[node name="Chair" parent="Objects/Chair2" unique_id=1340997077 instance=ExtResource("2_yqjtg")]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Chair2" unique_id=1983641911]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27633667, 0.5592316, 0.00061035156)
-shape = SubResource("BoxShape3D_yqjtg")
-
-[editable path="Objects/Chair1/Chair"]
-[editable path="Objects/Chair2/Chair"]
+[node name="PixelArtPostProcess" parent="Camera3D" instance=ExtResource("2_r7wc8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
