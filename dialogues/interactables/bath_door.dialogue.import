@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://buvegpwr3g70b"
+path="res://.godot/imported/bath_door.dialogue-abaa4c039e1d5fc3c04fd1a41d794daf.tres"
+
+[deps]
+
+source_file="res://dialogues/interactables/bath_door.dialogue"
+dest_files=["res://.godot/imported/bath_door.dialogue-abaa4c039e1d5fc3c04fd1a41d794daf.tres"]
+
+[params]
+
+defaults=true
