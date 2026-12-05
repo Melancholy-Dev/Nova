@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://do65xhtlvc5gt"
+path="res://.godot/imported/closet.dialogue-11623a766c142d7b42b28733a06d6b66.tres"
+
+[deps]
+
+source_file="res://dialogues/interactables/closet.dialogue"
+dest_files=["res://.godot/imported/closet.dialogue-11623a766c142d7b42b28733a06d6b66.tres"]
+
+[params]
+
+defaults=true

@@ -137,7 +137,7 @@ interact={
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://dialogues/interactables/bath_door.dialogue", "res://dialogues/interactables/table_day.dialogue", "res://dialogues/interactables/exit_door_1.dialogue", "res://dialogues/interactables/bed_1.dialogue", "res://dialogues/interactables/closet_1.dialogue")
+locale/translations_pot_files=PackedStringArray("res://dialogues/interactables/bath_door.dialogue", "res://dialogues/interactables/table_day.dialogue", "res://dialogues/interactables/bed.dialogue", "res://dialogues/interactables/closet.dialogue", "res://dialogues/interactables/exit_door.dialogue", "res://dialogues/interactables/box.dialogue")
 
 [physics]
 
