@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bdqwuc1gog3v6" path="res://scripts/components/player.gd" id="1_6mmc7"]
 [ext_resource type="Script" uid="uid://dhcuhufmlu1ao" path="res://scripts/components/movement_component.gd" id="2_h3cwf"]
-[ext_resource type="Texture2D" uid="uid://cqae37iqx17hw" path="res://assets/characters/nova.png" id="2_sjsxr"]
+[ext_resource type="Texture2D" uid="uid://cqae37iqx17hw" path="res://assets/characters/player.png" id="2_sjsxr"]
 [ext_resource type="Script" uid="uid://cm33r4yelcbd4" path="res://scripts/components/interact_component.gd" id="4_acvb7"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_h3cwf"]
@@ -26,7 +26,7 @@ height = 3.3152542
 script = ExtResource("1_6mmc7")
 mc = NodePath("Components/MovementComponent")
 
-[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=555946725]
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=555946725 groups=["player_sprite"]]
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_h3cwf")
 animation = &"down"

@@ -6,7 +6,7 @@ class_name SceneManager extends Node
 @export var animation_manager: AnimationManager
 
 # Variables
-var _starting_game := false
+var _start_transition_pending := false
 const HOME_SCENE_PATH := "res://scenes/environments/home.tscn"
 
 
@@ -15,20 +15,23 @@ func _ready() -> void:
 	animation_manager.fade_in_finished.connect(_on_fade_in_finished)
 
 func _on_start_requested() -> void:
-	if _starting_game:
+	if _start_transition_pending:
 		return
-	_starting_game = true
+	_start_transition_pending = true
 	animation_manager.fade_in_start()
 
 func _on_fade_in_finished() -> void:
+	if not _start_transition_pending:
+		return
+	_start_transition_pending = false
+
 	var home_scene := load(HOME_SCENE_PATH) as PackedScene
 	if home_scene == null:
 		push_error("Unable to load the home scene: %s" % HOME_SCENE_PATH)
-		_starting_game = false
 		animation_manager.fade_out_start()
 		return
 	var home := home_scene.instantiate()
-	main_menu.queue_free()
+	main_menu.visible = false
 	home.ready.connect(_on_home_ready)
 	world.add_child(home)
 

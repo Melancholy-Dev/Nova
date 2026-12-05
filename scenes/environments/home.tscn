@@ -12,10 +12,11 @@
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_dl4m8"]
 [ext_resource type="PackedScene" uid="uid://bw0s7wgr0ofe5" path="res://assets/models/glb/bed.glb" id="5_ivb81"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="6_6xcmh"]
-[ext_resource type="Resource" uid="uid://do65xhtlvc5gt" path="res://dialogues/interactables/closet_1.dialogue" id="7_5tq28"]
+[ext_resource type="Script" uid="uid://dbqnh5g428s7l" path="res://scripts/ui/dialogues/closet.gd" id="7_5tq28"]
 [ext_resource type="Resource" uid="uid://dpyvilfl28fcm" path="res://dialogues/interactables/exit_door_1.dialogue" id="7_6nekb"]
 [ext_resource type="PackedScene" uid="uid://djbxout5t5wld" path="res://assets/models/glb/closet.glb" id="7_m6s6s"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="7_rawwk"]
+[ext_resource type="Resource" uid="uid://do65xhtlvc5gt" path="res://dialogues/interactables/closet_1.dialogue" id="8_jwrvq"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="8_rwjdk"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sm4q6"]
@@ -195,8 +196,8 @@ shape = SubResource("BoxShape3D_g1ehn")
 
 [node name="Closet" type="StaticBody3D" parent="Objects" unique_id=1607334864]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -4.5, 0.3, -5.5)
-script = ExtResource("2_rawwk")
-dialogue_resource = ExtResource("7_5tq28")
+script = ExtResource("7_5tq28")
+dialogue_resource = ExtResource("8_jwrvq")
 
 [node name="Closet" parent="Objects/Closet" unique_id=1200496833 instance=ExtResource("7_m6s6s")]
 

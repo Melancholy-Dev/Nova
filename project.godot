@@ -60,6 +60,14 @@ folder_colors={
 
 import/blender/enabled=false
 
+[global_group]
+
+player_sprite=""
+scene_manager=""
+animation_manager=""
+audio_manager=""
+save_manager=""
+
 [input]
 
 ui_left={

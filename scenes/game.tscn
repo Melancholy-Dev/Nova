@@ -76,22 +76,22 @@ _data = {
 
 [node name="Managers" type="Node" parent="." unique_id=1594746143]
 
-[node name="SceneManager" type="Node" parent="Managers" unique_id=2076143890 node_paths=PackedStringArray("main_menu", "world", "animation_manager")]
+[node name="SceneManager" type="Node" parent="Managers" unique_id=2076143890 node_paths=PackedStringArray("main_menu", "world", "animation_manager") groups=["scene_manager"]]
 unique_name_in_owner = true
 script = ExtResource("1_lbhrr")
 main_menu = NodePath("../../UILayers/MainMenu")
 world = NodePath("../../World")
 animation_manager = NodePath("../AnimationManager")
 
-[node name="AnimationManager" type="Node" parent="Managers" unique_id=816020297 node_paths=PackedStringArray("animation_player")]
+[node name="AnimationManager" type="Node" parent="Managers" unique_id=816020297 node_paths=PackedStringArray("animation_player") groups=["animation_manager"]]
 unique_name_in_owner = true
 script = ExtResource("1_yqjtg")
 animation_player = NodePath("../../UILayers/Transitions/AnimationPlayer")
 
-[node name="AudioManager" type="Node" parent="Managers" unique_id=661747349]
+[node name="AudioManager" type="Node" parent="Managers" unique_id=661747349 groups=["audio_manager"]]
 unique_name_in_owner = true
 
-[node name="SaveManager" type="Node" parent="Managers" unique_id=1256637796]
+[node name="SaveManager" type="Node" parent="Managers" unique_id=1256637796 groups=["save_manager"]]
 unique_name_in_owner = true
 
 [node name="World" type="Node3D" parent="." unique_id=1753008184]

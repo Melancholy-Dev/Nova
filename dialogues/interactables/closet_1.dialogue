@@ -1,8 +1,13 @@
 ~ start
+if is_player_changed():
+	...
+	Per quanto io voglia rimanere in casa, [wait=0.2]non posso.
+	Mi sono appena cambiata, non ha senso cambiarsi un'altra volta.
+	=> END
 Qua ci sono i vestiti che devo prendere per uscire.
 Mi cambio?
 - Si
-	*Funzione che cambia la sprite del personaggio, transizione*
+	do change_clothes()
 - Lo farò dopo
 	=> END
 => END
