@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bpdm5r7pfy6me"
+path="res://.godot/imported/box.dialogue-150fcbab81ab2df7fc3cdcf885add604.tres"
+
+[deps]
+
+source_file="res://dialogues/interactables/box.dialogue"
+dest_files=["res://.godot/imported/box.dialogue-150fcbab81ab2df7fc3cdcf885add604.tres"]
+
+[params]
+
+defaults=true

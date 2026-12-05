@@ -19,6 +19,8 @@
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="7_rawwk"]
 [ext_resource type="Resource" uid="uid://do65xhtlvc5gt" path="res://dialogues/interactables/closet.dialogue" id="8_jwrvq"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="8_rwjdk"]
+[ext_resource type="PackedScene" uid="uid://bf0ehamtge3pl" path="res://assets/models/glb/box.glb" id="11_84vnp"]
+[ext_resource type="Resource" uid="uid://bpdm5r7pfy6me" path="res://dialogues/interactables/box.dialogue" id="11_qwpy5"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sm4q6"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -53,6 +55,9 @@ size = Vector3(6.11572, 1.8941422, 3.2770705)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nqso3"]
 size = Vector3(1.2341309, 3.9715576, 4.0082397)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7e6ji"]
+size = Vector3(4.480591, 3.625061, 2.7178993)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wfxgp"]
 size = Vector3(0.5999756, 3.9989014, 2.014038)
@@ -210,6 +215,23 @@ dialogue_resource = ExtResource("8_jwrvq")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Closet" unique_id=2065820823]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8895302, 1.9833374, 0.0055236816)
 shape = SubResource("BoxShape3D_nqso3")
+
+[node name="Boxes" type="StaticBody3D" parent="Objects" unique_id=1954536024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.3, -5.75)
+script = ExtResource("2_rawwk")
+dialogue_resource = ExtResource("11_qwpy5")
+
+[node name="Box1" parent="Objects/Boxes" unique_id=1344382758 instance=ExtResource("11_84vnp")]
+
+[node name="Box2" parent="Objects/Boxes" unique_id=603716940 instance=ExtResource("11_84vnp")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.475541, 0, 0)
+
+[node name="Box3" parent="Objects/Boxes" unique_id=142701121 instance=ExtResource("11_84vnp")]
+transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 1.3231854, 1.47, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Boxes" unique_id=1950593769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2359009, 1.1128235, 0.04458809)
+shape = SubResource("BoxShape3D_7e6ji")
 
 [node name="BathDoor" type="StaticBody3D" parent="Objects" unique_id=1939539382]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 0, 1.3, -7)
