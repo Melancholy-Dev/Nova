@@ -8,12 +8,17 @@
 
 config_version=5
 
+[accessibility]
+
+general/updates_per_second=30
+
 [application]
 
 config/name="Nova"
 config/version="1.0s"
 run/main_scene="uid://dcsnhytbso8t1"
 config/features=PackedStringArray("4.7", "Forward Plus")
+run/max_fps=30
 config/icon="res://icon.svg"
 
 [autoload]
@@ -92,7 +97,7 @@ interact={
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://dialogues/interactables/bath_door.dialogue", "res://dialogues/interactables/table_day.dialogue")
+locale/translations_pot_files=PackedStringArray("res://dialogues/interactables/bath_door.dialogue", "res://dialogues/interactables/table_day.dialogue", "res://dialogues/interactables/exit_door_1.dialogue", "res://dialogues/interactables/bed_1.dialogue", "res://dialogues/interactables/closet_1.dialogue")
 
 [physics]
 

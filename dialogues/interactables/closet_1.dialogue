@@ -1,0 +1,8 @@
+~ start
+Qua ci sono i vestiti che devo prendere per uscire.
+Mi cambio?
+- Si
+	*Funzione che cambia la sprite del personaggio, transizione*
+- Lo farò dopo
+	=> END
+=> END

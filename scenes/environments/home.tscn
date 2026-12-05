@@ -8,8 +8,13 @@
 [ext_resource type="PackedScene" uid="uid://dshpftrer3k5t" path="res://scenes/components/pixel_art_post_process.tscn" id="4_hxpaa"]
 [ext_resource type="Resource" uid="uid://buvegpwr3g70b" path="res://dialogues/interactables/bath_door.dialogue" id="4_rwjdk"]
 [ext_resource type="Shader" uid="uid://flofkj6tr0ys" path="res://resources/shaders/screen_pixelation.gdshader" id="5_6xcmh"]
+[ext_resource type="Resource" uid="uid://dkcunf8w3kg43" path="res://dialogues/interactables/bed_1.dialogue" id="5_52xvx"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_dl4m8"]
+[ext_resource type="PackedScene" uid="uid://bw0s7wgr0ofe5" path="res://assets/models/glb/bed.glb" id="5_ivb81"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="6_6xcmh"]
+[ext_resource type="Resource" uid="uid://do65xhtlvc5gt" path="res://dialogues/interactables/closet_1.dialogue" id="7_5tq28"]
+[ext_resource type="Resource" uid="uid://dpyvilfl28fcm" path="res://dialogues/interactables/exit_door_1.dialogue" id="7_6nekb"]
+[ext_resource type="PackedScene" uid="uid://djbxout5t5wld" path="res://assets/models/glb/closet.glb" id="7_m6s6s"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="7_rawwk"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="8_rwjdk"]
 
@@ -38,8 +43,14 @@ albedo_color = Color(0.40319994, 0.16800001, 0.56, 0.78431374)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7e6ji"]
 albedo_color = Color(0.95, 0.76047504, 0.3515, 0.78431374)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_52xvx"]
+size = Vector3(3.0114555, 1.8941422, 2.9978595)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_g1ehn"]
-size = Vector3(3.009964, 1.8941422, 2.9995966)
+size = Vector3(6.11572, 1.8941422, 3.2770705)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nqso3"]
+size = Vector3(1.2341309, 3.9715576, 4.0082397)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wfxgp"]
 size = Vector3(0.5999756, 3.9989014, 2.014038)
@@ -140,19 +151,19 @@ material = SubResource("StandardMaterial3D_sm4q6")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1768868, 7.630948, 0)
 material = SubResource("StandardMaterial3D_ts7x6")
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Home/Lamp/Lamp" unique_id=296013844]
-transform = Transform3D(1, 0, 0, 0, 1.1924881e-08, 1, 0, -1, 1.1924881e-08, 0, 0.22341776, 0)
-light_color = Color(1, 0.69803923, 0, 1)
+[node name="Bulb" type="CSGSphere3D" parent="Home/Lamp" unique_id=793111514]
+transform = Transform3D(0.68, 0, 0, 0, 1.026, 0, 0, 0, 0.68, 3.1768868, 7.753745, 0)
+material_override = SubResource("StandardMaterial3D_7e6ji")
+radius = 0.20961075
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Home/Lamp" unique_id=296013844]
+transform = Transform3D(1, 0, 0, 0, 1.1924881e-08, 1, 0, -1, 1.1924881e-08, 3.1768868, 7.854366, 0)
+light_color = Color(1, 0.7, 0, 1)
 light_energy = 6.0
 spot_range = 20.0
 spot_attenuation = 0.5
 spot_angle = 100.0
 spot_angle_attenuation = 1e-05
-
-[node name="Bulb" type="CSGSphere3D" parent="Home/Lamp" unique_id=793111514]
-transform = Transform3D(0.68, 0, 0, 0, 1.026, 0, 0, 0, 0.68, 3.1768868, 7.753745, 0)
-material_override = SubResource("StandardMaterial3D_7e6ji")
-radius = 0.20961075
 
 [node name="Player" parent="." unique_id=482957940 instance=ExtResource("1_6wdi7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 4)
@@ -168,8 +179,30 @@ dialogue_resource = ExtResource("3_snym5")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5545833, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Table" unique_id=328631618]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0004196167, 0.003818512, -0.0047039986)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0052576065, 0.003818512, -0.0012352467)
+shape = SubResource("BoxShape3D_52xvx")
+
+[node name="Bed" type="StaticBody3D" parent="Objects" unique_id=1074610146]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.1193075, 1.3, -6.03782)
+script = ExtResource("2_rawwk")
+dialogue_resource = ExtResource("5_52xvx")
+
+[node name="Bed" parent="Objects/Bed" unique_id=1031218654 instance=ExtResource("5_ivb81")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Bed" unique_id=339375721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0480552, 0.003818512, -0.45750523)
 shape = SubResource("BoxShape3D_g1ehn")
+
+[node name="Closet" type="StaticBody3D" parent="Objects" unique_id=1607334864]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -4.5, 0.3, -5.5)
+script = ExtResource("2_rawwk")
+dialogue_resource = ExtResource("7_5tq28")
+
+[node name="Closet" parent="Objects/Closet" unique_id=1200496833 instance=ExtResource("7_m6s6s")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Closet" unique_id=2065820823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8895302, 1.9833374, 0.0055236816)
+shape = SubResource("BoxShape3D_nqso3")
 
 [node name="BathDoor" type="StaticBody3D" parent="Objects" unique_id=1939539382]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 0, 1.3, -7)
@@ -186,6 +219,7 @@ shape = SubResource("BoxShape3D_wfxgp")
 [node name="ExitDoor" type="StaticBody3D" parent="Objects" unique_id=800806996]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 10.128, 1.3, -7)
 script = ExtResource("2_rawwk")
+dialogue_resource = ExtResource("7_6nekb")
 
 [node name="Door" parent="Objects/ExitDoor" unique_id=1284357786 instance=ExtResource("3_6wdi7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, 0)
@@ -193,6 +227,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/ExitDoor" unique_id=1698104085]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6987915, 0.99554443, -0.0051879883)
 shape = SubResource("BoxShape3D_wfxgp")
+
+[node name="Sofa (placeholder)" type="CSGBox3D" parent="Objects" unique_id=566322382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.603854, 0.7805939, 3.2813706)
+use_collision = true
+size = Vector3(6.024292, 1, 1.9389648)
 
 [node name="Camera" type="Node3D" parent="." unique_id=115018977]
 
