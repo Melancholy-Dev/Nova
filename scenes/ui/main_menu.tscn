@@ -1,0 +1,315 @@
+[gd_scene format=3 uid="uid://1xfy65dqbtv1"]
+
+[ext_resource type="Script" uid="uid://c6t5p6cqnl1ny" path="res://scripts/ui/main_menu.gd" id="1_v8h3n"]
+[ext_resource type="Theme" uid="uid://djdo5fdcqeh51" path="res://resources/themes/nova_theme.tres" id="2_q7m5c"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqqt6"]
+bg_color = Color(0.32767028, 7.260524e-05, 0.32766786, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25637713, 0.0005488831, 0.40141597, 1)
+corner_radius_top_left = 12
+shadow_size = 8
+shadow_offset = Vector2(-10, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wu84c"]
+bg_color = Color(0.11145947, 0.00012276952, 0.18933383, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25637713, 0.0005488831, 0.40141597, 1)
+corner_radius_top_left = 12
+shadow_size = 8
+shadow_offset = Vector2(-10, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ln24"]
+bg_color = Color(0.23237136, 3.6471076e-05, 0.23236945, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25637713, 0.0005488831, 0.40141597, 1)
+corner_radius_top_left = 12
+shadow_size = 8
+shadow_offset = Vector2(-10, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rtw2f"]
+bg_color = Color(0.32767028, 7.260524e-05, 0.32766786, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25637713, 0.0005488831, 0.40141597, 1)
+corner_radius_top_left = 12
+shadow_size = 8
+shadow_offset = Vector2(-10, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oa1go"]
+bg_color = Color(0.23237136, 3.6471076e-05, 0.23236945, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25637713, 0.0005488831, 0.40141597, 1)
+corner_radius_top_left = 12
+shadow_size = 8
+shadow_offset = Vector2(-10, 6)
+
+[node name="MainMenu" type="Control" unique_id=1667929490 node_paths=PackedStringArray("start_button", "settings_button", "quit_button", "settings_menu", "settings_close_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_q7m5c")
+script = ExtResource("1_v8h3n")
+start_button = NodePath("Content/Buttons/StartButton")
+settings_button = NodePath("Content/Buttons/SettingsButton")
+quit_button = NodePath("Content/Buttons/QuitButton")
+settings_menu = NodePath("Settings")
+settings_close_button = NodePath("Settings/SettingsMenu/SettingsPanel/SettingsContent/SettingsCloseButton")
+
+[node name="Background" type="ColorRect" parent="." unique_id=6784070 groups=["background"]]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.13273168, 0.083699994, 0.31, 1)
+
+[node name="Content" type="MarginContainer" parent="." unique_id=1774296853]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="Title" type="Label" parent="Content" unique_id=365528176]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 42
+text = "NOVA"
+horizontal_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="Content" unique_id=1516581575]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 14
+
+[node name="StartButton" type="Button" parent="Content/Buttons" unique_id=1891261350]
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 2
+text = "Start"
+
+[node name="SettingsButton" type="Button" parent="Content/Buttons" unique_id=516728409]
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 2
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="Content/Buttons" unique_id=1930252879]
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 2
+text = "Quit"
+
+[node name="Settings" type="Control" parent="." unique_id=616540297]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SettingsShade" type="ColorRect" parent="Settings" unique_id=110380479]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01, 0.008, 0.02, 0.78)
+
+[node name="SettingsMenu" type="MarginContainer" parent="Settings" unique_id=1618018918]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -246.0
+offset_top = -174.5
+offset_right = 246.0
+offset_bottom = 174.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = -16
+theme_override_constants/margin_top = -16
+theme_override_constants/margin_right = -16
+theme_override_constants/margin_bottom = -16
+
+[node name="SettingsPanel" type="PanelContainer" parent="Settings/SettingsMenu" unique_id=1132357813]
+layout_mode = 2
+
+[node name="SettingsContent" type="VBoxContainer" parent="Settings/SettingsMenu/SettingsPanel" unique_id=1071658854]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 12
+
+[node name="SettingsTitle" type="Label" parent="Settings/SettingsMenu/SettingsPanel/SettingsContent" unique_id=845491688]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="LocalizationRow" type="HBoxContainer" parent="Settings/SettingsMenu/SettingsPanel/SettingsContent" unique_id=1073206420]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LocalizationLabel" type="Label" parent="Settings/SettingsMenu/SettingsPanel/SettingsContent/LocalizationRow" unique_id=859188660]
+custom_minimum_size = Vector2(155, 0)
+layout_mode = 2
+text = "Localization"
+vertical_alignment = 1
+
+[node name="LocalizationPlaceholder" type="Label" parent="Settings/SettingsMenu/SettingsPanel/SettingsContent/LocalizationRow" unique_id=1430185467]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Coming soon"
+vertical_alignment = 1
+
+[node name="DisplayRow" type="HBoxContainer" parent="Settings/SettingsMenu/SettingsPanel/SettingsContent" unique_id=430793585]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="DisplayLabel" type="Label" parent="Settings/SettingsMenu/SettingsPanel/SettingsContent/DisplayRow" unique_id=552335179]
+custom_minimum_size = Vector2(155, 0)
+layout_mode = 2
+text = "Display"
+vertical_alignment = 1
+
+[node name="DisplayOption" type="OptionButton" parent="Settings/SettingsMenu/SettingsPanel/SettingsContent/DisplayRow" unique_id=164797581]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_bqqt6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wu84c")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8ln24")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_rtw2f")
+theme_override_styles/focus = SubResource("StyleBoxFlat_oa1go")
+alignment = 1
+
+[node name="TextSpeedRow" type="HBoxContainer" parent="Settings/SettingsMenu/SettingsPanel/SettingsContent" unique_id=1574817772]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TextSpeedLabel" type="Label" parent="Settings/SettingsMenu/SettingsPanel/SettingsContent/TextSpeedRow" unique_id=233860395]
+custom_minimum_size = Vector2(155, 0)
+layout_mode = 2
+text = "Text speed"
+vertical_alignment = 1
+
+[node name="TextSpeedSlider" type="HSlider" parent="Settings/SettingsMenu/SettingsPanel/SettingsContent/TextSpeedRow" unique_id=943812968]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 15.0
+value = 45.0
+
+[node name="TextSpeedValue" type="Label" parent="Settings/SettingsMenu/SettingsPanel/SettingsContent/TextSpeedRow" unique_id=955847466]
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+horizontal_alignment = 2
+
+[node name="AudioLabel" type="Label" parent="Settings/SettingsMenu/SettingsPanel/SettingsContent" unique_id=1690369200]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Audio"
+horizontal_alignment = 1
+
+[node name="MasterRow" type="HBoxContainer" parent="Settings/SettingsMenu/SettingsPanel/SettingsContent" unique_id=2135487671]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="MasterLabel" type="Label" parent="Settings/SettingsMenu/SettingsPanel/SettingsContent/MasterRow" unique_id=1669452829]
+custom_minimum_size = Vector2(155, 0)
+layout_mode = 2
+text = "Master"
+vertical_alignment = 1
+
+[node name="MasterSlider" type="HSlider" parent="Settings/SettingsMenu/SettingsPanel/SettingsContent/MasterRow" unique_id=1467591378]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="MasterValue" type="Label" parent="Settings/SettingsMenu/SettingsPanel/SettingsContent/MasterRow" unique_id=160773480]
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+horizontal_alignment = 2
+
+[node name="MusicRow" type="HBoxContainer" parent="Settings/SettingsMenu/SettingsPanel/SettingsContent" unique_id=1904899677]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="MusicLabel" type="Label" parent="Settings/SettingsMenu/SettingsPanel/SettingsContent/MusicRow" unique_id=1505084705]
+custom_minimum_size = Vector2(155, 0)
+layout_mode = 2
+text = "Music"
+vertical_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="Settings/SettingsMenu/SettingsPanel/SettingsContent/MusicRow" unique_id=836981603]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="MusicValue" type="Label" parent="Settings/SettingsMenu/SettingsPanel/SettingsContent/MusicRow" unique_id=1518427596]
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+horizontal_alignment = 2
+
+[node name="SoundRow" type="HBoxContainer" parent="Settings/SettingsMenu/SettingsPanel/SettingsContent" unique_id=2026816546]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SoundLabel" type="Label" parent="Settings/SettingsMenu/SettingsPanel/SettingsContent/SoundRow" unique_id=1067404525]
+custom_minimum_size = Vector2(155, 0)
+layout_mode = 2
+text = "Sound effects"
+vertical_alignment = 1
+
+[node name="SoundSlider" type="HSlider" parent="Settings/SettingsMenu/SettingsPanel/SettingsContent/SoundRow" unique_id=1166822195]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="SoundValue" type="Label" parent="Settings/SettingsMenu/SettingsPanel/SettingsContent/SoundRow" unique_id=201130158]
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+horizontal_alignment = 2
+
+[node name="SettingsCloseButton" type="Button" parent="Settings/SettingsMenu/SettingsPanel/SettingsContent" unique_id=1663287476]
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Back"

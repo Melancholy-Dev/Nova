@@ -1,54 +1,122 @@
 [gd_scene format=3 uid="uid://buqpmjgw2mjky"]
 
-[ext_resource type="Script" uid="uid://bdqwuc1gog3v6" path="res://scripts/components/player.gd" id="1_uwrxv"]
-[ext_resource type="PackedScene" path="res://scenes/components/pixel_art_post_process.tscn" id="2_r7wc8"]
+[ext_resource type="Script" uid="uid://h8pw6mrfl2i3" path="res://scripts/managers/scene_manager.gd" id="1_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://1xfy65dqbtv1" path="res://scenes/ui/main_menu.tscn" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://dlojve67m7sns" path="res://scripts/managers/animation_manager.gd" id="1_yqjtg"]
+[ext_resource type="Shader" uid="uid://be4xngwkk7n7c" path="res://resources/shaders/double_dither.gdshader" id="3_lnu2h"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8cj0n"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lbhrr"]
+shader = ExtResource("3_lnu2h")
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/radius = 0.0
+shader_parameter/pixel_size = 20.0
+shader_parameter/resolution = Vector2(1920, 1080)
+shader_parameter/dither_offset = Vector2(100, 50)
+shader_parameter/bayer_size = 2
+shader_parameter/interpolate = false
+shader_parameter/invert = false
+shader_parameter/falloff = 2.5
+shader_parameter/color = Color(0.064225, 0.0405, 0.15, 1)
 
-[sub_resource type="Sky" id="Sky_yqjtg"]
-sky_material = SubResource("ProceduralSkyMaterial_8cj0n")
+[sub_resource type="Animation" id="Animation_1g8jr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fade:material:shader_parameter/radius")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
 
-[sub_resource type="Environment" id="Environment_yqjtg"]
-background_mode = 2
-sky = SubResource("Sky_yqjtg")
-glow_enabled = true
+[sub_resource type="Animation" id="Animation_fe2o3"]
+resource_name = "fade_in"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fade:material:shader_parameter/radius")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 2.50000011875]
+}
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_7e6ji"]
+[sub_resource type="Animation" id="Animation_lnu2h"]
+resource_name = "fade_out"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fade:material:shader_parameter/radius")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [2.50000011875, 0.0]
+}
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_15yr6"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iywne"]
+_data = {
+&"RESET": SubResource("Animation_1g8jr"),
+&"fade_in": SubResource("Animation_fe2o3"),
+&"fade_out": SubResource("Animation_lnu2h")
+}
 
-[node name="Game" type="Node3D" unique_id=1817819819]
+[node name="Game" type="Node" unique_id=1597354997]
 
-[node name="Environment" type="Node3D" parent="." unique_id=775835252]
+[node name="Managers" type="Node" parent="." unique_id=1594746143]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=1441377021]
-environment = SubResource("Environment_yqjtg")
+[node name="SceneManager" type="Node" parent="Managers" unique_id=2076143890 node_paths=PackedStringArray("main_menu", "world", "animation_manager")]
+unique_name_in_owner = true
+script = ExtResource("1_lbhrr")
+main_menu = NodePath("../../UILayers/MainMenu")
+world = NodePath("../../World")
+animation_manager = NodePath("../AnimationManager")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=459997908]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
-shadow_enabled = true
+[node name="AnimationManager" type="Node" parent="Managers" unique_id=816020297 node_paths=PackedStringArray("animation_player")]
+unique_name_in_owner = true
+script = ExtResource("1_yqjtg")
+animation_player = NodePath("../../UILayers/Transitions/AnimationPlayer")
 
-[node name="Floor" type="CSGBox3D" parent="." unique_id=712991394]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96273804, 0.09226686, 1.5567627)
-use_collision = true
-size = Vector3(34.817566, 0.3961792, 18.468506)
+[node name="AudioManager" type="Node" parent="Managers" unique_id=661747349]
+unique_name_in_owner = true
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=925837106]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 4.23)
-script = ExtResource("1_uwrxv")
+[node name="SaveManager" type="Node" parent="Managers" unique_id=1256637796]
+unique_name_in_owner = true
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=1242577255]
-mesh = SubResource("CapsuleMesh_7e6ji")
+[node name="World" type="Node3D" parent="." unique_id=1753008184]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=36771038]
-shape = SubResource("CapsuleShape3D_15yr6")
+[node name="UILayers" type="CanvasLayer" parent="." unique_id=79261860]
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1673393531]
-transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 0, 4.5, 10)
+[node name="MainMenu" parent="UILayers" unique_id=1667929490 instance=ExtResource("1_uwrxv")]
 
-[node name="Objects" type="Node3D" parent="." unique_id=1327514387]
+[node name="Transitions" type="Node" parent="UILayers" unique_id=1186510058]
 
-[node name="PixelArtPostProcess" parent="Camera3D" instance=ExtResource("2_r7wc8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+[node name="Fade" type="ColorRect" parent="UILayers/Transitions" unique_id=1924717264]
+material = SubResource("ShaderMaterial_lbhrr")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UILayers/Transitions" unique_id=1159162739]
+libraries/ = SubResource("AnimationLibrary_iywne")
+
+[node name="Audio" type="Node" parent="." unique_id=964348855]
+
+[node name="Music" type="AudioStreamPlayer" parent="Audio" unique_id=320298220]
+
+[node name="Sound" type="AudioStreamPlayer" parent="Audio" unique_id=712708851]
