@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bvlrrlfax8cvn" path="res://scenes/components/player.tscn" id="1_6wdi7"]
 [ext_resource type="PackedScene" uid="uid://42nsuetygcqv" path="res://assets/models/glb/table.glb" id="2_g1ehn"]
-[ext_resource type="Script" uid="uid://cb0apl6px3xov" path="res://scripts/dialogues/interactable.gd" id="2_rawwk"]
+[ext_resource type="Script" uid="uid://cb0apl6px3xov" path="res://scripts/ui/dialogues/interactable.gd" id="2_rawwk"]
 [ext_resource type="PackedScene" uid="uid://b78ctspp8dbaq" path="res://assets/models/glb/door.glb" id="3_6wdi7"]
 [ext_resource type="Resource" uid="uid://dnyhvquoxlvsx" path="res://dialogues/interactables/table_day.dialogue" id="3_snym5"]
 [ext_resource type="PackedScene" uid="uid://dshpftrer3k5t" path="res://scenes/components/pixel_art_post_process.tscn" id="4_hxpaa"]
