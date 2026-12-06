@@ -34,6 +34,35 @@ sky_material = SubResource("ProceduralSkyMaterial_sm4q6")
 background_mode = 2
 sky = SubResource("Sky_uwrxv")
 glow_enabled = true
+volumetric_fog_enabled = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7e6ji"]
+emission_shape = 3
+emission_box_extents = Vector3(1, 2, 3)
+direction = Vector3(0, -1, 0)
+spread = 5.0
+initial_velocity_min = 10.0
+initial_velocity_max = 10.0
+
+[sub_resource type="Curve" id="Curve_s83rt"]
+_limits = [0.0, 0.1, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.03539823, 0.061797746), 0.3231869, 0.3231869, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_15yr6"]
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.81700003, 0.86, 0.8564167, 1)
+use_particle_trails = true
+
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_wfxgp"]
+material = SubResource("StandardMaterial3D_15yr6")
+curve = SubResource("Curve_s83rt")
+
+[sub_resource type="FogMaterial" id="FogMaterial_InteriorCutout"]
+density = -0.1
+edge_fade = 0.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s3b7j"]
 albedo_color = Color(0.14509805, 0.09019608, 0.14117648, 1)
@@ -92,6 +121,20 @@ environment = SubResource("Environment_s3b7j")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
+[node name="GPUParticles3D" type="GPUParticles3D" parent="Environment" unique_id=1490698663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.308957, 7.067754, 4.376922)
+amount = 20
+randomness = 0.5
+trail_enabled = true
+trail_lifetime = 0.2
+process_material = SubResource("ParticleProcessMaterial_7e6ji")
+draw_pass_1 = SubResource("RibbonTrailMesh_wfxgp")
+
+[node name="InteriorFogExclusion" type="FogVolume" parent="Environment" unique_id=1797835077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.221, 4.102481, 1.61064)
+size = Vector3(32, 8.416608, 18.388273)
+material = SubResource("FogMaterial_InteriorCutout")
+
 [node name="Home" type="Node3D" parent="." unique_id=227210053]
 
 [node name="Floor" type="CSGBox3D" parent="Home" unique_id=462811592]
@@ -114,10 +157,28 @@ use_collision = true
 size = Vector3(1, 7.7425537, 18.393677)
 material = SubResource("StandardMaterial3D_sm4q6")
 
-[node name="LeftWall" type="CSGBox3D" parent="Home/Walls" unique_id=870739093]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.279, 4.099304, 1.6133423)
+[node name="LeftWall1" type="CSGBox3D" parent="Home/Walls" unique_id=870739093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.279, 4.099304, -3.083496)
 use_collision = true
-size = Vector3(1, 7.7425537, 18.393677)
+size = Vector3(1, 7.7425537, 9)
+material = SubResource("StandardMaterial3D_sm4q6")
+
+[node name="LeftWall2" type="CSGBox3D" parent="Home/Walls" unique_id=1882260988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.279, 4.099304, 9.023915)
+use_collision = true
+size = Vector3(1, 7.7425537, 3)
+material = SubResource("StandardMaterial3D_sm4q6")
+
+[node name="LeftWall3" type="CSGBox3D" parent="Home/Walls" unique_id=1548508120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.279, 1.7280273, 4.441884)
+use_collision = true
+size = Vector3(1, 3, 6.1640625)
+material = SubResource("StandardMaterial3D_sm4q6")
+
+[node name="LeftWall4" type="CSGBox3D" parent="Home/Walls" unique_id=1561746330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.279, 6.9889264, 4.441884)
+use_collision = true
+size = Vector3(1, 2.2128906, 6.1640625)
 material = SubResource("StandardMaterial3D_sm4q6")
 
 [node name="FrontWall1" type="CSGBox3D" parent="Home/Walls" unique_id=1302293126]
