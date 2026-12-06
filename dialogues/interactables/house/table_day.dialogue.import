@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dnyhvquoxlvsx"
+path="res://.godot/imported/table_day.dialogue-1006f7a89798ecaf2d35aa6ca56b3e3e.tres"
+
+[deps]
+
+source_file="res://dialogues/interactables/house/table_day.dialogue"
+dest_files=["res://.godot/imported/table_day.dialogue-1006f7a89798ecaf2d35aa6ca56b3e3e.tres"]
+
+[params]
+
+defaults=true

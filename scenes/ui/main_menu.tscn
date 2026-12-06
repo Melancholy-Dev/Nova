@@ -111,17 +111,27 @@ theme_override_constants/separation = 14
 [node name="StartButton" type="Button" parent="Content/Buttons" unique_id=1891261350]
 custom_minimum_size = Vector2(300, 48)
 layout_mode = 2
-text = "Start"
+text = "Gioca"
 
 [node name="SettingsButton" type="Button" parent="Content/Buttons" unique_id=516728409]
 custom_minimum_size = Vector2(300, 48)
 layout_mode = 2
-text = "Settings"
+text = "Impostazioni"
+
+[node name="CreditsButton" type="Button" parent="Content/Buttons" unique_id=1739014554]
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 2
+text = "Crediti"
+
+[node name="TutorialButton" type="Button" parent="Content/Buttons" unique_id=934435608]
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 2
+text = "Tutorial"
 
 [node name="QuitButton" type="Button" parent="Content/Buttons" unique_id=1930252879]
 custom_minimum_size = Vector2(300, 48)
 layout_mode = 2
-text = "Quit"
+text = "Esci"
 
 [node name="Settings" type="Control" parent="." unique_id=616540297]
 visible = false
