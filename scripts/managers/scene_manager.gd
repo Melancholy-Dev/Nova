@@ -6,34 +6,32 @@ class_name SceneManager extends Node
 @export var animation_manager: AnimationManager
 
 # Variables
-var _start_transition_pending := false
+var _scene_transition_pending := false
 const HOME_SCENE_PATH := "res://scenes/environments/home.tscn"
 
 
 func _ready() -> void:
 	main_menu.start_requested.connect(_on_start_requested)
-	animation_manager.fade_in_finished.connect(_on_fade_in_finished)
 
 func _on_start_requested() -> void:
-	if _start_transition_pending:
+	await change_scene(HOME_SCENE_PATH)
+
+func change_scene(scene_path: String) -> void:
+	if _scene_transition_pending:
 		return
-	_start_transition_pending = true
+	var packed_scene := load(scene_path) as PackedScene
+	if packed_scene == null:
+		push_error("Unable to load scene: %s" % scene_path)
+		return
+
+	_scene_transition_pending = true
 	animation_manager.fade_in_start()
-
-func _on_fade_in_finished() -> void:
-	if not _start_transition_pending:
-		return
-	_start_transition_pending = false
-
-	var home_scene := load(HOME_SCENE_PATH) as PackedScene
-	if home_scene == null:
-		push_error("Unable to load the home scene: %s" % HOME_SCENE_PATH)
-		animation_manager.fade_out_start()
-		return
-	var home := home_scene.instantiate()
+	await animation_manager.fade_in_finished
 	main_menu.visible = false
-	home.ready.connect(_on_home_ready)
-	world.add_child(home)
-
-func _on_home_ready() -> void:
+	for child in world.get_children():
+		world.remove_child(child)
+		child.queue_free()
+	world.add_child(packed_scene.instantiate())
 	animation_manager.fade_out_start()
+	await animation_manager.fade_out_finished
+	_scene_transition_pending = false

@@ -2,5 +2,14 @@
 ...
 Non ho proprio voglia di uscire, [wait=0.2]vorrei solo potermi prendere un giorno per me stessa...
 Purtroppo devo proprio, [wait=0.2]non ho altra scelta.
-In ogni caso, [wait=0.2]mi sono appena svegliata, [wait=0.2]non posso andare in queste condizioni. Devo prima fare colazione e cambiarmi.
+if can_leave():
+	Ho fatto colazione e mi sono cambiata.
+	È ora di uscire. Vado alla fermata?
+	- Sì, esco
+		do leave()
+	- Non ancora
+		=> END
+else:
+	In ogni caso, [wait=0.2]mi sono appena svegliata, [wait=0.2]non posso andare in queste condizioni. Devo prima fare colazione e cambiarmi.
+	=> END
 => END

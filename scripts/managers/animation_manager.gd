@@ -2,6 +2,7 @@ class_name AnimationManager extends Node
 
 # Signals
 signal fade_in_finished
+signal fade_out_finished
 
 # Nodes
 @export var animation_player: AnimationPlayer
@@ -32,3 +33,5 @@ func change_player_sprite() -> void:
 func _on_animation_finished(animation_name: StringName) -> void:
 	if animation_name == &"fade_in":
 		fade_in_finished.emit()
+	elif animation_name == &"fade_out":
+		fade_out_finished.emit()

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://buqpmjgw2mjky"]
 
+[ext_resource type="Script" uid="uid://ccd1nitskhjjm" path="res://scripts/managers/state_manager.gd" id="1_dyu2a"]
 [ext_resource type="Script" uid="uid://h8pw6mrfl2i3" path="res://scripts/managers/scene_manager.gd" id="1_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://1xfy65dqbtv1" path="res://scenes/ui/main_menu.tscn" id="1_uwrxv"]
 [ext_resource type="Script" uid="uid://dlojve67m7sns" path="res://scripts/managers/animation_manager.gd" id="1_yqjtg"]
@@ -91,8 +92,9 @@ animation_player = NodePath("../../UILayers/Transitions/AnimationPlayer")
 [node name="AudioManager" type="Node" parent="Managers" unique_id=661747349 groups=["audio_manager"]]
 unique_name_in_owner = true
 
-[node name="SaveManager" type="Node" parent="Managers" unique_id=1256637796 groups=["save_manager"]]
+[node name="StateManager" type="Node" parent="Managers" unique_id=1256637796 groups=["state_manager"]]
 unique_name_in_owner = true
+script = ExtResource("1_dyu2a")
 
 [node name="World" type="Node3D" parent="." unique_id=1753008184]
 

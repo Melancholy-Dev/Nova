@@ -1,0 +1,12 @@
+~ start
+if has_eaten():
+	Ho già fatto colazione...
+	Non dovrei mangiare altro, se no rischio di non avere nulla per i giorni successivi. 
+	=> END
+Dovrei fare colazione prima di uscire...
+Mangio qualcosa?
+- Sì, faccio colazione
+	do eat()
+- Dopo
+	=> END
+=> END
