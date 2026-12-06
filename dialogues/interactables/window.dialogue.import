@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cpt3di4swsb44"
+path="res://.godot/imported/window.dialogue-1b867370fa5d57f11f56eeda97ccf672.tres"
+
+[deps]
+
+source_file="res://dialogues/interactables/window.dialogue"
+dest_files=["res://.godot/imported/window.dialogue-1b867370fa5d57f11f56eeda97ccf672.tres"]
+
+[params]
+
+defaults=true

@@ -9,15 +9,18 @@ signal fade_out_finished
 
 # Variables
 const PLAYER_2_TEXTURE := preload("res://assets/characters/player_2.png")
+var transition_active := false
 
 
 func _ready() -> void:
 	animation_player.animation_finished.connect(_on_animation_finished)
 
 func fade_in_start() -> void:
+	transition_active = true
 	animation_player.play(&"fade_in")
 
 func fade_out_start() -> void:
+	transition_active = true
 	animation_player.play(&"fade_out")
 
 func change_player_sprite() -> void:
@@ -34,4 +37,5 @@ func _on_animation_finished(animation_name: StringName) -> void:
 	if animation_name == &"fade_in":
 		fade_in_finished.emit()
 	elif animation_name == &"fade_out":
+		transition_active = false
 		fade_out_finished.emit()
