@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bvlrrlfax8cvn" path="res://scenes/components/player.tscn" id="1_6wdi7"]
 [ext_resource type="PackedScene" uid="uid://42nsuetygcqv" path="res://assets/models/glb/table.glb" id="2_g1ehn"]
+[ext_resource type="PackedScene" uid="uid://co43finrku87a" path="res://assets/models/glb/chair.glb" id="2_jkw5v"]
 [ext_resource type="Script" uid="uid://cb0apl6px3xov" path="res://scripts/ui/dialogues/interactable.gd" id="2_rawwk"]
 [ext_resource type="PackedScene" uid="uid://b78ctspp8dbaq" path="res://assets/models/glb/door.glb" id="3_6wdi7"]
 [ext_resource type="Resource" uid="uid://dnyhvquoxlvsx" path="res://dialogues/interactables/table_day.dialogue" id="3_snym5"]
@@ -47,6 +48,9 @@ albedo_color = Color(0.24316494, 0.090299994, 0.43, 0.78431374)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7e6ji"]
 albedo_color = Color(1, 0.7963333, 0.74, 0.78431374)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_jkw5v"]
+size = Vector3(1.0044098, 2.5006104, 1.0023499)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_52xvx"]
 size = Vector3(3.0114555, 1.8941422, 2.9978595)
 
@@ -57,7 +61,7 @@ size = Vector3(6.11572, 1.8941422, 3.2770705)
 size = Vector3(1.2341309, 3.9715576, 4.0082397)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7e6ji"]
-size = Vector3(4.480591, 3.625061, 2.7178993)
+size = Vector3(4.710022, 3.625061, 2.7178993)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wfxgp"]
 size = Vector3(0.5999756, 3.9989014, 2.014038)
@@ -179,6 +183,26 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.95, -3)
 
 [node name="Objects" type="Node3D" parent="." unique_id=1901357282]
 
+[node name="Chair1" type="StaticBody3D" parent="Objects" unique_id=1109709022]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.25, 0.3, 1.5)
+script = ExtResource("2_rawwk")
+
+[node name="Chair" parent="Objects/Chair1" unique_id=1373364641 instance=ExtResource("2_jkw5v")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Chair1" unique_id=466625281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49936676, 0.7503051, 0.49928284)
+shape = SubResource("BoxShape3D_jkw5v")
+
+[node name="Chair2" type="StaticBody3D" parent="Objects" unique_id=897387178]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.3, 0.3, 0.5)
+script = ExtResource("2_rawwk")
+
+[node name="Chair" parent="Objects/Chair2" unique_id=646762600 instance=ExtResource("2_jkw5v")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Chair2" unique_id=1294875444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49936676, 0.7503051, 0.49928284)
+shape = SubResource("BoxShape3D_jkw5v")
+
 [node name="Table" type="StaticBody3D" parent="Objects" unique_id=2062744656]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.3116221, 1.3, 1.1154699)
 script = ExtResource("2_rawwk")
@@ -222,6 +246,7 @@ script = ExtResource("2_rawwk")
 dialogue_resource = ExtResource("11_qwpy5")
 
 [node name="Box1" parent="Objects/Boxes" unique_id=1344382758 instance=ExtResource("11_84vnp")]
+transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, 0, 0, 0)
 
 [node name="Box2" parent="Objects/Boxes" unique_id=603716940 instance=ExtResource("11_84vnp")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.475541, 0, 0)
@@ -230,7 +255,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.47
 transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 1.3231854, 1.47, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Boxes" unique_id=1950593769]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2359009, 1.1128235, 0.04458809)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1211853, 1.1128235, 0.04458809)
 shape = SubResource("BoxShape3D_7e6ji")
 
 [node name="BathDoor" type="StaticBody3D" parent="Objects" unique_id=1939539382]
