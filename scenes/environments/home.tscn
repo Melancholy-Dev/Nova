@@ -27,9 +27,13 @@
 [ext_resource type="PackedScene" uid="uid://bf0ehamtge3pl" path="res://assets/models/glb/house/box.glb" id="11_84vnp"]
 [ext_resource type="Resource" uid="uid://bpdm5r7pfy6me" path="res://dialogues/interactables/house/box.dialogue" id="11_qwpy5"]
 [ext_resource type="PackedScene" uid="uid://fmcbwi16rhai" path="res://assets/models/glb/house/fridge.glb" id="14_1xl3t"]
+[ext_resource type="Resource" uid="uid://dtdnr34umklhr" path="res://dialogues/interactables/house/plant.dialogue" id="14_gdvir"]
 [ext_resource type="Resource" uid="uid://wo11f6bnrehl" path="res://dialogues/interactables/house/fridge.dialogue" id="15_2gjrm"]
+[ext_resource type="PackedScene" uid="uid://d3nlvwjthf547" path="res://assets/models/glb/house/plant.glb" id="15_m0bfp"]
 [ext_resource type="Resource" uid="uid://cl8d00bv7cv86" path="res://dialogues/interactables/house/kitchen.dialogue" id="19_giilu"]
 [ext_resource type="PackedScene" uid="uid://bpisrln3lgrlp" path="res://assets/models/glb/house/kitchen.glb" id="19_us4oj"]
+[ext_resource type="PackedScene" uid="uid://dnai5t8f2i13j" path="res://assets/models/glb/house/paper_roll.glb" id="23_twrr4"]
+[ext_resource type="PackedScene" uid="uid://8nlpk3p016d5" path="res://assets/models/glb/house/plate.glb" id="24_afhul"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sm4q6"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -103,6 +107,9 @@ size = Vector3(6.11572, 1.8941422, 3.2770705)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nqso3"]
 size = Vector3(1.2341309, 3.9715576, 4.0082397)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m0bfp"]
+size = Vector3(2.0438347, 2.730751, 2.2404633)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_giilu"]
 size = Vector3(2.4804993, 1.4713821, 2.5189838)
@@ -343,6 +350,17 @@ dialogue_resource = ExtResource("8_jwrvq")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8895302, 1.9833374, 0.0055236816)
 shape = SubResource("BoxShape3D_nqso3")
 
+[node name="Plant" type="StaticBody3D" parent="Objects" unique_id=246071926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.436585, 0.3, 8.96756)
+script = ExtResource("2_rawwk")
+dialogue_resource = ExtResource("14_gdvir")
+
+[node name="Plant" parent="Objects/Plant" unique_id=46410008 instance=ExtResource("15_m0bfp")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Plant" unique_id=1587747993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10722923, 1.3640938, -0.06916046)
+shape = SubResource("BoxShape3D_m0bfp")
+
 [node name="Box" type="StaticBody3D" parent="Objects" unique_id=1763644640]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.604, 2.3, -5.278)
 script = ExtResource("2_rawwk")
@@ -408,6 +426,15 @@ script = ExtResource("2_rawwk")
 dialogue_resource = ExtResource("19_giilu")
 
 [node name="Kitchen" parent="Objects/Kitchen" unique_id=1267057568 instance=ExtResource("19_us4oj")]
+
+[node name="PaperRoll" parent="Objects/Kitchen" unique_id=1223131606 instance=ExtResource("23_twrr4")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 2, -8.438604)
+
+[node name="Plate" parent="Objects/Kitchen" unique_id=1132909038 instance=ExtResource("24_afhul")]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 2, -6)
+
+[node name="Plate2" parent="Objects/Kitchen" unique_id=265932920 instance=ExtResource("24_afhul")]
+transform = Transform3D(0.28284273, 0, 0.28284273, 0, 0.4, 0, -0.28284273, 0, 0.28284273, 0, 2, -4.3999996)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Kitchen" unique_id=1995018288]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0281591, 1.0094299, -0.0048089027)

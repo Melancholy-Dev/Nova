@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dtdnr34umklhr"
+path="res://.godot/imported/plant.dialogue-0f3057a7aadeca2d862f075e70d0e35e.tres"
+
+[deps]
+
+source_file="res://dialogues/interactables/house/plant.dialogue"
+dest_files=["res://.godot/imported/plant.dialogue-0f3057a7aadeca2d862f075e70d0e35e.tres"]
+
+[params]
+
+defaults=true
