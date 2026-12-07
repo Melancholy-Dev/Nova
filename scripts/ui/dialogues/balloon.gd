@@ -78,6 +78,8 @@ func _ready() -> void:
 	# If the responses menu doesn't have a next action set, use this one
 	if responses_menu.next_action.is_empty():
 		responses_menu.next_action = next_action
+	responses_menu.response_focused.connect(_on_response_focused)
+	responses_menu.response_selected.connect(_on_response_selected)
 
 	mutation_cooldown.timeout.connect(_on_mutation_cooldown_timeout)
 	add_child(mutation_cooldown)
@@ -159,6 +161,7 @@ func apply_dialogue_line() -> void:
 		balloon.focus_mode = Control.FOCUS_NONE
 		responses_menu.show()
 		responses_menu.focus_first_item()
+		_play_ui_select()
 	elif dialogue_line.time != "":
 		var time: float = dialogue_line.text.length() * 0.02 if dialogue_line.time == "auto" else dialogue_line.time.to_float()
 		await get_tree().create_timer(time).timeout
@@ -210,6 +213,26 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
 		next(dialogue_line.next_id)
 	elif event.is_action_pressed(next_action) and get_viewport().gui_get_focus_owner() == balloon:
 		next(dialogue_line.next_id)
+
+
+func _on_response_focused(_response: Variant) -> void:
+	_play_ui_select()
+
+
+func _on_response_selected(_response: Variant) -> void:
+	_play_ui_click()
+
+
+func _play_ui_select() -> void:
+	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
+	if audio_manager != null:
+		audio_manager.play_ui_select()
+
+
+func _play_ui_click() -> void:
+	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
+	if audio_manager != null:
+		audio_manager.play_ui_click()
 
 
 func _on_responses_menu_response_selected(response: DialogueResponse) -> void:

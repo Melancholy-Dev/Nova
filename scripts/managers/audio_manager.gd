@@ -1,0 +1,104 @@
+class_name AudioManager extends Node
+
+# Files
+const OBJECT_INTERACTION := preload("res://assets/audio/sounds/object_interaction.wav")
+const FRIDGE_OPEN := preload("res://assets/audio/sounds/fridge/fridge_open.wav")
+const FRIDGE_CLOSE := preload("res://assets/audio/sounds/fridge/fridge_close.wav")
+const DOOR_OPEN := preload("res://assets/audio/sounds/door/door_open.wav")
+const DOOR_CLOSE := preload("res://assets/audio/sounds/door/door_close.wav")
+const UI_SELECT := preload("res://assets/audio/sounds/ui/ui_select.wav")
+const UI_CLICK := preload("res://assets/audio/sounds/ui/ui_click.wav")
+const RAIN_INSIDE: AudioStreamWAV = preload("res://assets/audio/sounds/ambience/rain/ambience_rain_inside.wav")
+const RAIN_OUTSIDE: AudioStreamWAV = preload("res://assets/audio/sounds/ambience/rain/ambience_rain.wav")
+const FOOTSTEPS := [
+	preload("res://assets/audio/sounds/footsteps/footsteps_1.wav"),
+	preload("res://assets/audio/sounds/footsteps/footsteps_2.wav"),
+	preload("res://assets/audio/sounds/footsteps/footsteps_3.wav"),
+]
+
+# Nodes
+@export var music_player: AudioStreamPlayer
+@export var ambient_player: AudioStreamPlayer
+@export var sound_player: AudioStreamPlayer
+
+# Variables
+var music_player_volume := 0.0
+var ambient_player_volume := -15.0
+var sound_player_volume := 0.0
+var _footstep_index := 0
+var _open_close_player: AudioStreamPlayer
+const OPENING_SOUND_DELAY := 2.5
+const CLOSING_SOUND_LEAD := 1.0
+
+
+func _ready() -> void:
+	_open_close_player = AudioStreamPlayer.new()
+	add_child(_open_close_player)
+
+
+func play_sound(stream: AudioStream) -> void:
+	if sound_player == null:
+		return
+	sound_player.stop()
+	sound_player.stream = stream
+	sound_player.play()
+
+func play_open_close(opening: AudioStream, closing: AudioStream, action: Callable) -> void:
+	var animation_manager := get_tree().get_first_node_in_group("animation_manager") as AnimationManager
+	if animation_manager == null or animation_manager.animation_player == null:
+		await get_tree().create_timer(OPENING_SOUND_DELAY).timeout
+		_open_close_player.stream = opening
+		_open_close_player.play()
+		if action.is_valid():
+			await action.call()
+		_open_close_player.stream = closing
+		_open_close_player.play()
+		return
+
+	if action.is_valid():
+		action.call()
+	await get_tree().create_timer(OPENING_SOUND_DELAY).timeout
+	_open_close_player.stream = opening
+	_open_close_player.play()
+	await animation_manager.fade_in_finished
+	var animation_player := animation_manager.animation_player
+	while animation_player.current_animation != &"fade_out":
+		await get_tree().process_frame
+	var closing_delay := maxf(
+		animation_player.current_animation_length
+		- animation_player.current_animation_position
+		- closing.get_length()
+		- CLOSING_SOUND_LEAD,
+		0.0
+	)
+	if closing_delay > 0.0:
+		await get_tree().create_timer(closing_delay).timeout
+	_open_close_player.stream = closing
+	_open_close_player.play()
+
+func play_object_interaction() -> void:
+	play_sound(OBJECT_INTERACTION)
+
+func play_ui_select() -> void:
+	if sound_player != null and sound_player.playing and sound_player.stream == UI_CLICK:
+		return
+	play_sound(UI_SELECT)
+
+func play_ui_click() -> void:
+	play_sound(UI_CLICK)
+
+func play_footstep() -> void:
+	play_sound(FOOTSTEPS[_footstep_index])
+	_footstep_index = (_footstep_index + 1) % FOOTSTEPS.size()
+
+func play_rain_ambience(inside: bool) -> void:
+	if ambient_player == null:
+		return
+	var ambience := RAIN_INSIDE if inside else RAIN_OUTSIDE
+	ambient_player.volume_db = ambient_player_volume
+	ambient_player.stream_paused = false
+	if ambient_player.stream == ambience and ambient_player.playing:
+		return
+	ambient_player.stop()
+	ambient_player.stream = ambience
+	ambient_player.play(0.0)

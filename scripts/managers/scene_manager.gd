@@ -32,6 +32,9 @@ func change_scene(scene_path: String) -> void:
 		world.remove_child(child)
 		child.queue_free()
 	world.add_child(packed_scene.instantiate())
+	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
+	if audio_manager != null:
+		audio_manager.play_rain_ambience(scene_path == HOME_SCENE_PATH)
 	animation_manager.fade_out_start()
 	await animation_manager.fade_out_finished
 	_scene_transition_pending = false
