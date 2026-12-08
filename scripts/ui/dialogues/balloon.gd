@@ -73,6 +73,9 @@ var mutation_cooldown: Timer = Timer.new()
 
 func _ready() -> void:
 	balloon.hide()
+	audio_stream_player.bus = "Sound Effects"
+	if Engine.has_meta(&"dialogue_seconds_per_step"):
+		dialogue_label.seconds_per_step = Engine.get_meta(&"dialogue_seconds_per_step")
 	Engine.get_singleton("DialogueManager").mutated.connect(_on_mutated)
 
 	# If the responses menu doesn't have a next action set, use this one

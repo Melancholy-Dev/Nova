@@ -6,18 +6,63 @@ signal start_requested
 # Nodes
 @export var start_button: Button
 @export var settings_button: Button
+@export var credits_button: Button
+@export var tutorial_button: Button
 @export var quit_button: Button
 @export var settings_menu: Control
-@export var settings_close_button: Button
+@export var settings_content: Control
+@export var information_content: Control
+@export var panel_close_button: Button
+@export var submenu_panel: PanelContainer
+@export var display_option: OptionButton
+@export var text_speed_slider: HSlider
+@export var text_speed_value: Label
+@export var information_title: Label
+@export var information_text: Label
+@export var master_slider: HSlider
+@export var master_value: Label
+@export var music_slider: HSlider
+@export var music_value: Label
+@export var sound_slider: HSlider
+@export var sound_value: Label
+@export var ambient_slider: HSlider
+@export var ambient_value: Label
+var _panel_return_button: Button
+
+# Variables
+var _main_menu_focus_modes: Dictionary = {}
+var _settings_panel_position: Vector2
+var _settings_panel_size: Vector2
 
 
 func _ready() -> void:
-	_connect_ui_audio(self)
+	_settings_panel_position = submenu_panel.position
+	_settings_panel_size = submenu_panel.size
+	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
+	if audio_manager != null:
+		audio_manager.ensure_audio_buses()
 	start_button.pressed.connect(_on_start_pressed)
 	settings_button.pressed.connect(_on_settings_pressed)
+	credits_button.pressed.connect(_on_credits_pressed)
+	tutorial_button.pressed.connect(_on_tutorial_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
-	settings_close_button.pressed.connect(_on_settings_close_pressed)
+	panel_close_button.pressed.connect(_on_panel_close_pressed)
+	display_option.add_item("A finestra")
+	display_option.add_item("Schermo intero")
+	display_option.item_selected.connect(_on_display_selected)
+	var window_mode := DisplayServer.window_get_mode()
+	var is_fullscreen := window_mode == DisplayServer.WINDOW_MODE_FULLSCREEN or window_mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
+	display_option.select(1 if is_fullscreen else 0)
+	text_speed_slider.value_changed.connect(_on_text_speed_changed)
+	_connect_volume_control(master_slider, master_value, "Master")
+	_connect_volume_control(music_slider, music_value, "Music")
+	_connect_volume_control(sound_slider, sound_value, "Sound Effects")
+	_connect_volume_control(ambient_slider, ambient_value, "Ambient")
+	_on_text_speed_changed(text_speed_slider.value)
+	for button in [start_button, settings_button, credits_button, tutorial_button, quit_button]:
+		_main_menu_focus_modes[button] = button.focus_mode
 	start_button.grab_focus()
+	_connect_ui_audio(self)
 
 func _connect_ui_audio(node: Node) -> void:
 	if node is Control and node.focus_mode != Control.FOCUS_NONE:
@@ -41,12 +86,84 @@ func _on_start_pressed() -> void:
 	start_requested.emit()
 
 func _on_settings_pressed() -> void:
+	_set_main_menu_buttons_focusable(false)
+	_restore_submenu_panel_geometry()
+	_panel_return_button = settings_button
+	settings_content.show()
+	information_content.hide()
 	settings_menu.show()
-	settings_close_button.grab_focus()
+	panel_close_button.grab_focus()
 
-func _on_settings_close_pressed() -> void:
+func _on_panel_close_pressed() -> void:
 	settings_menu.hide()
-	settings_button.grab_focus()
+	settings_content.show()
+	information_content.hide()
+	_set_main_menu_buttons_focusable(true)
+	if is_instance_valid(_panel_return_button):
+		_panel_return_button.grab_focus()
+
+func _on_credits_pressed() -> void:
+	_show_information(
+		"Crediti",
+		"Gioco, storia e asset\nMelancholy\n",
+		credits_button
+	)
+
+func _on_tutorial_pressed() -> void:
+	_show_information(
+		"Tutorial",
+		"Muoversi\nW, A, S, D oppure frecce\n\nInteragire e avanzare nei dialoghi\nE, Z, Spazio oppure Invio\n\nDurante il dialogo\nEsc per mostrare subito tutto il testo",
+		tutorial_button
+	)
+
+func _show_information(title: String, body: String, return_button: Button) -> void:
+	_set_main_menu_buttons_focusable(false)
+	_panel_return_button = return_button
+	information_title.text = title
+	information_text.text = body
+	settings_content.hide()
+	information_content.show()
+	settings_menu.show()
+	await get_tree().process_frame
+	var panel_size := submenu_panel.get_combined_minimum_size()
+	submenu_panel.size = panel_size
+	submenu_panel.position = (get_viewport_rect().size - panel_size) / 2.0
+	panel_close_button.grab_focus()
+
+func _restore_submenu_panel_geometry() -> void:
+	submenu_panel.position = _settings_panel_position
+	submenu_panel.size = _settings_panel_size
+
+func _set_main_menu_buttons_focusable(focusable: bool) -> void:
+	for button in [start_button, settings_button, credits_button, tutorial_button, quit_button]:
+		button.focus_mode = _main_menu_focus_modes[button] if focusable else Control.FOCUS_NONE
+
+func _on_display_selected(index: int) -> void:
+	DisplayServer.window_set_mode(
+		DisplayServer.WINDOW_MODE_FULLSCREEN if index == 1 else DisplayServer.WINDOW_MODE_WINDOWED
+	)
+
+func _on_text_speed_changed(characters_per_second: float) -> void:
+	text_speed_value.text = "%d car/s" % roundi(characters_per_second)
+	Engine.set_meta(&"dialogue_seconds_per_step", 1.0 / maxf(characters_per_second, 1.0))
+
+func _connect_volume_control(slider: HSlider, value_label: Label, bus_name: String) -> void:
+	var bus_index := AudioServer.get_bus_index(bus_name)
+	if bus_index < 0:
+		push_warning("Audio bus not found: %s" % bus_name)
+		return
+	slider.value = db_to_linear(AudioServer.get_bus_volume_db(bus_index))
+	_update_volume_label(slider.value, value_label)
+	slider.value_changed.connect(_on_volume_changed.bind(bus_name, value_label))
+
+func _on_volume_changed(value: float, bus_name: String, value_label: Label) -> void:
+	var bus_index := AudioServer.get_bus_index(bus_name)
+	if bus_index >= 0:
+		AudioServer.set_bus_volume_db(bus_index, linear_to_db(maxf(value, 0.0001)))
+	_update_volume_label(value, value_label)
+
+func _update_volume_label(value: float, value_label: Label) -> void:
+	value_label.text = "%d%%" % roundi(value * 100.0)
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()

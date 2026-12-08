@@ -29,13 +29,37 @@ var _footstep_index := 0
 var _open_close_player: AudioStreamPlayer
 const OPENING_SOUND_DELAY := 2.5
 const CLOSING_SOUND_LEAD := 1.0
+const MUSIC_BUS := "Music"
+const AMBIENT_BUS := "Ambient"
+const SOUND_BUS := "Sound Effects"
 
 
 func _ready() -> void:
+	ensure_audio_buses()
+	if music_player != null:
+		music_player.bus = MUSIC_BUS
+	if ambient_player != null:
+		ambient_player.bus = AMBIENT_BUS
+	if sound_player != null:
+		sound_player.bus = SOUND_BUS
 	_open_close_player = AudioStreamPlayer.new()
+	_open_close_player.bus = SOUND_BUS
 	add_child(_open_close_player)
 	if ambient_player != null:
 		ambient_player.finished.connect(_on_ambient_player_finished)
+
+func ensure_audio_buses() -> void:
+	_ensure_audio_bus(MUSIC_BUS)
+	_ensure_audio_bus(AMBIENT_BUS)
+	_ensure_audio_bus(SOUND_BUS)
+
+func _ensure_audio_bus(bus_name: String) -> void:
+	if AudioServer.get_bus_index(bus_name) >= 0:
+		return
+	AudioServer.add_bus()
+	var bus_index := AudioServer.bus_count - 1
+	AudioServer.set_bus_name(bus_index, bus_name)
+	AudioServer.set_bus_send(bus_index, "Master")
 
 func _on_ambient_player_finished() -> void:
 	if ambient_player != null and (ambient_player.stream == RAIN_INSIDE or ambient_player.stream == RAIN_OUTSIDE):
