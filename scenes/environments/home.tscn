@@ -87,7 +87,8 @@ transparency = 1
 albedo_color = Color(0.24316494, 0.090299994, 0.43, 0.78431374)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7e6ji"]
-albedo_color = Color(1, 0.7963333, 0.74, 0.78431374)
+transparency = 1
+albedo_color = Color(1, 0.7963333, 0.74, 0.5882353)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fvhfe"]
 transparency = 1
@@ -156,7 +157,7 @@ transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545
 shadow_enabled = true
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="Environment" unique_id=1490698663]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.308957, 7.067754, 4.376922)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.308957, 9.440408, 4.376922)
 amount = 25
 randomness = 0.5
 trail_enabled = true
@@ -265,9 +266,9 @@ cast_shadow = 0
 radius = 0.20961075
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Home/Lamp" unique_id=497095740]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.177, 7.912, -0.48436832)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.177, 7.629642, 0.001480341)
 light_color = Color(0.9098039, 0.6509804, 0.5764706, 1)
-light_energy = 6.0
+light_energy = 5.0
 shadow_enabled = true
 shadow_blur = 0.15
 omni_range = 40.0
@@ -472,7 +473,7 @@ shape = SubResource("BoxShape3D_wfxgp")
 
 [node name="Camera3D" type="Camera3D" parent="Camera" unique_id=1119389507]
 physics_interpolation_mode = 2
-transform = Transform3D(0.80739117, -0.19227326, 0.5578087, -7.450581e-09, 0.9454119, 0.32587773, -0.59001654, -0.26311082, 0.7633172, 3.5, 7.5, 10)
+transform = Transform3D(0.80739117, -0.19227326, 0.5578087, 0, 0.9454119, 0.32587773, -0.59001654, -0.26311082, 0.7633172, 3.5, 7.5, 10)
 top_level = true
 
 [node name="PixelArtPostProcess" parent="Camera/Camera3D" unique_id=22398076 instance=ExtResource("4_hxpaa")]

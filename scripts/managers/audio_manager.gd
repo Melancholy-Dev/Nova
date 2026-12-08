@@ -34,7 +34,12 @@ const CLOSING_SOUND_LEAD := 1.0
 func _ready() -> void:
 	_open_close_player = AudioStreamPlayer.new()
 	add_child(_open_close_player)
+	if ambient_player != null:
+		ambient_player.finished.connect(_on_ambient_player_finished)
 
+func _on_ambient_player_finished() -> void:
+	if ambient_player != null and (ambient_player.stream == RAIN_INSIDE or ambient_player.stream == RAIN_OUTSIDE):
+		ambient_player.play(0.0)
 
 func play_sound(stream: AudioStream) -> void:
 	if sound_player == null:
