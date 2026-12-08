@@ -1,6 +1,25 @@
 extends CanvasLayer
 ## A basic dialogue balloon for use with Dialogue Manager.
 
+const DIALOGUE_SOUNDS := [
+	preload("res://assets/audio/sounds/dialogues/dialogue_scribble_1.wav"),
+	preload("res://assets/audio/sounds/dialogues/dialogue_scribble_2.wav"),
+	preload("res://assets/audio/sounds/dialogues/dialogue_scribble_3.wav"),
+	preload("res://assets/audio/sounds/dialogues/dialogue_scribble_4.wav"),
+	preload("res://assets/audio/sounds/dialogues/dialogue_scribble_5.wav"),
+	preload("res://assets/audio/sounds/dialogues/dialogue_scribble_6.wav"),
+	preload("res://assets/audio/sounds/dialogues/dialogue_scribble_7.wav"),
+	preload("res://assets/audio/sounds/dialogues/dialogue_scribble_8.wav"),
+	preload("res://assets/audio/sounds/dialogues/dialogue_scribble_9.wav"),
+	preload("res://assets/audio/sounds/dialogues/dialogue_scribble_10.wav"),
+	preload("res://assets/audio/sounds/dialogues/dialogue_scribble_11.wav"),
+	preload("res://assets/audio/sounds/dialogues/dialogue_scribble_12.wav"),
+	preload("res://assets/audio/sounds/dialogues/dialogue_scribble_13.wav"),
+	preload("res://assets/audio/sounds/dialogues/dialogue_scribble_14.wav"),
+	preload("res://assets/audio/sounds/dialogues/dialogue_scribble_15.wav"),
+	preload("res://assets/audio/sounds/dialogues/dialogue_scribble_16.wav"),
+	preload("res://assets/audio/sounds/dialogues/dialogue_scribble_17.wav"),
+]
 
 ## The dialogue resource
 @export var dialogue_resource: DialogueResource
@@ -45,6 +64,7 @@ var dialogue_line: DialogueLine:
 			apply_dialogue_line()
 		else:
 			# The dialogue has finished so close the balloon
+			audio_stream_player.stop()
 			if owner == null:
 				queue_free()
 			else:
@@ -129,6 +149,7 @@ func start(with_dialogue_resource: DialogueResource = null, cue: String = "", ex
 
 ## Apply any changes to the balloon given a new [DialogueLine].
 func apply_dialogue_line() -> void:
+	_play_random_dialogue_sound()
 	mutation_cooldown.stop()
 
 	progress.hide()
@@ -156,6 +177,7 @@ func apply_dialogue_line() -> void:
 
 	# Wait for next line
 	if dialogue_line.has_tag("voice"):
+		audio_stream_player.stop()
 		audio_stream_player.stream = load(dialogue_line.get_tag_value("voice"))
 		audio_stream_player.play()
 		await audio_stream_player.finished
@@ -178,6 +200,13 @@ func apply_dialogue_line() -> void:
 ## Go to the next line
 func next(next_id: String) -> void:
 	dialogue_line = await dialogue_resource.get_next_dialogue_line(next_id, temporary_game_states)
+
+
+func _play_random_dialogue_sound() -> void:
+	audio_stream_player.stop()
+	if not dialogue_line.text.is_empty():
+		audio_stream_player.stream = DIALOGUE_SOUNDS.pick_random()
+		audio_stream_player.play()
 
 
 #region Signals
