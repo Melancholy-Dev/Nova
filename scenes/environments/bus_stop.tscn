@@ -1,3 +1,166 @@
 [gd_scene format=3 uid="uid://nl25nt6koc0c"]
 
+[ext_resource type="PackedScene" uid="uid://dshpftrer3k5t" path="res://scenes/components/pixel_art_post_process.tscn" id="1_xeyys"]
+[ext_resource type="Shader" uid="uid://flofkj6tr0ys" path="res://resources/shaders/screen_pixelation.gdshader" id="2_183j4"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_r8xcs"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_47gos"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="5_gp6xg"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="6_mbx0w"]
+[ext_resource type="PackedScene" uid="uid://bvlrrlfax8cvn" path="res://scenes/components/player.tscn" id="7_183j4"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xeyys"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_uwrxv"]
+sky_material = SubResource("ProceduralSkyMaterial_xeyys")
+
+[sub_resource type="Environment" id="Environment_183j4"]
+background_mode = 2
+sky = SubResource("Sky_uwrxv")
+glow_enabled = true
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.01
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_r8xcs"]
+emission_shape = 3
+emission_box_extents = Vector3(27, 2, 6.895)
+direction = Vector3(0, -1, 0)
+spread = 5.0
+initial_velocity_min = 15.0
+initial_velocity_max = 15.0
+
+[sub_resource type="Curve" id="Curve_s83rt"]
+_limits = [0.0, 0.1, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.03539823, 0.061797746), 0.3231869, 0.3231869, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_15yr6"]
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.81700003, 0.86, 0.8564167, 1)
+use_particle_trails = true
+
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_47gos"]
+material = SubResource("StandardMaterial3D_15yr6")
+curve = SubResource("Curve_s83rt")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xeyys"]
+albedo_color = Color(0.14509805, 0.09019608, 0.14117648, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_183j4"]
+albedo_color = Color(0.03529412, 0.015686275, 0.07450981, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_183j4"]
+size = Vector3(1, 9.357422, 19.851555)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r8xcs"]
+size = Vector3(29.18602, 9.357422, 0.5840912)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jsk65"]
+render_priority = -1
+shader = ExtResource("2_183j4")
+shader_parameter/pixel_size = 2.0
+shader_parameter/effect_mix = 0.999999977648
+
+[sub_resource type="QuadMesh" id="QuadMesh_0g6k4"]
+size = Vector2(4, 2.4)
+
+[sub_resource type="Resource" id="Resource_ukdcu"]
+script = ExtResource("5_gp6xg")
+
+[sub_resource type="Resource" id="Resource_uwtwj"]
+script = ExtResource("6_mbx0w")
+
 [node name="BusStop" type="Node3D" unique_id=334648814]
+
+[node name="Environment" type="Node3D" parent="." unique_id=246488047]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=1001040962]
+environment = SubResource("Environment_183j4")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=1762320096]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="Environment" unique_id=425492764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1850653, 9.440408, -0.60589314)
+amount = 100
+randomness = 0.5
+trail_enabled = true
+trail_lifetime = 0.2
+process_material = SubResource("ParticleProcessMaterial_r8xcs")
+draw_pass_1 = SubResource("RibbonTrailMesh_47gos")
+
+[node name="Scene" type="Node3D" parent="." unique_id=1523351166]
+
+[node name="Sidewalk" type="CSGBox3D" parent="Scene" unique_id=117144013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6691275, 0.09226686, -5.515471)
+use_collision = true
+size = Vector3(67.765755, 0.3961792, 15.764758)
+material = SubResource("StandardMaterial3D_xeyys")
+
+[node name="Street" type="CSGBox3D" parent="Scene" unique_id=1499347069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1760426, -0.28245386, 4.4594736)
+use_collision = true
+size = Vector3(55.607967, 0.3961792, 4.1495113)
+material = SubResource("StandardMaterial3D_183j4")
+
+[node name="InvisibleBarriers" type="Node3D" parent="Scene" unique_id=185461039]
+
+[node name="Left" type="StaticBody3D" parent="Scene/InvisibleBarriers" unique_id=535391110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.792812, 0, -4.864999)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/InvisibleBarriers/Left" unique_id=195613664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.9716797, 1.4081116)
+shape = SubResource("BoxShape3D_183j4")
+
+[node name="Right" type="StaticBody3D" parent="Scene/InvisibleBarriers" unique_id=1744506735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.39569, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/InvisibleBarriers/Right" unique_id=841446104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.965685, -3.442379)
+shape = SubResource("BoxShape3D_183j4")
+
+[node name="Front" type="StaticBody3D" parent="Scene/InvisibleBarriers" unique_id=1606565163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.209175, 0, -3.5782986)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/InvisibleBarriers/Front" unique_id=1147449610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1247025, 4.965685, 6.172798)
+shape = SubResource("BoxShape3D_r8xcs")
+
+[node name="Background" type="CSGBox3D" parent="Scene" unique_id=633973180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.782959, 6.7303867, -13.809951)
+use_collision = true
+size = Vector3(66.33057, 13.416229, 1)
+
+[node name="Player" parent="." unique_id=482957940 instance=ExtResource("7_183j4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.95, -8.87682)
+
+[node name="Objects" type="Node3D" parent="." unique_id=1766567538]
+
+[node name="Camera" type="Node3D" parent="." unique_id=278784149]
+
+[node name="Camera3D" type="Camera3D" parent="Camera" unique_id=1288109336]
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 0.9063077, 0.42261818, 0, -0.42261824, 0.9063076, 3.5, 7.5, 10)
+top_level = true
+
+[node name="PixelArtPostProcess" parent="Camera/Camera3D" unique_id=1995416460 instance=ExtResource("1_xeyys")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+material_override = SubResource("ShaderMaterial_jsk65")
+mesh = SubResource("QuadMesh_0g6k4")
+
+[node name="PhantomCameraHost" type="Node" parent="Camera/Camera3D" unique_id=1929817196]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("3_r8xcs")
+
+[node name="PhantomCamera3D" type="Node3D" parent="Camera" unique_id=1069194836]
+transform = Transform3D(1, 0, 0, 0, 0.9063077, 0.42261818, 0, -0.42261824, 0.9063076, 3.5, 7.5, 10)
+script = ExtResource("4_47gos")
+tween_resource = SubResource("Resource_ukdcu")
+camera_3d_resource = SubResource("Resource_uwtwj")
+
+[editable path="Player"]

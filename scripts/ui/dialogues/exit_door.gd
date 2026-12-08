@@ -1,7 +1,7 @@
 class_name ExitDoor extends Interactable
 
 # Variables
-const BUS_STATION_SCENE_PATH := "res://scenes/environments/bus_station.tscn"
+const BUS_STATION_SCENE_PATH := "res://scenes/environments/bus_stop.tscn"
 
 
 func can_leave() -> bool:
