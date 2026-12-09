@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bjmhsa10q8y3a" path="res://assets/models/glb/bus_stop/sidewalk_piece.glb" id="1_r8xcs"]
 [ext_resource type="PackedScene" uid="uid://dshpftrer3k5t" path="res://scenes/components/pixel_art_post_process.tscn" id="1_xeyys"]
 [ext_resource type="Shader" uid="uid://flofkj6tr0ys" path="res://resources/shaders/screen_pixelation.gdshader" id="2_183j4"]
+[ext_resource type="PackedScene" uid="uid://bygbpx02p2m17" path="res://assets/models/glb/bus_stop/bin.glb" id="3_47gos"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_r8xcs"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_47gos"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="5_gp6xg"]
@@ -58,6 +59,9 @@ size = Vector3(1, 9.357422, 19.851555)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_r8xcs"]
 size = Vector3(29.18602, 9.357422, 0.5840912)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wfxgp"]
+size = Vector3(1.5032654, 4, 2.0835724)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jsk65"]
 render_priority = -1
@@ -303,7 +307,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.3, 0, -12)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.3, 0, -12)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/Sidewalk" unique_id=415018206]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7854004, 0, -5.985832)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7854004, 0.10132569, -5.985832)
 shape = SubResource("BoxShape3D_7e6ji")
 
 [node name="Street" type="CSGBox3D" parent="Scene" unique_id=1499347069]
@@ -341,9 +345,18 @@ use_collision = true
 size = Vector3(68.092316, 13.416229, 1)
 
 [node name="Player" parent="." unique_id=482957940 instance=ExtResource("7_183j4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.95, -8.87682)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.2424471, -8.87682)
 
 [node name="Objects" type="Node3D" parent="." unique_id=1766567538]
+
+[node name="Bin" type="StaticBody3D" parent="Objects" unique_id=958705897]
+transform = Transform3D(-3.278354e-08, 0, 0.75, 0, 0.75, 0, -0.75, 0, -3.278354e-08, -10.4, 0.55, -3)
+
+[node name="Bin" parent="Objects/Bin" unique_id=2146954272 instance=ExtResource("3_47gos")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Bin" unique_id=1153648278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000289917, 2.185913, -0.39173126)
+shape = SubResource("BoxShape3D_wfxgp")
 
 [node name="Camera" type="Node3D" parent="." unique_id=278784149]
 
