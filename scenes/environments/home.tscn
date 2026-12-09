@@ -156,7 +156,7 @@ environment = SubResource("Environment_s3b7j")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="Environment" unique_id=1490698663]
+[node name="Rain" type="GPUParticles3D" parent="Environment" unique_id=1490698663]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.308957, 9.440408, 4.376922)
 amount = 25
 randomness = 0.5
