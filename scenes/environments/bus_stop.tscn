@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://nl25nt6koc0c"]
 
+[ext_resource type="PackedScene" uid="uid://bjmhsa10q8y3a" path="res://assets/models/glb/bus_stop/sidewalk_piece.glb" id="1_r8xcs"]
 [ext_resource type="PackedScene" uid="uid://dshpftrer3k5t" path="res://scenes/components/pixel_art_post_process.tscn" id="1_xeyys"]
 [ext_resource type="Shader" uid="uid://flofkj6tr0ys" path="res://resources/shaders/screen_pixelation.gdshader" id="2_183j4"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_r8xcs"]
@@ -46,8 +47,8 @@ use_particle_trails = true
 material = SubResource("StandardMaterial3D_15yr6")
 curve = SubResource("Curve_s83rt")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xeyys"]
-albedo_color = Color(0.14509805, 0.09019608, 0.14117648, 1)
+[sub_resource type="BoxShape3D" id="BoxShape3D_7e6ji"]
+size = Vector3(30.510742, 1, 16.031967)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_183j4"]
 albedo_color = Color(0.03529412, 0.015686275, 0.07450981, 1)
@@ -95,16 +96,220 @@ draw_pass_1 = SubResource("RibbonTrailMesh_47gos")
 
 [node name="Scene" type="Node3D" parent="." unique_id=1523351166]
 
-[node name="Sidewalk" type="CSGBox3D" parent="Scene" unique_id=117144013]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6691275, 0.09226686, -5.515471)
-use_collision = true
-size = Vector3(67.765755, 0.3961792, 15.764758)
-material = SubResource("StandardMaterial3D_xeyys")
+[node name="Sidewalk" type="StaticBody3D" parent="Scene" unique_id=1871667786]
+
+[node name="SidewalkPiece" parent="Scene/Sidewalk" unique_id=707755959 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.7, 0, 0)
+
+[node name="SidewalkPiece2" parent="Scene/Sidewalk" unique_id=13407695 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.7, 0, 0)
+
+[node name="SidewalkPiece3" parent="Scene/Sidewalk" unique_id=731495140 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.7, 0, 0)
+
+[node name="SidewalkPiece4" parent="Scene/Sidewalk" unique_id=511983970 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.7, 0, 0)
+
+[node name="SidewalkPiece5" parent="Scene/Sidewalk" unique_id=1103520792 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.7, 0, 0)
+
+[node name="SidewalkPiece6" parent="Scene/Sidewalk" unique_id=726805865 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.7, 0, 0)
+
+[node name="SidewalkPiece7" parent="Scene/Sidewalk" unique_id=1392658952 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.7, 0, 0)
+
+[node name="SidewalkPiece8" parent="Scene/Sidewalk" unique_id=288120157 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7, 0, 0)
+
+[node name="SidewalkPiece9" parent="Scene/Sidewalk" unique_id=832577893 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 0, 0)
+
+[node name="SidewalkPiece10" parent="Scene/Sidewalk" unique_id=1099876189 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0, 0)
+
+[node name="SidewalkPiece11" parent="Scene/Sidewalk" unique_id=1894001155 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0, 0)
+
+[node name="SidewalkPiece12" parent="Scene/Sidewalk" unique_id=465717408 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.3, 0, 0)
+
+[node name="SidewalkPiece13" parent="Scene/Sidewalk" unique_id=941584169 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.3, 0, 0)
+
+[node name="SidewalkPiece14" parent="Scene/Sidewalk" unique_id=292254578 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.3, 0, 0)
+
+[node name="SidewalkPiece15" parent="Scene/Sidewalk" unique_id=1339768699 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.3, 0, 0)
+
+[node name="SidewalkPiece16" parent="Scene/Sidewalk" unique_id=539548038 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.3, 0, 0)
+
+[node name="SidewalkPiece17" parent="Scene/Sidewalk" unique_id=1408539067 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.3, 0, 0)
+
+[node name="SidewalkPiece18" parent="Scene/Sidewalk" unique_id=1839676239 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.7, 0, -4)
+
+[node name="SidewalkPiece19" parent="Scene/Sidewalk" unique_id=2022120821 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.7, 0, -4)
+
+[node name="SidewalkPiece20" parent="Scene/Sidewalk" unique_id=903616143 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.7, 0, -4)
+
+[node name="SidewalkPiece21" parent="Scene/Sidewalk" unique_id=607226546 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.7, 0, -4)
+
+[node name="SidewalkPiece22" parent="Scene/Sidewalk" unique_id=1593515145 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.7, 0, -4)
+
+[node name="SidewalkPiece23" parent="Scene/Sidewalk" unique_id=245448763 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.7, 0, -4)
+
+[node name="SidewalkPiece24" parent="Scene/Sidewalk" unique_id=338220902 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.7, 0, -4)
+
+[node name="SidewalkPiece25" parent="Scene/Sidewalk" unique_id=429608622 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7, 0, -4)
+
+[node name="SidewalkPiece26" parent="Scene/Sidewalk" unique_id=1323394910 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 0, -4)
+
+[node name="SidewalkPiece27" parent="Scene/Sidewalk" unique_id=1600561157 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0, -4)
+
+[node name="SidewalkPiece28" parent="Scene/Sidewalk" unique_id=743824201 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0, -4)
+
+[node name="SidewalkPiece29" parent="Scene/Sidewalk" unique_id=931973689 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.3, 0, -4)
+
+[node name="SidewalkPiece30" parent="Scene/Sidewalk" unique_id=203922567 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.3, 0, -4)
+
+[node name="SidewalkPiece31" parent="Scene/Sidewalk" unique_id=1876754897 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.3, 0, -4)
+
+[node name="SidewalkPiece32" parent="Scene/Sidewalk" unique_id=747273888 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.3, 0, -4)
+
+[node name="SidewalkPiece33" parent="Scene/Sidewalk" unique_id=1843068907 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.3, 0, -4)
+
+[node name="SidewalkPiece34" parent="Scene/Sidewalk" unique_id=1193941400 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.3, 0, -4)
+
+[node name="SidewalkPiece35" parent="Scene/Sidewalk" unique_id=833175725 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.7, 0, -8)
+
+[node name="SidewalkPiece36" parent="Scene/Sidewalk" unique_id=217725686 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.7, 0, -8)
+
+[node name="SidewalkPiece37" parent="Scene/Sidewalk" unique_id=1839043685 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.7, 0, -8)
+
+[node name="SidewalkPiece38" parent="Scene/Sidewalk" unique_id=1975520216 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.7, 0, -8)
+
+[node name="SidewalkPiece39" parent="Scene/Sidewalk" unique_id=1092834922 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.7, 0, -8)
+
+[node name="SidewalkPiece40" parent="Scene/Sidewalk" unique_id=1885373233 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.7, 0, -8)
+
+[node name="SidewalkPiece41" parent="Scene/Sidewalk" unique_id=1609421834 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.7, 0, -8)
+
+[node name="SidewalkPiece42" parent="Scene/Sidewalk" unique_id=2092372614 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7, 0, -8)
+
+[node name="SidewalkPiece43" parent="Scene/Sidewalk" unique_id=1278689553 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 0, -8)
+
+[node name="SidewalkPiece44" parent="Scene/Sidewalk" unique_id=2037547185 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0, -8)
+
+[node name="SidewalkPiece45" parent="Scene/Sidewalk" unique_id=1927332898 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0, -8)
+
+[node name="SidewalkPiece46" parent="Scene/Sidewalk" unique_id=1492993749 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.3, 0, -8)
+
+[node name="SidewalkPiece47" parent="Scene/Sidewalk" unique_id=1071089259 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.3, 0, -8)
+
+[node name="SidewalkPiece48" parent="Scene/Sidewalk" unique_id=1655303581 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.3, 0, -8)
+
+[node name="SidewalkPiece49" parent="Scene/Sidewalk" unique_id=975324060 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.3, 0, -8)
+
+[node name="SidewalkPiece50" parent="Scene/Sidewalk" unique_id=1074497873 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.3, 0, -8)
+
+[node name="SidewalkPiece51" parent="Scene/Sidewalk" unique_id=361392560 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.3, 0, -8)
+
+[node name="SidewalkPiece52" parent="Scene/Sidewalk" unique_id=1523067303 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.7, 0, -12)
+
+[node name="SidewalkPiece53" parent="Scene/Sidewalk" unique_id=1752526150 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.7, 0, -12)
+
+[node name="SidewalkPiece54" parent="Scene/Sidewalk" unique_id=1378579011 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.7, 0, -12)
+
+[node name="SidewalkPiece55" parent="Scene/Sidewalk" unique_id=427333118 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.7, 0, -12)
+
+[node name="SidewalkPiece56" parent="Scene/Sidewalk" unique_id=1680352549 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.7, 0, -12)
+
+[node name="SidewalkPiece57" parent="Scene/Sidewalk" unique_id=17816817 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.7, 0, -12)
+
+[node name="SidewalkPiece58" parent="Scene/Sidewalk" unique_id=1616278459 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.7, 0, -12)
+
+[node name="SidewalkPiece59" parent="Scene/Sidewalk" unique_id=1035517408 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7, 0, -12)
+
+[node name="SidewalkPiece60" parent="Scene/Sidewalk" unique_id=393107690 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 0, -12)
+
+[node name="SidewalkPiece61" parent="Scene/Sidewalk" unique_id=2003271548 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0, -12)
+
+[node name="SidewalkPiece62" parent="Scene/Sidewalk" unique_id=2032702196 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 0, -12)
+
+[node name="SidewalkPiece63" parent="Scene/Sidewalk" unique_id=254580306 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.3, 0, -12)
+
+[node name="SidewalkPiece64" parent="Scene/Sidewalk" unique_id=103178102 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.3, 0, -12)
+
+[node name="SidewalkPiece65" parent="Scene/Sidewalk" unique_id=717736011 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.3, 0, -12)
+
+[node name="SidewalkPiece66" parent="Scene/Sidewalk" unique_id=1396622404 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.3, 0, -12)
+
+[node name="SidewalkPiece67" parent="Scene/Sidewalk" unique_id=770334060 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.3, 0, -12)
+
+[node name="SidewalkPiece68" parent="Scene/Sidewalk" unique_id=462333947 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.3, 0, -12)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/Sidewalk" unique_id=415018206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7854004, 0, -5.985832)
+shape = SubResource("BoxShape3D_7e6ji")
 
 [node name="Street" type="CSGBox3D" parent="Scene" unique_id=1499347069]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1760426, -0.28245386, 4.4594736)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1760426, -0.19524881, 4.1511483)
 use_collision = true
-size = Vector3(55.607967, 0.3961792, 4.1495113)
+size = Vector3(55.607967, 0.41305542, 4.766162)
 material = SubResource("StandardMaterial3D_183j4")
 
 [node name="InvisibleBarriers" type="Node3D" parent="Scene" unique_id=185461039]
@@ -131,9 +336,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1247025, 4.965685, 6.172798
 shape = SubResource("BoxShape3D_r8xcs")
 
 [node name="Background" type="CSGBox3D" parent="Scene" unique_id=633973180]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.782959, 6.7303867, -13.809951)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4593658, 6.7303867, -14.509951)
 use_collision = true
-size = Vector3(66.33057, 13.416229, 1)
+size = Vector3(68.092316, 13.416229, 1)
 
 [node name="Player" parent="." unique_id=482957940 instance=ExtResource("7_183j4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.95, -8.87682)
