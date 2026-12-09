@@ -14,12 +14,12 @@
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 
-[sub_resource type="Sky" id="Sky_uwrxv"]
+[sub_resource type="Sky" id="Sky_47gos"]
 sky_material = SubResource("ProceduralSkyMaterial_xeyys")
 
 [sub_resource type="Environment" id="Environment_183j4"]
 background_mode = 2
-sky = SubResource("Sky_uwrxv")
+sky = SubResource("Sky_47gos")
 glow_enabled = true
 volumetric_fog_enabled = true
 volumetric_fog_density = 0.01
@@ -33,12 +33,12 @@ scale_min = 0.8
 scale_max = 1.35
 collision_mode = 2
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_RainSplash"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mbx0w"]
 shading_mode = 0
 albedo_color = Color(0.8156863, 0.85882354, 0.85490197, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_RainSplash"]
-material = SubResource("StandardMaterial3D_RainSplash")
+material = SubResource("StandardMaterial3D_mbx0w")
 radius = 0.05
 height = 0.1
 radial_segments = 6
@@ -57,12 +57,12 @@ collision_bounce = 0.0
 sub_emitter_mode = 3
 sub_emitter_amount_at_collision = 8
 
-[sub_resource type="Curve" id="Curve_s83rt"]
+[sub_resource type="Curve" id="Curve_jsk65"]
 _limits = [0.0, 0.1, 0.0, 1.0]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.03539823, 0.061797746), 0.3231869, 0.3231869, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 3
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_15yr6"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0g6k4"]
 cull_mode = 2
 shading_mode = 0
 vertex_color_use_as_albedo = true
@@ -70,8 +70,8 @@ albedo_color = Color(0.81700003, 0.86, 0.8564167, 1)
 use_particle_trails = true
 
 [sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_47gos"]
-material = SubResource("StandardMaterial3D_15yr6")
-curve = SubResource("Curve_s83rt")
+material = SubResource("StandardMaterial3D_0g6k4")
+curve = SubResource("Curve_jsk65")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7e6ji"]
 size = Vector3(30.510742, 1, 16.031967)
@@ -116,14 +116,14 @@ shadow_enabled = true
 
 [node name="RainSplash" type="GPUParticles3D" parent="Environment" unique_id=124434828]
 amount = 2048
-lifetime = 0.35
-fixed_fps = 60
+lifetime = 0.25
+fixed_fps = 120
 visibility_aabb = AABB(-35, -4, -16, 75, 12, 27)
 process_material = SubResource("ParticleProcessMaterial_RainSplash")
 draw_pass_1 = SubResource("SphereMesh_RainSplash")
 
 [node name="Rain" type="GPUParticles3D" parent="Environment" unique_id=425492764]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1850653, 14.365679, -0.60589314)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1850653, 11.82844, -0.60589314)
 amount = 300
 sub_emitter = NodePath("../RainSplash")
 lifetime = 1.5
