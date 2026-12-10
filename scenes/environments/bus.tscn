@@ -21,10 +21,14 @@ sky_material = SubResource("ProceduralSkyMaterial_qas7a")
 background_mode = 2
 sky = SubResource("Sky_uwrxv")
 glow_enabled = true
+volumetric_fog_enabled = true
 
 [sub_resource type="FogMaterial" id="FogMaterial_0htan"]
 density = -0.1
 edge_fade = 0.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wfxgp"]
+size = Vector3(1, 3, 3)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7e6ji"]
 size = Vector3(32, 2.3, 2)
@@ -56,8 +60,8 @@ transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545
 shadow_enabled = true
 
 [node name="InteriorFogExclusion" type="FogVolume" parent="Environment" unique_id=429384577]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.221, 4.102481, 1.61064)
-size = Vector3(32, 8.416608, 18.388273)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5209992, 2.9107842, 0.004776478)
+size = Vector3(34, 7, 8)
 material = SubResource("FogMaterial_0htan")
 
 [node name="Scene" type="Node3D" parent="." unique_id=1044202955]
@@ -67,122 +71,145 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, -0.3, 0)
 use_collision = true
 size = Vector3(32, 0.6, 7)
 
+[node name="Ceiling" type="CSGBox3D" parent="Scene" unique_id=1000184100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 6.1, 0)
+use_collision = true
+size = Vector3(32, 0.6, 7)
+
+[node name="InvisibleBarrier" type="StaticBody3D" parent="Scene" unique_id=542285080]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/InvisibleBarrier" unique_id=855996516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.6, 1.5, 0)
+shape = SubResource("BoxShape3D_wfxgp")
+
 [node name="Walls" type="Node3D" parent="Scene" unique_id=97951073]
 
 [node name="Left" type="CSGBox3D" parent="Scene/Walls" unique_id=396422016]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, -0.1, 3.75)
-size = Vector3(32, 1, 0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 2.9, 3.75)
+size = Vector3(32, 7, 0.5)
 
 [node name="Right" type="CSGBox3D" parent="Scene/Walls" unique_id=1392175515]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5000005, -0.1, -3.75)
-size = Vector3(32, 1, 0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5000005, 2.9, -3.75)
+size = Vector3(32, 7, 0.5)
 
-[node name="Seats1" type="StaticBody3D" parent="Scene" unique_id=298784541]
+[node name="Front" type="CSGBox3D" parent="Scene/Walls" unique_id=1472155164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 2.8999996, 0)
+use_collision = true
+size = Vector3(1, 7, 8)
 
-[node name="BusSeat" parent="Scene/Seats1" unique_id=818599021 instance=ExtResource("1_xqgtv")]
+[node name="Back" type="CSGBox3D" parent="Scene/Walls" unique_id=1303565513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 2.8999996, 0)
+use_collision = true
+size = Vector3(1, 7, 8)
+
+[node name="Seats" type="Node3D" parent="Scene" unique_id=296842622]
+
+[node name="Seats1" type="StaticBody3D" parent="Scene/Seats" unique_id=298784541]
+
+[node name="BusSeat" parent="Scene/Seats/Seats1" unique_id=818599021 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -2.5)
 
-[node name="BusSeat2" parent="Scene/Seats1" unique_id=621009284 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat2" parent="Scene/Seats/Seats1" unique_id=621009284 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17, 0, -2.5)
 
-[node name="BusSeat3" parent="Scene/Seats1" unique_id=720429965 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat3" parent="Scene/Seats/Seats1" unique_id=720429965 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -2.5)
 
-[node name="BusSeat4" parent="Scene/Seats1" unique_id=1031642952 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat4" parent="Scene/Seats/Seats1" unique_id=1031642952 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13, 0, -2.5)
 
-[node name="BusSeat5" parent="Scene/Seats1" unique_id=1256943234 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat5" parent="Scene/Seats/Seats1" unique_id=1256943234 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -2.5)
 
-[node name="BusSeat6" parent="Scene/Seats1" unique_id=1349225726 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat6" parent="Scene/Seats/Seats1" unique_id=1349225726 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9, 0, -2.5)
 
-[node name="BusSeat7" parent="Scene/Seats1" unique_id=397227925 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat7" parent="Scene/Seats/Seats1" unique_id=397227925 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -2.5)
 
-[node name="BusSeat8" parent="Scene/Seats1" unique_id=733555975 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat8" parent="Scene/Seats/Seats1" unique_id=733555975 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5, 0, -2.5)
 
-[node name="BusSeat9" parent="Scene/Seats1" unique_id=1316942126 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat9" parent="Scene/Seats/Seats1" unique_id=1316942126 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2.5)
 
-[node name="BusSeat10" parent="Scene/Seats1" unique_id=1342375993 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat10" parent="Scene/Seats/Seats1" unique_id=1342375993 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1, 0, -2.5)
 
-[node name="BusSeat11" parent="Scene/Seats1" unique_id=436604810 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat11" parent="Scene/Seats/Seats1" unique_id=436604810 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -2.5)
 
-[node name="BusSeat12" parent="Scene/Seats1" unique_id=182886324 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat12" parent="Scene/Seats/Seats1" unique_id=182886324 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3, 0, -2.5)
 
-[node name="BusSeat13" parent="Scene/Seats1" unique_id=1614022984 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat13" parent="Scene/Seats/Seats1" unique_id=1614022984 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -2.5)
 
-[node name="BusSeat14" parent="Scene/Seats1" unique_id=1438858230 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat14" parent="Scene/Seats/Seats1" unique_id=1438858230 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7, 0, -2.5)
 
-[node name="BusSeat15" parent="Scene/Seats1" unique_id=1722971868 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat15" parent="Scene/Seats/Seats1" unique_id=1722971868 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -2.5)
 
-[node name="BusSeat16" parent="Scene/Seats1" unique_id=212186274 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat16" parent="Scene/Seats/Seats1" unique_id=212186274 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11, 0, -2.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/Seats1" unique_id=1820912525]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/Seats/Seats1" unique_id=1820912525]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1.15, -2.5)
 shape = SubResource("BoxShape3D_7e6ji")
 
-[node name="Seats2" type="StaticBody3D" parent="Scene" unique_id=57374168]
+[node name="Seats2" type="StaticBody3D" parent="Scene/Seats" unique_id=57374168]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
 
-[node name="BusSeat" parent="Scene/Seats2" unique_id=260738105 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat" parent="Scene/Seats/Seats2" unique_id=260738105 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -2.5)
 
-[node name="BusSeat2" parent="Scene/Seats2" unique_id=2015207162 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat2" parent="Scene/Seats/Seats2" unique_id=2015207162 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17, 0, -2.5)
 
-[node name="BusSeat3" parent="Scene/Seats2" unique_id=665879159 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat3" parent="Scene/Seats/Seats2" unique_id=665879159 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -2.5)
 
-[node name="BusSeat4" parent="Scene/Seats2" unique_id=1649709270 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat4" parent="Scene/Seats/Seats2" unique_id=1649709270 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13, 0, -2.5)
 
-[node name="BusSeat5" parent="Scene/Seats2" unique_id=2112726433 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat5" parent="Scene/Seats/Seats2" unique_id=2112726433 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -2.5)
 
-[node name="BusSeat6" parent="Scene/Seats2" unique_id=1037246325 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat6" parent="Scene/Seats/Seats2" unique_id=1037246325 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9, 0, -2.5)
 
-[node name="BusSeat7" parent="Scene/Seats2" unique_id=1147484807 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat7" parent="Scene/Seats/Seats2" unique_id=1147484807 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -2.5)
 
-[node name="BusSeat8" parent="Scene/Seats2" unique_id=1656944379 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat8" parent="Scene/Seats/Seats2" unique_id=1656944379 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5, 0, -2.5)
 
-[node name="BusSeat9" parent="Scene/Seats2" unique_id=912475694 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat9" parent="Scene/Seats/Seats2" unique_id=912475694 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2.5)
 
-[node name="BusSeat10" parent="Scene/Seats2" unique_id=1114802841 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat10" parent="Scene/Seats/Seats2" unique_id=1114802841 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1, 0, -2.5)
 
-[node name="BusSeat11" parent="Scene/Seats2" unique_id=2035604210 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat11" parent="Scene/Seats/Seats2" unique_id=2035604210 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -2.5)
 
-[node name="BusSeat12" parent="Scene/Seats2" unique_id=2027026157 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat12" parent="Scene/Seats/Seats2" unique_id=2027026157 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3, 0, -2.5)
 
-[node name="BusSeat13" parent="Scene/Seats2" unique_id=1100348946 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat13" parent="Scene/Seats/Seats2" unique_id=1100348946 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -2.5)
 
-[node name="BusSeat14" parent="Scene/Seats2" unique_id=1309607148 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat14" parent="Scene/Seats/Seats2" unique_id=1309607148 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7, 0, -2.5)
 
-[node name="BusSeat15" parent="Scene/Seats2" unique_id=1285198418 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat15" parent="Scene/Seats/Seats2" unique_id=1285198418 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -2.5)
 
-[node name="BusSeat16" parent="Scene/Seats2" unique_id=429216943 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat16" parent="Scene/Seats/Seats2" unique_id=429216943 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -11, 0, -2.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/Seats2" unique_id=343625695]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/Seats/Seats2" unique_id=343625695]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1.15, -2.5)
 shape = SubResource("BoxShape3D_7e6ji")
 
@@ -349,13 +376,13 @@ texture_filter = 0
 texture = ExtResource("2_jnvd8")
 
 [node name="Player" parent="." unique_id=482957940 instance=ExtResource("2_7vdg5")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18.238256, 1.6500001, 0)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.238256, 1.6500001, 0)
 
 [node name="Camera" type="Node3D" parent="." unique_id=266372184]
 
 [node name="Camera3D" type="Camera3D" parent="Camera" unique_id=204742419]
 physics_interpolation_mode = 2
-transform = Transform3D(-4.3710497e-08, -0.42261824, 0.90628904, 0, 0.9063077, 0.42260954, -0.9999796, 1.847323e-08, -3.961515e-08, 23.238256, 7.0726185, -0.9063077)
+transform = Transform3D(-0.42260948, -0.38302204, 0.8213741, 0, 0.90630734, 0.42260817, -0.9062888, 0.17860614, -0.38301313, 15.855234, 5.5726185, -2.3213937)
 top_level = true
 
 [node name="PixelArtPostProcess" parent="Camera/Camera3D" unique_id=1995416460 instance=ExtResource("3_jnvd8")]
@@ -369,15 +396,15 @@ process_physics_priority = 300
 script = ExtResource("5_o8o6b")
 
 [node name="PhantomCamera3D" type="Node3D" parent="Camera" unique_id=583314449 node_paths=PackedStringArray("follow_target")]
-transform = Transform3D(-4.3710497e-08, -0.42261824, 0.90628904, 0, 0.9063077, 0.42260954, -0.9999796, 1.847323e-08, -3.961515e-08, 23.238256, 7.0726185, -0.9063077)
+transform = Transform3D(-0.42260948, -0.38302204, 0.8213741, 0, 0.90630734, 0.42260817, -0.9062888, 0.17860614, -0.38301313, 15.855234, 5.5726185, -2.3213937)
 script = ExtResource("6_wro8o")
 follow_mode = 6
 follow_target = NodePath("../../Player")
 tween_resource = SubResource("Resource_35tct")
 camera_3d_resource = SubResource("Resource_p8t1o")
-follow_offset = Vector3(5, 5, 0)
+follow_offset = Vector3(5, 3.5, -1.5)
 vertical_rotation_offset = 0.4363323129985824
-horizontal_rotation_offset = -1.5707963267948966
+horizontal_rotation_offset = -2.007128639793479
 align_transform_with_view = Callable()
 align_position_with_view = Callable()
 align_rotation_with_view = Callable()
