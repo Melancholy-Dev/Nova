@@ -382,7 +382,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.2
 
 [node name="Camera3D" type="Camera3D" parent="Camera" unique_id=204742419]
 physics_interpolation_mode = 2
-transform = Transform3D(-0.42260948, -0.38302204, 0.8213741, 0, 0.90630734, 0.42260817, -0.9062888, 0.17860614, -0.38301313, 15.855234, 5.5726185, -2.3213937)
+transform = Transform3D(-0.42260948, -0.38302204, 0.8213741, 0, 0.90630734, 0.42260817, -0.9062888, 0.17860614, -0.38301313, 15.855234, 5.3226185, -2.3213937)
 top_level = true
 
 [node name="PixelArtPostProcess" parent="Camera/Camera3D" unique_id=1995416460 instance=ExtResource("3_jnvd8")]
@@ -396,13 +396,13 @@ process_physics_priority = 300
 script = ExtResource("5_o8o6b")
 
 [node name="PhantomCamera3D" type="Node3D" parent="Camera" unique_id=583314449 node_paths=PackedStringArray("follow_target")]
-transform = Transform3D(-0.42260948, -0.38302204, 0.8213741, 0, 0.90630734, 0.42260817, -0.9062888, 0.17860614, -0.38301313, 15.855234, 5.5726185, -2.3213937)
+transform = Transform3D(-0.42260948, -0.38302204, 0.8213741, 0, 0.90630734, 0.42260817, -0.9062888, 0.17860614, -0.38301313, 15.855234, 5.3226185, -2.3213937)
 script = ExtResource("6_wro8o")
 follow_mode = 6
 follow_target = NodePath("../../Player")
 tween_resource = SubResource("Resource_35tct")
 camera_3d_resource = SubResource("Resource_p8t1o")
-follow_offset = Vector3(5, 3.5, -1.5)
+follow_offset = Vector3(5, 3.25, -1.5)
 vertical_rotation_offset = 0.4363323129985824
 horizontal_rotation_offset = -2.007128639793479
 align_transform_with_view = Callable()

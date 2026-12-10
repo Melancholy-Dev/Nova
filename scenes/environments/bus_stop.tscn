@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bjmhsa10q8y3a" path="res://assets/models/glb/bus_stop/sidewalk_piece.glb" id="1_r8xcs"]
 [ext_resource type="PackedScene" uid="uid://dshpftrer3k5t" path="res://scenes/components/pixel_art_post_process.tscn" id="1_xeyys"]
+[ext_resource type="PackedScene" uid="uid://0nij575ld44e" path="res://assets/models/glb/bus_stop/piece_of_paper.glb" id="2_53oai"]
 [ext_resource type="Shader" uid="uid://flofkj6tr0ys" path="res://resources/shaders/screen_pixelation.gdshader" id="2_183j4"]
 [ext_resource type="PackedScene" uid="uid://bygbpx02p2m17" path="res://assets/models/glb/bus_stop/bin.glb" id="3_47gos"]
 [ext_resource type="Script" uid="uid://cb0apl6px3xov" path="res://scripts/ui/dialogues/interactable.gd" id="3_gp6xg"]
@@ -13,7 +14,8 @@
 [ext_resource type="PackedScene" uid="uid://dtyij287gy86y" path="res://assets/models/glb/bus_stop/bench.glb" id="6_jsk65"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="6_mbx0w"]
 [ext_resource type="PackedScene" uid="uid://bvlrrlfax8cvn" path="res://scenes/components/player.tscn" id="7_183j4"]
-[ext_resource type="Script" uid="uid://dt05l50wfqy7p" path="res://scripts/environments/bus_stop.gd" id="8_arrival"]
+[ext_resource type="Script" uid="uid://dt05l50wfqy7p" path="res://scripts/environments/bus_stop.gd" id="8_m41al"]
+[ext_resource type="PackedScene" uid="uid://h7sv05fiw30q" path="res://assets/models/glb/bus_stop/bus_stop.glb" id="10_kde2a"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xeyys"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -29,7 +31,7 @@ glow_enabled = true
 volumetric_fog_enabled = true
 volumetric_fog_density = 0.01
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_RainSplash"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_c0a4e"]
 direction = Vector3(0, 1, 0)
 initial_velocity_min = 2.5
 initial_velocity_max = 3.5
@@ -42,7 +44,7 @@ collision_mode = 2
 shading_mode = 0
 albedo_color = Color(0.8156863, 0.85882354, 0.85490197, 1)
 
-[sub_resource type="SphereMesh" id="SphereMesh_RainSplash"]
+[sub_resource type="SphereMesh" id="SphereMesh_6h015"]
 material = SubResource("StandardMaterial3D_mbx0w")
 radius = 0.05
 height = 0.1
@@ -99,6 +101,15 @@ size = Vector3(1.5032654, 4, 2.0835724)
 [sub_resource type="BoxShape3D" id="BoxShape3D_15yr6"]
 size = Vector3(3, 2.5, 1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_s83rt"]
+size = Vector3(4, 7, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_53oai"]
+size = Vector3(0.001, 7, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kde2a"]
+size = Vector3(1.5, 1.6, 5.5)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jsk65"]
 render_priority = -1
 shader = ExtResource("2_183j4")
@@ -115,7 +126,7 @@ script = ExtResource("5_gp6xg")
 script = ExtResource("6_mbx0w")
 
 [node name="BusStop" type="Node3D" unique_id=334648814 node_paths=PackedStringArray("bus")]
-script = ExtResource("8_arrival")
+script = ExtResource("8_m41al")
 bus = NodePath("Scene/BusPlaceholder")
 
 [node name="Environment" type="Node3D" parent="." unique_id=246488047]
@@ -132,8 +143,8 @@ amount = 2048
 lifetime = 0.25
 fixed_fps = 120
 visibility_aabb = AABB(-35, -4, -16, 75, 12, 27)
-process_material = SubResource("ParticleProcessMaterial_RainSplash")
-draw_pass_1 = SubResource("SphereMesh_RainSplash")
+process_material = SubResource("ParticleProcessMaterial_c0a4e")
+draw_pass_1 = SubResource("SphereMesh_6h015")
 
 [node name="Rain" type="GPUParticles3D" parent="Environment" unique_id=425492764]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1850653, 11.82844, -0.60589314)
@@ -152,6 +163,28 @@ draw_pass_1 = SubResource("RibbonTrailMesh_47gos")
 [node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="Environment" unique_id=939356867]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.4085579, -6)
 size = Vector3(67.65387, 2, 16.099182)
+
+[node name="GPUParticlesCollisionBox2DBusStop" type="Node3D" parent="Environment" unique_id=39715462]
+
+[node name="GPUParticlesCollisionBox3D2" type="GPUParticlesCollisionBox3D" parent="Environment/GPUParticlesCollisionBox2DBusStop" unique_id=184408044]
+transform = Transform3D(5.6, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 7.3695855, -4.126)
+size = Vector3(2, 0.4, 2)
+
+[node name="GPUParticlesCollisionBox3D3" type="GPUParticlesCollisionBox3D" parent="Environment/GPUParticlesCollisionBox2DBusStop" unique_id=441650164]
+transform = Transform3D(5.6, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 6.9695854, -5.526)
+size = Vector3(2, 0.4, 0.8)
+
+[node name="GPUParticlesCollisionBox3D4" type="GPUParticlesCollisionBox3D" parent="Environment/GPUParticlesCollisionBox2DBusStop" unique_id=1467668330]
+transform = Transform3D(5.6, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 6.9695854, -2.726)
+size = Vector3(2, 0.4, 0.8)
+
+[node name="GPUParticlesCollisionBox3D5" type="GPUParticlesCollisionBox3D" parent="Environment/GPUParticlesCollisionBox2DBusStop" unique_id=1800941332]
+transform = Transform3D(5.6, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 6.5695853, -2.1260002)
+size = Vector3(2, 0.4, 0.4)
+
+[node name="GPUParticlesCollisionBox3D6" type="GPUParticlesCollisionBox3D" parent="Environment/GPUParticlesCollisionBox2DBusStop" unique_id=2031232652]
+transform = Transform3D(5.6, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 6.5695853, -6.1260004)
+size = Vector3(2, 0.4, 0.4)
 
 [node name="StreetRainCollision" type="GPUParticlesCollisionBox3D" parent="Environment" unique_id=507735050]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1760426, -0.9887211, 4.1511483)
@@ -176,6 +209,12 @@ material = SubResource("StandardMaterial3D_183j4")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2000012, 0.25, 2.15)
 size = Vector3(55.600002, 0.5, 0.3)
 material = SubResource("StandardMaterial3D_jsk65")
+
+[node name="PieceOfPaper" parent="Scene/Sidewalk" unique_id=1214138840 instance=ExtResource("2_53oai")]
+transform = Transform3D(0.67973083, 0, -0.3169637, 0, 0.75, 0, 0.3169637, 0, 0.67973083, 9.2, 0.6, -1.5)
+
+[node name="PieceOfPaper2" parent="Scene/Sidewalk" unique_id=1815433801 instance=ExtResource("2_53oai")]
+transform = Transform3D(-0.53033006, 0, 0.53033006, 0, 0.75, 0, -0.53033006, 0, -0.53033006, -7.8, 0.6, -1.5)
 
 [node name="SidewalkPiece" parent="Scene/Sidewalk" unique_id=707755959 instance=ExtResource("1_r8xcs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.7, 0, 0)
@@ -418,7 +457,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.2424471, -8.87682)
 [node name="Objects" type="Node3D" parent="." unique_id=1766567538]
 
 [node name="Bin" type="StaticBody3D" parent="Objects" unique_id=958705897]
-transform = Transform3D(-3.278354e-08, 0, 0.75, 0, 0.75, 0, -0.75, 0, -3.278354e-08, -8.4, 0.55, -3)
+transform = Transform3D(-3.278354e-08, 0, 0.75, 0, 0.75, 0, -0.75, 0, -3.278354e-08, -8.4, 0.55, -5)
 script = ExtResource("3_gp6xg")
 dialogue_resource = ExtResource("4_mbx0w")
 
@@ -429,7 +468,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000289917, 2.185913, -0.39
 shape = SubResource("BoxShape3D_wfxgp")
 
 [node name="Bench" type="StaticBody3D" parent="Objects" unique_id=1142210086]
-transform = Transform3D(-1.25, 0, 1.8874475e-07, 0, 1.25, 0, -1.8874475e-07, 0, -1.25, 13.068219, 0.55, -2.4)
+transform = Transform3D(-1.25, 0, 1.8874475e-07, 0, 1.25, 0, -1.8874475e-07, 0, -1.25, 13.068219, 0.55, -4.4)
 script = ExtResource("3_gp6xg")
 dialogue_resource = ExtResource("6_0g6k4")
 
@@ -438,6 +477,31 @@ dialogue_resource = ExtResource("6_0g6k4")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Bench" unique_id=1425565442]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.74999994, 0.50000167)
 shape = SubResource("BoxShape3D_15yr6")
+
+[node name="BusStop" type="StaticBody3D" parent="Objects" unique_id=1106613563]
+transform = Transform3D(-3.278354e-08, 0, -0.75, 0, 0.75, 0, 0.75, 0, -3.278354e-08, 0, 0.6, 0)
+
+[node name="BusStop" parent="Objects/BusStop" unique_id=53239896 instance=ExtResource("10_kde2a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 1.7484555e-07)
+
+[node name="PieceOfPaper" parent="Objects/BusStop" unique_id=1525971175 instance=ExtResource("2_53oai")]
+transform = Transform3D(-6.556708e-08, 1.5, -6.556708e-08, 0, -6.556708e-08, -1.5, -1.5, -6.556708e-08, 2.8660279e-15, -7.466667, 4.1333327, -7.5999994)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/BusStop" unique_id=439448921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 3, 0.5)
+shape = SubResource("BoxShape3D_s83rt")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Objects/BusStop" unique_id=1284322947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5000005, 3, -10.5107565)
+shape = SubResource("BoxShape3D_s83rt")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Objects/BusStop" unique_id=1001676927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4995003, 3, -5.010756)
+shape = SubResource("BoxShape3D_53oai")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Objects/BusStop" unique_id=1563665884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7499995, 0.8000001, -2.760757)
+shape = SubResource("BoxShape3D_kde2a")
 
 [node name="Camera" type="Node3D" parent="." unique_id=278784149]
 

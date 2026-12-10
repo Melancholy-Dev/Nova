@@ -3,7 +3,9 @@ class_name Closet extends Interactable
 # Signals
 signal change_clothes_requested
 
+# Nodes
 var animation_manager: AnimationManager
+
 
 func _ready() -> void:
 	animation_manager = get_tree().get_first_node_in_group("animation_manager")

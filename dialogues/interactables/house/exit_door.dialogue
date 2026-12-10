@@ -2,7 +2,7 @@
 ...
 Non ho proprio voglia di uscire, [wait=0.2]vorrei solo potermi prendere un giorno per me stessa...
 Purtroppo devo proprio, [wait=0.2]non ho altra scelta.
-if can_leave():
+if state_manager.can_leave_home():
 	Ho fatto colazione e mi sono cambiata.
 	È ora di uscire. Vado alla fermata?
 	- Sì, esco
