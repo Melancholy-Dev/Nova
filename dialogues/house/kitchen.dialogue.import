@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cl8d00bv7cv86"
+path="res://.godot/imported/kitchen.dialogue-d3e5766bfc5e99d6975d67d865719be1.tres"
+
+[deps]
+
+source_file="res://dialogues/house/kitchen.dialogue"
+dest_files=["res://.godot/imported/kitchen.dialogue-d3e5766bfc5e99d6975d67d865719be1.tres"]
+
+[params]
+
+defaults=true

@@ -8,6 +8,7 @@ class_name SceneManager extends Node
 # Variables
 var _scene_transition_pending := false
 const HOME_SCENE_PATH := "res://scenes/environments/home.tscn"
+const BUS_SCENE_PATH := "res://scenes/environments/bus.tscn"
 
 
 func _ready() -> void:
@@ -34,7 +35,7 @@ func change_scene(scene_path: String) -> void:
 	world.add_child(packed_scene.instantiate())
 	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
 	if audio_manager != null:
-		audio_manager.play_rain_ambience(scene_path == HOME_SCENE_PATH)
+		audio_manager.play_rain_ambience(scene_path == HOME_SCENE_PATH or scene_path == BUS_SCENE_PATH)
 	animation_manager.fade_out_start()
 	await animation_manager.fade_out_finished
 	_scene_transition_pending = false

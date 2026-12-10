@@ -1,15 +1,15 @@
 class_name AudioManager extends Node
 
 # Files
-const OBJECT_INTERACTION := preload("res://assets/audio/sounds/object_interaction.wav")
-const FRIDGE_OPEN := preload("res://assets/audio/sounds/fridge/fridge_open.wav")
-const FRIDGE_CLOSE := preload("res://assets/audio/sounds/fridge/fridge_close.wav")
-const DOOR_OPEN := preload("res://assets/audio/sounds/door/door_open.wav")
-const DOOR_CLOSE := preload("res://assets/audio/sounds/door/door_close.wav")
+const OBJECT_INTERACTION := preload("res://assets/audio/sounds/interactables/object_interaction.wav")
+const FRIDGE_OPEN := preload("res://assets/audio/sounds/interactables/fridge/fridge_open.wav")
+const FRIDGE_CLOSE := preload("res://assets/audio/sounds/interactables/fridge/fridge_close.wav")
+const DOOR_OPEN := preload("res://assets/audio/sounds/interactables/door/door_open.wav")
+const DOOR_CLOSE := preload("res://assets/audio/sounds/interactables/door/door_close.wav")
 const UI_SELECT := preload("res://assets/audio/sounds/ui/ui_select.wav")
 const UI_CLICK := preload("res://assets/audio/sounds/ui/ui_click.wav")
-const RAIN_INSIDE: AudioStreamWAV = preload("res://assets/audio/sounds/ambience/rain/ambience_rain_inside.wav")
-const RAIN_OUTSIDE: AudioStreamWAV = preload("res://assets/audio/sounds/ambience/rain/ambience_rain.wav")
+const RAIN_INSIDE := preload("res://assets/audio/sounds/ambience/rain/ambience_rain_inside.wav")
+const RAIN_OUTSIDE := preload("res://assets/audio/sounds/ambience/rain/ambience_rain.wav")
 const FOOTSTEPS := [
 	preload("res://assets/audio/sounds/footsteps/footsteps_1.wav"),
 	preload("res://assets/audio/sounds/footsteps/footsteps_2.wav"),

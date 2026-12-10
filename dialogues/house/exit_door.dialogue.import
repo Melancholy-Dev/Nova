@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dpyvilfl28fcm"
+path="res://.godot/imported/exit_door.dialogue-0f4a2cc9ec96dbf21952955c5d3df926.tres"
+
+[deps]
+
+source_file="res://dialogues/house/exit_door.dialogue"
+dest_files=["res://.godot/imported/exit_door.dialogue-0f4a2cc9ec96dbf21952955c5d3df926.tres"]
+
+[params]
+
+defaults=true

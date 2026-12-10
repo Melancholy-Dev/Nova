@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dkcunf8w3kg43"
+path="res://.godot/imported/bed.dialogue-61e6bd01177142b138041ae16136866e.tres"
+
+[deps]
+
+source_file="res://dialogues/house/bed.dialogue"
+dest_files=["res://.godot/imported/bed.dialogue-61e6bd01177142b138041ae16136866e.tres"]
+
+[params]
+
+defaults=true

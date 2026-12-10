@@ -8,14 +8,15 @@
 [ext_resource type="Script" uid="uid://cb0apl6px3xov" path="res://scripts/ui/dialogues/interactable.gd" id="3_gp6xg"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_r8xcs"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_47gos"]
-[ext_resource type="Resource" uid="uid://0i3quhmulvus" path="res://dialogues/interactables/bus_stop/bin.dialogue" id="4_mbx0w"]
+[ext_resource type="Resource" uid="uid://0i3quhmulvus" path="res://dialogues/bus_stop/bin.dialogue" id="4_mbx0w"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="5_gp6xg"]
-[ext_resource type="Resource" uid="uid://8tvowun3li6m" path="res://dialogues/interactables/bus_stop/bench.dialogue" id="6_0g6k4"]
+[ext_resource type="Resource" uid="uid://8tvowun3li6m" path="res://dialogues/bus_stop/bench.dialogue" id="6_0g6k4"]
 [ext_resource type="PackedScene" uid="uid://dtyij287gy86y" path="res://assets/models/glb/bus_stop/bench.glb" id="6_jsk65"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="6_mbx0w"]
 [ext_resource type="PackedScene" uid="uid://bvlrrlfax8cvn" path="res://scenes/components/player.tscn" id="7_183j4"]
 [ext_resource type="Script" uid="uid://dt05l50wfqy7p" path="res://scripts/environments/bus_stop.gd" id="8_m41al"]
 [ext_resource type="PackedScene" uid="uid://h7sv05fiw30q" path="res://assets/models/glb/bus_stop/bus_stop.glb" id="10_kde2a"]
+[ext_resource type="AudioStream" uid="uid://cbtod3vphqxac" path="res://assets/audio/sounds/ambience/city/bus.wav" id="11_g7k2p"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xeyys"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -125,9 +126,17 @@ script = ExtResource("5_gp6xg")
 [sub_resource type="Resource" id="Resource_uwtwj"]
 script = ExtResource("6_mbx0w")
 
-[node name="BusStop" type="Node3D" unique_id=334648814 node_paths=PackedStringArray("bus")]
+[node name="BusStop" type="Node3D" unique_id=334648814 node_paths=PackedStringArray("bus", "city_ambience", "bus_arrival_sound")]
 script = ExtResource("8_m41al")
 bus = NodePath("Scene/BusPlaceholder")
+city_ambience = NodePath("CityAmbience")
+bus_arrival_sound = NodePath("BusArrivalSound")
+
+[node name="CityAmbience" type="AudioStreamPlayer" parent="." unique_id=1103791338]
+volume_db = -25.0
+
+[node name="BusArrivalSound" type="AudioStreamPlayer" parent="." unique_id=413303527]
+stream = ExtResource("11_g7k2p")
 
 [node name="Environment" type="Node3D" parent="." unique_id=246488047]
 
