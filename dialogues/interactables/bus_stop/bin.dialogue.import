@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://0i3quhmulvus"
+path="res://.godot/imported/bin.dialogue-eaaa7fd322e91715b535f730b70bd42a.tres"
+
+[deps]
+
+source_file="res://dialogues/interactables/bus_stop/bin.dialogue"
+dest_files=["res://.godot/imported/bin.dialogue-eaaa7fd322e91715b535f730b70bd42a.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://8tvowun3li6m"
+path="res://.godot/imported/bench.dialogue-bbaf3e6a408b295abaafb505511a7a17.tres"
+
+[deps]
+
+source_file="res://dialogues/interactables/bus_stop/bench.dialogue"
+dest_files=["res://.godot/imported/bench.dialogue-bbaf3e6a408b295abaafb505511a7a17.tres"]
+
+[params]
+
+defaults=true
