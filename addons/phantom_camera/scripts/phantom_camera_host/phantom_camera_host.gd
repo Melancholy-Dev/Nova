@@ -1233,6 +1233,7 @@ func _draw_limit_2d(enabled: bool) -> void:
 ## Called when a [param PhantomCamera] is added to the scene.[br]
 ## [b]Note:[/b] This can only be called internally from a [param PhantomCamera] node.
 func _pcam_added_to_scene(pcam: Node) -> void:
+	if not is_inside_tree(): return
 	_assign_default_third_person_shape(pcam)
 
 	if not pcam.is_node_ready(): await pcam.ready
@@ -1299,6 +1300,7 @@ func _assign_default_third_person_shape(pcam: Node) -> void:
 	if _is_2d or Engine.is_editor_hint(): return
 	if pcam.follow_mode != pcam.FollowMode.THIRD_PERSON: return
 	if pcam.has_third_person_shape(): return
+	if not is_instance_valid(camera_3d) or not camera_3d.is_inside_tree(): return
 
 	# Assigns a default shape to ShapeCast3D node if none is supplied
 	var pyramid_shape_data = Engine.get_singleton(&"PhysicsServer3D").call("shape_get_data",

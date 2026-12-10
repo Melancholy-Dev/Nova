@@ -16,6 +16,6 @@ func leave() -> void:
 	var action := Callable(scene_manager, "change_scene").bind(BUS_STATION_SCENE_PATH)
 	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
 	if audio_manager != null:
-		await audio_manager.play_open_close(AudioManager.DOOR_OPEN, AudioManager.DOOR_CLOSE, action)
+		audio_manager.play_open_close(AudioManager.DOOR_OPEN, AudioManager.DOOR_CLOSE, action)
 	else:
-		await action.call()
+		action.call()
