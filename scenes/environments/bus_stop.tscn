@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://0nij575ld44e" path="res://assets/models/glb/bus_stop/piece_of_paper.glb" id="2_53oai"]
 [ext_resource type="Shader" uid="uid://flofkj6tr0ys" path="res://resources/shaders/screen_pixelation.gdshader" id="2_183j4"]
 [ext_resource type="PackedScene" uid="uid://bygbpx02p2m17" path="res://assets/models/glb/bus_stop/bin.glb" id="3_47gos"]
+[ext_resource type="PackedScene" uid="uid://d06auealp0mu2" path="res://assets/models/glb/bus_stop/stairs.glb" id="3_btbdo"]
 [ext_resource type="Script" uid="uid://cb0apl6px3xov" path="res://scripts/ui/dialogues/interactable.gd" id="3_gp6xg"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_r8xcs"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_47gos"]
@@ -13,10 +14,13 @@
 [ext_resource type="Resource" uid="uid://8tvowun3li6m" path="res://dialogues/bus_stop/bench.dialogue" id="6_0g6k4"]
 [ext_resource type="PackedScene" uid="uid://dtyij287gy86y" path="res://assets/models/glb/bus_stop/bench.glb" id="6_jsk65"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="6_mbx0w"]
+[ext_resource type="Resource" uid="uid://b58ra7hwd8pm8" path="res://dialogues/bus_stop/street.dialogue" id="6_vrbf3"]
 [ext_resource type="PackedScene" uid="uid://bvlrrlfax8cvn" path="res://scenes/components/player.tscn" id="7_183j4"]
+[ext_resource type="Resource" uid="uid://cp70xvred81lc" path="res://dialogues/bus_stop/stairs.dialogue" id="7_tnec3"]
 [ext_resource type="Script" uid="uid://dt05l50wfqy7p" path="res://scripts/environments/bus_stop.gd" id="8_m41al"]
 [ext_resource type="PackedScene" uid="uid://h7sv05fiw30q" path="res://assets/models/glb/bus_stop/bus_stop.glb" id="10_kde2a"]
 [ext_resource type="AudioStream" uid="uid://cbtod3vphqxac" path="res://assets/audio/sounds/ambience/city/bus.wav" id="11_g7k2p"]
+[ext_resource type="Resource" uid="uid://c0aefp0mev1w" path="res://dialogues/bus_stop/bus_stop.dialogue" id="13_n3vuk"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xeyys"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -95,6 +99,9 @@ size = Vector3(1, 9.357422, 17)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_r8xcs"]
 size = Vector3(29.18602, 9.357422, 0.5840912)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3w8yu"]
+size = Vector3(5, 2.5, 4.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wfxgp"]
 size = Vector3(1.5032654, 4, 2.0835724)
@@ -201,7 +208,9 @@ size = Vector3(55.607967, 2, 4.766162)
 
 [node name="Scene" type="Node3D" parent="." unique_id=1523351166]
 
-[node name="Background" type="CSGBox3D" parent="Scene" unique_id=633973180]
+[node name="Background" type="Node3D" parent="Scene" unique_id=2077416934]
+
+[node name="BgPlaceholder" type="CSGBox3D" parent="Scene/Background" unique_id=633973180]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4593658, 6.7303867, -14.509951)
 use_collision = true
 size = Vector3(68.092316, 13.416229, 1)
@@ -451,6 +460,8 @@ shape = SubResource("BoxShape3D_183j4")
 
 [node name="Front" type="StaticBody3D" parent="Scene/InvisibleBarriers" unique_id=1606565163]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.209175, 0, -3.5782986)
+script = ExtResource("3_gp6xg")
+dialogue_resource = ExtResource("6_vrbf3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/InvisibleBarriers/Front" unique_id=1147449610]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1247025, 4.965685, 6.172798)
@@ -461,9 +472,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.5, 2.5, 4.5)
 size = Vector3(14, 5, 4)
 
 [node name="Player" parent="." unique_id=482957940 instance=ExtResource("7_183j4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.2424471, -8.87682)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.2424471, -8.47682)
 
 [node name="Objects" type="Node3D" parent="." unique_id=1766567538]
+
+[node name="Stairs" type="StaticBody3D" parent="Objects" unique_id=1864471762]
+script = ExtResource("3_gp6xg")
+dialogue_resource = ExtResource("7_tnec3")
+
+[node name="Stairs" parent="Objects/Stairs" unique_id=212265011 instance=ExtResource("3_btbdo")]
+transform = Transform3D(-2.1855694e-08, 0, -0.5, 0, 0.5, 0, 0.5, 0, -2.1855694e-08, -6, 0, -10)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Stairs" unique_id=126945489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.75, -11.75)
+shape = SubResource("BoxShape3D_3w8yu")
 
 [node name="Bin" type="StaticBody3D" parent="Objects" unique_id=958705897]
 transform = Transform3D(-3.278354e-08, 0, 0.75, 0, 0.75, 0, -0.75, 0, -3.278354e-08, -8.4, 0.55, -5)
@@ -489,6 +511,8 @@ shape = SubResource("BoxShape3D_15yr6")
 
 [node name="BusStop" type="StaticBody3D" parent="Objects" unique_id=1106613563]
 transform = Transform3D(-3.278354e-08, 0, -0.75, 0, 0.75, 0, 0.75, 0, -3.278354e-08, 0, 0.6, 0)
+script = ExtResource("3_gp6xg")
+dialogue_resource = ExtResource("13_n3vuk")
 
 [node name="BusStop" parent="Objects/BusStop" unique_id=53239896 instance=ExtResource("10_kde2a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 1.7484555e-07)

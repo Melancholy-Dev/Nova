@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c0aefp0mev1w"
+path="res://.godot/imported/bus_stop.dialogue-56f86fd25f69910b9718e2d5dbcd1a94.tres"
+
+[deps]
+
+source_file="res://dialogues/bus_stop/bus_stop.dialogue"
+dest_files=["res://.godot/imported/bus_stop.dialogue-56f86fd25f69910b9718e2d5dbcd1a94.tres"]
+
+[params]
+
+defaults=true

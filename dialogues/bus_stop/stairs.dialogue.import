@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cp70xvred81lc"
+path="res://.godot/imported/stairs.dialogue-0a32a49057e8fafe4e5ac176cf7ea9de.tres"
+
+[deps]
+
+source_file="res://dialogues/bus_stop/stairs.dialogue"
+dest_files=["res://.godot/imported/stairs.dialogue-0a32a49057e8fafe4e5ac176cf7ea9de.tres"]
+
+[params]
+
+defaults=true

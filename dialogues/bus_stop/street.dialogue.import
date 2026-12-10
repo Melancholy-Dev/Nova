@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b58ra7hwd8pm8"
+path="res://.godot/imported/street.dialogue-9965314f79c469d5b838b9cb67338a9b.tres"
+
+[deps]
+
+source_file="res://dialogues/bus_stop/street.dialogue"
+dest_files=["res://.godot/imported/street.dialogue-9965314f79c469d5b838b9cb67338a9b.tres"]
+
+[params]
+
+defaults=true
