@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://c18lxtah0208c"]
 
+[ext_resource type="Script" uid="uid://cb0apl6px3xov" path="res://scripts/ui/dialogues/interactable.gd" id="1_o8o6b"]
 [ext_resource type="PackedScene" uid="uid://71e0cl1x4a4b" path="res://assets/models/glb/bus/bus_seat.glb" id="1_xqgtv"]
 [ext_resource type="PackedScene" uid="uid://bvlrrlfax8cvn" path="res://scenes/components/player.tscn" id="2_7vdg5"]
 [ext_resource type="Texture2D" uid="uid://cx5o4od137umh" path="res://assets/characters/base_character.png" id="2_jnvd8"]
+[ext_resource type="Resource" uid="uid://b1vaa7k4ae1fp" path="res://dialogues/bus/entrance.dialogue" id="2_wro8o"]
 [ext_resource type="PackedScene" uid="uid://dshpftrer3k5t" path="res://scenes/components/pixel_art_post_process.tscn" id="3_jnvd8"]
 [ext_resource type="Shader" uid="uid://flofkj6tr0ys" path="res://resources/shaders/screen_pixelation.gdshader" id="4_7ej2b"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_o8o6b"]
@@ -77,6 +79,8 @@ use_collision = true
 size = Vector3(32, 0.6, 7)
 
 [node name="InvisibleBarrier" type="StaticBody3D" parent="Scene" unique_id=542285080]
+script = ExtResource("1_o8o6b")
+dialogue_resource = ExtResource("2_wro8o")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/InvisibleBarrier" unique_id=855996516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.6, 1.5, 0)

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bhk0t5p5jqvlq"
+path="res://.godot/imported/sidewalk.dialogue-b248ff61d508113919c2a607caa6ea35.tres"
+
+[deps]
+
+source_file="res://dialogues/bus_stop/sidewalk.dialogue"
+dest_files=["res://.godot/imported/sidewalk.dialogue-b248ff61d508113919c2a607caa6ea35.tres"]
+
+[params]
+
+defaults=true

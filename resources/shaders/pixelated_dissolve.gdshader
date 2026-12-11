@@ -4,7 +4,7 @@ uniform float progress : hint_range(0, 1);
 uniform float block_size = 1;
 
 float random(vec2 uv) {
-    return fract(sin(dot(uv, vec2(12.9898, 78.233))) * 438.5453);
+	return fract(sin(dot(uv, vec2(12.9898, 78.233))) * 438.5453);
 }
 
 void fragment() {
