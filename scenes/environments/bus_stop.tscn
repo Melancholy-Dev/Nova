@@ -18,6 +18,7 @@
 [ext_resource type="Resource" uid="uid://b58ra7hwd8pm8" path="res://dialogues/bus_stop/street.dialogue" id="6_vrbf3"]
 [ext_resource type="PackedScene" uid="uid://bvlrrlfax8cvn" path="res://scenes/components/player.tscn" id="7_183j4"]
 [ext_resource type="Resource" uid="uid://cp70xvred81lc" path="res://dialogues/bus_stop/stairs.dialogue" id="7_tnec3"]
+[ext_resource type="PackedScene" uid="uid://bes4b6md7cjbd" path="res://assets/models/glb/bus_stop/bus.glb" id="8_jbk7h"]
 [ext_resource type="Script" uid="uid://dt05l50wfqy7p" path="res://scripts/environments/bus_stop.gd" id="8_m41al"]
 [ext_resource type="PackedScene" uid="uid://h7sv05fiw30q" path="res://assets/models/glb/bus_stop/bus_stop.glb" id="10_kde2a"]
 [ext_resource type="AudioStream" uid="uid://cbtod3vphqxac" path="res://assets/audio/sounds/ambience/city/bus.wav" id="11_g7k2p"]
@@ -35,7 +36,7 @@ background_mode = 2
 sky = SubResource("Sky_47gos")
 glow_enabled = true
 volumetric_fog_enabled = true
-volumetric_fog_density = 0.01
+volumetric_fog_density = 0.02
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_c0a4e"]
 direction = Vector3(0, 1, 0)
@@ -101,6 +102,43 @@ size = Vector3(1, 9.357422, 17)
 [sub_resource type="BoxShape3D" id="BoxShape3D_r8xcs"]
 size = Vector3(29.18602, 9.357422, 0.5840912)
 
+[sub_resource type="Animation" id="Animation_jbk7h"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(28, 0, 5)]
+}
+
+[sub_resource type="Animation" id="Animation_s2v3q"]
+resource_name = "bus_arriving"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Vector3(28, 0, 5), Vector3(0, 2.5, 5)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_o2lq5"]
+_data = {
+&"RESET": SubResource("Animation_jbk7h"),
+&"bus_arriving": SubResource("Animation_s2v3q")
+}
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_3w8yu"]
 size = Vector3(5, 2.5, 4.5)
 
@@ -136,7 +174,7 @@ script = ExtResource("6_mbx0w")
 
 [node name="BusStop" type="Node3D" unique_id=334648814 node_paths=PackedStringArray("bus", "city_ambience", "bus_arrival_sound")]
 script = ExtResource("8_m41al")
-bus = NodePath("Scene/BusPlaceholder")
+bus = NodePath("Scene/Bus")
 city_ambience = NodePath("CityAmbience")
 bus_arrival_sound = NodePath("BusArrivalSound")
 
@@ -472,9 +510,11 @@ dialogue_resource = ExtResource("6_vrbf3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1247025, 4.965685, 6.172798)
 shape = SubResource("BoxShape3D_r8xcs")
 
-[node name="BusPlaceholder" type="CSGBox3D" parent="Scene" unique_id=564333692]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.5, 2.5, 4.5)
-size = Vector3(14, 5, 4)
+[node name="Bus" parent="Scene" unique_id=1210387318 instance=ExtResource("8_jbk7h")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 28, 0, 5)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Scene/Bus" unique_id=1376058020]
+libraries/ = SubResource("AnimationLibrary_o2lq5")
 
 [node name="Player" parent="." unique_id=482957940 instance=ExtResource("7_183j4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.2424471, -8.47682)
@@ -563,5 +603,8 @@ transform = Transform3D(1, 0, 0, 0, 0.9063077, 0.42261818, 0, -0.42261824, 0.906
 script = ExtResource("4_47gos")
 tween_resource = SubResource("Resource_ukdcu")
 camera_3d_resource = SubResource("Resource_uwtwj")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=689386528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 5.5)
 
 [editable path="Player"]
