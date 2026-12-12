@@ -105,7 +105,13 @@ func _on_panel_close_pressed() -> void:
 func _on_credits_pressed() -> void:
 	_show_information(
 		"Crediti",
-		"Gioco, storia e asset\nMelancholy\n",
+		"Gioco a cura di: Melancholy\n
+		Programmazione: Melancholy\n
+		Narrativa: Melancholy\n
+		Disegni e modelli 3D: Melancholy\n
+		Level design: Melancholy\n
+		Suoni: Melancholy, Alessandro Cellamare\n
+		Musica: Alessandro Cellamare",
 		credits_button
 	)
 
