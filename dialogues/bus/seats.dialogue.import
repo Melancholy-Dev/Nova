@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://nvj45nnqc55k"
+path="res://.godot/imported/seats.dialogue-a6fb36d4a200b1e32ad45bf7733d3021.tres"
+
+[deps]
+
+source_file="res://dialogues/bus/seats.dialogue"
+dest_files=["res://.godot/imported/seats.dialogue-a6fb36d4a200b1e32ad45bf7733d3021.tres"]
+
+[params]
+
+defaults=true

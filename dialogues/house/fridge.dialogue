@@ -7,6 +7,6 @@ Dovrei fare colazione prima di uscire...
 Mangio qualcosa?
 - Sì, faccio colazione
 	do eat()
-- Dopo
+- Lo farò dopo
 	=> END
 => END

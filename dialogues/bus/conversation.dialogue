@@ -1,0 +1,86 @@
+~ start
+if state_manager.current_day == 1:
+	=> day1
+elif state_manager.current_day == 2:
+	=> day2
+elif state_manager.current_day == 3:
+	=> day3
+elif state_manager.current_day == 4:
+	=> day4
+elif state_manager.current_day == 5:
+	=> day5
+elif state_manager.current_day == 6:
+	=> day6
+else:
+	Se vedi questo dialogo, o stai vedendo i file di gioco, o hai trovato un bug (se è questo il caso, fallo sapere a Mela per favore)
+	=> END
+
+~ day1
+C'è un posto libero vicino a questo signore anziano.
+Sembra l'unico libero sul bus... Mi siedo?
+- Sì, mi avvicino
+	Scusi, posso sedermi?
+	Signore: Certo cara ragazza, [wait=0.2]nessun problema.
+	Grazie.
+	do begin_conversation()
+	...
+	Oggi ci mancava solo la pioggia... Chissà quando si deciderà a smettere...
+	Signore: La pioggia ti mette tristezza?
+	- Si, un pochino
+		Signore: È normale, [wait=0.2]purtroppo la vita è fatta di alti e bassi, [wait=0.2]e questo si riflette anche sul meteo.
+	- ...
+		Signore: Vedo che non sei di molte parole cara giovane...
+		Signore: Tranquilla, non c'è nulla di cui aver paura... Sono solo un povero signore anziano che sta andando a trovare sua moglie, [wait=0.2]non mordo mica.
+	Signore: Anche io quando vedo la pioggia mi deprimo.
+	Signore: Era proprio una giornata come questa, [wait=0.2]il giorno il cui lei se ne andò.
+	- Mi dispiace molto, deve essere dura...
+	- ...
+	Signore: Oh, non ti preoccupare... Ormai ci ho fatto l'abitudine.
+	Signore: È il ciclo della vita, [wait=0.2]è così e basta.
+	Signore: Dopotutto, [wait=0.2]siamo esseri mortali, [wait=0.2]e se ci facciamo dominare dalla solitudine e dalla tristezza, [wait=0.2]stiamo solamente sprecando il nostro tempo.
+	Signore: Lo dico come se io non ne soffrissi... Ma è così, [wait=0.2]e lei mi avrebbe detto le stesse cose.
+	Signore: In giornate come queste, [wait=0.2]vado sempre a trovarla, [wait=0.2]mi fa sentire molto meno solo.
+	Signore: Non mi rimane molto tempo, [wait=0.2]e un giorno forse non troppo lontano, [wait=0.2]andrò finalmente a trovarla.
+	Signore: Ma per ora, [wait=0.2]voglio dare valore al tempo che mi rimane, [wait=0.2]anche se le giornate sono dure e la società non è più come una volta.
+	Signore: Il trucco è cercare di vedere sempre il bicchiere mezzo pieno, [wait=0.2]anche in situazioni dove sembra andare tutto male.
+	Signore: Ad esempio, quando torno a casa, sembra tutto così silenzioso e vuoto. Mi sembra come di essere l'unico al mondo, [wait=0.2]quando ricordo che non è sempre stato così.
+	Signore: Il passato è ciò che ci ha formati, [wait=0.2]e ciò di cui è composta la nostra vita.
+	Signore: Il concetto di presente non esiste realmente, [wait=0.2]e anche il futuro prima o poi diventerà passato.
+	Signore: Pensando a ciò, [wait=0.2]ricordo a tutti i momenti passati insieme a mia moglie, [wait=0.2]a quanto eravamo felici insieme...
+	Signore: Quella nostalgia mi da gioia, [wait=0.2]anche se ora è tutto finito.
+	Signore: La mia casa, [wait=0.2]anzi, [wait=0.2]la nostra, [wait=0.2]non è ne vuota ne silenziosa. È piena di ricordi, risate e momenti costruiti insieme, [wait=0.2]ha una storia che nessun'altro luogo potrà mai avere...
+	Signore: Cavoli! [wait=0.2]Questa è la fermata dove devo scendere, [wait=0.2]ho divagato troppo.
+	Signore: Spero di non averti rimbambito troppo con i miei discorsi da vecchio. Hai ancora una grande strada da fare, [wait=0.2]non scoraggiarti, [wait=0.2]andrà tutto bene.
+	do return_home()
+- No, controlliamo meglio se ci sono altri posti liberi
+=> END
+
+~ day2
+
+do return_home()
+=> END
+
+~ day3
+
+do return_home()
+=> END
+
+~ day4
+
+do return_home()
+=> END
+
+~ day5
+
+do return_home()
+=> END
+
+~ day6
+
+do return_home()
+=> END
+
+~ day7
+
+do return_home()
+=> END

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dob5e41ef1b8u"
+path="res://.godot/imported/conversation.dialogue-831acc9827959c5d36ced69ff09a23de.tres"
+
+[deps]
+
+source_file="res://dialogues/bus/conversation.dialogue"
+dest_files=["res://.godot/imported/conversation.dialogue-831acc9827959c5d36ced69ff09a23de.tres"]
+
+[params]
+
+defaults=true
