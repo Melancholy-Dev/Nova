@@ -1,15 +1,15 @@
 class_name StateManager extends Node
 
-# Variables
-var current_day: int = 1:
+var current_day: int:
+	get:
+		return SaveManager.get_current_day()
 	set(value):
-		current_day = clampi(value, 1, 7)
+		SaveManager.set_current_day(value)
 var is_evening := false
 var has_eaten := false
 var has_eaten_dinner := false
 var has_changed_clothes := false
 var has_read_diary := false
-
 
 func is_player_dressed() -> bool:
 	return has_changed_clothes

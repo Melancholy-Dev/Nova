@@ -24,6 +24,7 @@
 [ext_resource type="Script" uid="uid://dt05l50wfqy7p" path="res://scripts/environments/bus_stop.gd" id="8_m41al"]
 [ext_resource type="PackedScene" uid="uid://h7sv05fiw30q" path="res://assets/models/glb/bus_stop/bus_stop.glb" id="10_kde2a"]
 [ext_resource type="AudioStream" uid="uid://cbtod3vphqxac" path="res://assets/audio/sounds/ambience/city/bus.wav" id="11_g7k2p"]
+[ext_resource type="Resource" uid="uid://246b4fqobgot" path="res://dialogues/bus_stop/wall.dialogue" id="12_57do0"]
 [ext_resource type="Resource" uid="uid://c0aefp0mev1w" path="res://dialogues/bus_stop/bus_stop.dialogue" id="13_n3vuk"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xeyys"]
@@ -514,7 +515,7 @@ shape = SubResource("BoxShape3D_r8xcs")
 [node name="Front" type="StaticBody3D" parent="Scene/InvisibleBarriers" unique_id=1335447604]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.209175, 0, -20.3783)
 script = ExtResource("3_gp6xg")
-dialogue_resource = ExtResource("6_vrbf3")
+dialogue_resource = ExtResource("12_57do0")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/InvisibleBarriers/Front" unique_id=590251769]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017712593, 4.965685, 6.172798)

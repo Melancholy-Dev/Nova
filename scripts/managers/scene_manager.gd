@@ -30,12 +30,12 @@ func return_to_main_menu() -> void:
 		push_warning("StateManager group is missing")
 		return
 	_scene_transition_pending = true
+	state_manager.advance_day()
 	animation_manager.fade_in_start()
 	await animation_manager.fade_in_finished
 	for child in world.get_children():
 		world.remove_child(child)
 		child.queue_free()
-	state_manager.advance_day()
 	main_menu.refresh_for_day(state_manager.current_day)
 	main_menu.visible = true
 	main_menu.start_button.grab_focus()

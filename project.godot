@@ -25,6 +25,7 @@ config/icon="res://icon.svg"
 
 PhantomCameraManager="*uid://duq6jhf6unyis"
 DialogueManager="*uid://c3rodes2l3gxb"
+SaveManager="*res://scripts/managers/save_manager.gd"
 
 [dialogue_manager]
 
@@ -529,7 +530,7 @@ interact={
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://dialogues/bus_stop/bin.dialogue", "res://dialogues/bus_stop/bench.dialogue", "res://dialogues/house/window.dialogue", "res://dialogues/house/plant.dialogue", "res://dialogues/house/kitchen.dialogue", "res://dialogues/house/fridge.dialogue", "res://dialogues/house/exit_door.dialogue", "res://dialogues/house/closet.dialogue", "res://dialogues/house/chair.dialogue", "res://dialogues/house/box.dialogue", "res://dialogues/house/bed.dialogue", "res://dialogues/house/bath_door.dialogue", "res://dialogues/bus_stop/stairs.dialogue", "res://dialogues/bus_stop/bus_stop.dialogue", "res://dialogues/bus_stop/street.dialogue", "res://dialogues/bus_stop/sidewalk.dialogue", "res://dialogues/bus/entrance.dialogue", "res://dialogues/bus/seats.dialogue", "res://dialogues/bus/conversation.dialogue", "res://dialogues/house/table.dialogue")
+locale/translations_pot_files=PackedStringArray("res://dialogues/bus_stop/bin.dialogue", "res://dialogues/bus_stop/bench.dialogue", "res://dialogues/house/window.dialogue", "res://dialogues/house/plant.dialogue", "res://dialogues/house/kitchen.dialogue", "res://dialogues/house/fridge.dialogue", "res://dialogues/house/exit_door.dialogue", "res://dialogues/house/closet.dialogue", "res://dialogues/house/chair.dialogue", "res://dialogues/house/box.dialogue", "res://dialogues/house/bed.dialogue", "res://dialogues/house/bath_door.dialogue", "res://dialogues/bus_stop/stairs.dialogue", "res://dialogues/bus_stop/bus_stop.dialogue", "res://dialogues/bus_stop/street.dialogue", "res://dialogues/bus_stop/sidewalk.dialogue", "res://dialogues/bus/entrance.dialogue", "res://dialogues/bus/seats.dialogue", "res://dialogues/bus/conversation.dialogue", "res://dialogues/house/table.dialogue", "res://dialogues/bus_stop/wall.dialogue")
 
 [physics]
 

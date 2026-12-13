@@ -52,13 +52,22 @@ func _ready() -> void:
 	display_option.item_selected.connect(_on_display_selected)
 	var window_mode := DisplayServer.window_get_mode()
 	var is_fullscreen := window_mode == DisplayServer.WINDOW_MODE_FULLSCREEN or window_mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
+	var saved_fullscreen: Variant = SaveManager.get_setting("fullscreen", null)
+	if typeof(saved_fullscreen) == TYPE_BOOL:
+		is_fullscreen = saved_fullscreen
+		DisplayServer.window_set_mode(
+			DisplayServer.WINDOW_MODE_FULLSCREEN if is_fullscreen else DisplayServer.WINDOW_MODE_WINDOWED
+		)
 	display_option.select(1 if is_fullscreen else 0)
+	var saved_text_speed: Variant = SaveManager.get_setting("text_speed", text_speed_slider.value)
+	if typeof(saved_text_speed) == TYPE_INT or typeof(saved_text_speed) == TYPE_FLOAT:
+		text_speed_slider.set_value_no_signal(float(saved_text_speed))
 	text_speed_slider.value_changed.connect(_on_text_speed_changed)
 	_connect_volume_control(master_slider, master_value, "Master")
 	_connect_volume_control(music_slider, music_value, "Music")
 	_connect_volume_control(sound_slider, sound_value, "Sound Effects")
 	_connect_volume_control(ambient_slider, ambient_value, "Ambient")
-	_on_text_speed_changed(text_speed_slider.value)
+	_apply_text_speed(text_speed_slider.value)
 	for button in [start_button, settings_button, credits_button, tutorial_button, quit_button]:
 		_main_menu_focus_modes[button] = button.focus_mode
 	start_button.grab_focus()
@@ -122,7 +131,7 @@ func _on_credits_pressed() -> void:
 		"Crediti",
 		"Gioco a cura di: Melancholy\n
 		Programmazione: Melancholy\n
-		Narrativa, scrittura e dialoghi: Melancholy\n
+		Narrativa e scrittura: Melancholy\n
 		Disegni e modelli 3D: Melancholy\n
 		Level design: Melancholy\n
 		Suoni: Melancholy, Alessandro Cellamare\n
@@ -163,8 +172,13 @@ func _on_display_selected(index: int) -> void:
 	DisplayServer.window_set_mode(
 		DisplayServer.WINDOW_MODE_FULLSCREEN if index == 1 else DisplayServer.WINDOW_MODE_WINDOWED
 	)
+	SaveManager.set_setting("fullscreen", index == 1)
 
 func _on_text_speed_changed(characters_per_second: float) -> void:
+	_apply_text_speed(characters_per_second)
+	SaveManager.set_setting("text_speed", characters_per_second)
+
+func _apply_text_speed(characters_per_second: float) -> void:
 	text_speed_value.text = "%d car/s" % roundi(characters_per_second)
 	Engine.set_meta(&"dialogue_seconds_per_step", 1.0 / maxf(characters_per_second, 1.0))
 
@@ -173,8 +187,15 @@ func _connect_volume_control(slider: HSlider, value_label: Label, bus_name: Stri
 	if bus_index < 0:
 		push_warning("Audio bus not found: %s" % bus_name)
 		return
-	slider.value = db_to_linear(AudioServer.get_bus_volume_db(bus_index))
+	var setting_key := "volume_" + bus_name.to_lower().replace(" ", "_")
+	var volume = SaveManager.get_setting(
+		setting_key,
+		db_to_linear(AudioServer.get_bus_volume_db(bus_index))
+	)
+	if typeof(volume) == TYPE_INT or typeof(volume) == TYPE_FLOAT:
+		slider.value = float(volume)
 	_update_volume_label(slider.value, value_label)
+	AudioServer.set_bus_volume_db(bus_index, linear_to_db(maxf(slider.value, 0.0001)))
 	slider.value_changed.connect(_on_volume_changed.bind(bus_name, value_label))
 
 func _on_volume_changed(value: float, bus_name: String, value_label: Label) -> void:
@@ -182,6 +203,7 @@ func _on_volume_changed(value: float, bus_name: String, value_label: Label) -> v
 	if bus_index >= 0:
 		AudioServer.set_bus_volume_db(bus_index, linear_to_db(maxf(value, 0.0001)))
 	_update_volume_label(value, value_label)
+	SaveManager.set_setting("volume_" + bus_name.to_lower().replace(" ", "_"), value)
 
 func _update_volume_label(value: float, value_label: Label) -> void:
 	value_label.text = "%d%%" % roundi(value * 100.0)
