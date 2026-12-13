@@ -16,5 +16,8 @@ func eat() -> void:
 func _eat_after_open(animation_manager: AnimationManager) -> void:
 	animation_manager.fade_in_start()
 	await animation_manager.fade_in_finished
-	state_manager.has_eaten = true
+	if state_manager.is_evening:
+		state_manager.has_eaten_dinner = true
+	else:
+		state_manager.has_eaten = true
 	animation_manager.fade_out_start()

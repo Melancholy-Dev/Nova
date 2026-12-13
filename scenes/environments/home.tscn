@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://cb0apl6px3xov" path="res://scripts/ui/dialogues/interactable.gd" id="2_rawwk"]
 [ext_resource type="PackedScene" uid="uid://b78ctspp8dbaq" path="res://assets/models/glb/house/door.glb" id="3_6wdi7"]
 [ext_resource type="Resource" uid="uid://bem04e77flngf" path="res://dialogues/house/chair.dialogue" id="3_pspan"]
-[ext_resource type="Resource" uid="uid://dnyhvquoxlvsx" path="res://dialogues/house/table_day.dialogue" id="3_snym5"]
+[ext_resource type="Resource" uid="uid://dnyhvquoxlvsx" path="res://dialogues/house/table.dialogue" id="3_snym5"]
 [ext_resource type="PackedScene" uid="uid://dshpftrer3k5t" path="res://scenes/components/pixel_art_post_process.tscn" id="4_hxpaa"]
 [ext_resource type="PackedScene" uid="uid://cwos3nhpsh357" path="res://assets/models/glb/house/diary.glb" id="4_nhj01"]
 [ext_resource type="Resource" uid="uid://buvegpwr3g70b" path="res://dialogues/house/bath_door.dialogue" id="4_rwjdk"]
@@ -24,6 +24,9 @@
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="7_rawwk"]
 [ext_resource type="Resource" uid="uid://do65xhtlvc5gt" path="res://dialogues/house/closet.dialogue" id="8_jwrvq"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="8_rwjdk"]
+[ext_resource type="Script" uid="uid://ctmwq1h722hf8" path="res://scripts/ui/dialogues/table.gd" id="9_2n6fc"]
+[ext_resource type="Script" uid="uid://btbh4u2l2s1rb" path="res://scripts/environments/home.gd" id="9_4qz7p"]
+[ext_resource type="Script" uid="uid://dlccsdodg7jlc" path="res://scripts/ui/dialogues/bed.gd" id="9_v8m2k"]
 [ext_resource type="PackedScene" uid="uid://bf0ehamtge3pl" path="res://assets/models/glb/house/box.glb" id="11_84vnp"]
 [ext_resource type="Resource" uid="uid://bpdm5r7pfy6me" path="res://dialogues/house/box.dialogue" id="11_qwpy5"]
 [ext_resource type="PackedScene" uid="uid://fmcbwi16rhai" path="res://assets/models/glb/house/fridge.glb" id="14_1xl3t"]
@@ -145,7 +148,10 @@ script = ExtResource("7_rawwk")
 [sub_resource type="Resource" id="Resource_6nekb"]
 script = ExtResource("8_rwjdk")
 
-[node name="Home" type="Node3D" unique_id=803359707]
+[node name="Home" type="Node3D" unique_id=803359707 node_paths=PackedStringArray("directional_light", "player")]
+script = ExtResource("9_4qz7p")
+directional_light = NodePath("Environment/DirectionalLight3D")
+player = NodePath("Player")
 
 [node name="Environment" type="Node3D" parent="." unique_id=2024006495]
 
@@ -317,7 +323,7 @@ shape = SubResource("BoxShape3D_jkw5v")
 
 [node name="Table" type="StaticBody3D" parent="Objects" unique_id=2062744656]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.3116221, 1.3, 1.1154699)
-script = ExtResource("2_rawwk")
+script = ExtResource("9_2n6fc")
 dialogue_resource = ExtResource("3_snym5")
 
 [node name="Table" parent="Objects/Table" unique_id=175714289 instance=ExtResource("2_g1ehn")]
@@ -332,7 +338,7 @@ shape = SubResource("BoxShape3D_52xvx")
 
 [node name="Bed" type="StaticBody3D" parent="Objects" unique_id=1074610146]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.1193075, 1.3, -6.03782)
-script = ExtResource("2_rawwk")
+script = ExtResource("9_v8m2k")
 dialogue_resource = ExtResource("5_52xvx")
 
 [node name="Bed" parent="Objects/Bed" unique_id=1031218654 instance=ExtResource("5_ivb81")]

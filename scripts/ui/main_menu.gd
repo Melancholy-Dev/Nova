@@ -63,6 +63,21 @@ func _ready() -> void:
 		_main_menu_focus_modes[button] = button.focus_mode
 	start_button.grab_focus()
 	_connect_ui_audio(self)
+	var state_manager := get_tree().get_first_node_in_group("state_manager")
+	if state_manager != null:
+		refresh_for_day(state_manager.current_day)
+
+func refresh_for_day(day: int) -> void:
+	if day == 1:
+		start_button.text = "Inizia"
+	elif day == 7:
+		start_button.text = "Ricomincia"
+	else:
+		start_button.text = "Continua"
+	for marker_day in range(1, 7):
+		var marker := get_node_or_null("Characters/TextureRect%d" % marker_day) as TextureRect
+		if marker != null:
+			marker.visible = marker_day <= mini(day, 6)
 
 func _connect_ui_audio(node: Node) -> void:
 	if node is Control and node.focus_mode != Control.FOCUS_NONE:
@@ -107,7 +122,7 @@ func _on_credits_pressed() -> void:
 		"Crediti",
 		"Gioco a cura di: Melancholy\n
 		Programmazione: Melancholy\n
-		Narrativa: Melancholy\n
+		Narrativa, scrittura e dialoghi: Melancholy\n
 		Disegni e modelli 3D: Melancholy\n
 		Level design: Melancholy\n
 		Suoni: Melancholy, Alessandro Cellamare\n

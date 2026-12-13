@@ -22,9 +22,7 @@ func begin_conversation() -> void:
 	var player_sprite := player.get_node("AnimatedSprite3D") as AnimatedSprite3D
 	player_sprite.rotation.y = PI
 	player.reset_physics_interpolation()
-	#phantom_camera.follow_mode = PhantomCamera3D.FollowMode.NONE
-	#phantom_camera.global_position = main_npc.global_position + Vector3(3.5, 3.8, -4.8)
-	phantom_camera.follow_offset = Vector3(1.5, 1.75, -3.0) # Offset: 2, 1.75, -2.5
+	phantom_camera.follow_offset = Vector3(1.5, 1.75, -3.0)
 	var camera_rotation := phantom_camera.get_third_person_rotation_degrees()
 	camera_rotation.y = 135.0
 	phantom_camera.set_third_person_rotation_degrees(camera_rotation)
@@ -32,6 +30,8 @@ func begin_conversation() -> void:
 	await animation_manager.fade_out_finished
 
 func return_home() -> void:
+	if state_manager != null:
+		state_manager.is_evening = true
 	var scene_manager := get_tree().get_first_node_in_group("scene_manager")
 	if scene_manager == null:
 		push_warning("SceneManager group is missing")

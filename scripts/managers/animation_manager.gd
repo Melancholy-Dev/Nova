@@ -8,6 +8,7 @@ signal fade_out_finished
 @export var animation_player: AnimationPlayer
 
 # Variables
+const PLAYER_1_TEXTURE := preload("res://assets/characters/player.png")
 const PLAYER_2_TEXTURE := preload("res://assets/characters/player_2.png")
 var transition_active := false
 
@@ -30,7 +31,9 @@ func change_player_sprite() -> void:
 		return
 	fade_in_start()
 	await fade_in_finished
-	player_sprite.sprite_frames.set_frame(player_sprite.animation, player_sprite.frame, PLAYER_2_TEXTURE)
+	var current_texture: Texture2D = player_sprite.sprite_frames.get_frame_texture(player_sprite.animation, player_sprite.frame)
+	var next_texture := PLAYER_1_TEXTURE if current_texture == PLAYER_2_TEXTURE else PLAYER_2_TEXTURE
+	player_sprite.sprite_frames.set_frame(player_sprite.animation, player_sprite.frame, next_texture)
 	fade_out_start()
 
 func _on_animation_finished(animation_name: StringName) -> void:

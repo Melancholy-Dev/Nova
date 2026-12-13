@@ -27,7 +27,8 @@ func change_clothes() -> void:
 func _change_clothes_after_open() -> void:
 	change_clothes_requested.emit()
 	await animation_manager.fade_out_finished
+	if state_manager != null:
+		state_manager.has_changed_clothes = not state_manager.has_changed_clothes
 
 func is_player_changed() -> bool:
-	var player_sprite := get_tree().get_first_node_in_group("player_sprite")
-	return player_sprite != null and player_sprite.sprite_frames.get_frame_texture(player_sprite.animation, player_sprite.frame) == AnimationManager.PLAYER_2_TEXTURE
+	return state_manager != null and state_manager.has_changed_clothes

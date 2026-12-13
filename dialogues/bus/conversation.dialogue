@@ -18,7 +18,7 @@ else:
 ~ day1
 C'è un posto libero vicino a questo signore anziano.
 Sembra l'unico libero sul bus... Mi siedo?
-- Sì, mi avvicino
+- Si, mi avvicino
 	Scusi, posso sedermi?
 	Signore: Certo cara ragazza, [wait=0.2]nessun problema.
 	Grazie.
@@ -56,7 +56,10 @@ Sembra l'unico libero sul bus... Mi siedo?
 => END
 
 ~ day2
-
+C'è un posto libero vicino a questa bambina.
+Sembra l'unico libero sul bus... Mi siedo?
+- Si, mi avvicino
+- No, controlliamo meglio se ci sono altri posti liberi
 do return_home()
 => END
 

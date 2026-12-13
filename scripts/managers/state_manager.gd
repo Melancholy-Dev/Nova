@@ -4,17 +4,30 @@ class_name StateManager extends Node
 var current_day: int = 1:
 	set(value):
 		current_day = clampi(value, 1, 7)
+var is_evening := false
 var has_eaten := false
+var has_eaten_dinner := false
+var has_changed_clothes := false
+var has_read_diary := false
 
 
 func is_player_dressed() -> bool:
-	var closet := get_tree().get_first_node_in_group("closet")
-	return closet != null and closet.is_player_changed()
+	return has_changed_clothes
 
 func can_leave_home() -> bool:
-	return has_eaten and is_player_dressed()
+	return not is_evening and has_eaten and is_player_dressed()
+
+func can_sleep() -> bool:
+	return is_evening and has_eaten_dinner and not has_changed_clothes and has_read_diary
+
+func start_day() -> void:
+	is_evening = false
+	has_eaten = false
+	has_eaten_dinner = false
+	has_changed_clothes = false
+	has_read_diary = false
 
 func advance_day() -> void:
-	if current_day < 7:
+	if current_day < 7 and current_day > 0:
 		current_day += 1
-	has_eaten = false
+	start_day()
