@@ -8,8 +8,10 @@ signal fade_out_finished
 @export var animation_player: AnimationPlayer
 
 # Variables
-const PLAYER_1_TEXTURE := preload("res://assets/characters/player.png")
-const PLAYER_2_TEXTURE := preload("res://assets/characters/player_2.png")
+const PLAYER_1_TEXTURE: Texture2D = preload("res://assets/characters/player/player.png")
+const PLAYER_1_BACK_TEXTURE: Texture2D = preload("res://assets/characters/player/player_back.png")
+const PLAYER_2_TEXTURE: Texture2D = preload("res://assets/characters/player/player_2.png")
+const PLAYER_2_BACK_TEXTURE: Texture2D = preload("res://assets/characters/player/player_2_back.png")
 var transition_active := false
 
 
@@ -25,18 +27,17 @@ func fade_out_start() -> void:
 	animation_player.play(&"fade_out")
 
 func change_player_sprite() -> void:
-	var player_sprite := get_tree().get_first_node_in_group("player_sprite")
+	var player_sprite := get_tree().get_first_node_in_group("player_sprite") as AnimatedSprite3D
 	if player_sprite == null:
 		push_warning("Player sprite group is missing")
 		return
+	var player := player_sprite.get_parent() as Player
+	if player == null:
+		push_warning("Player sprite has no Player parent")
+		return
 	fade_in_start()
 	await fade_in_finished
-	var current_texture: Texture2D = player_sprite.sprite_frames.get_frame_texture(player_sprite.animation, player_sprite.frame)
-	var next_texture := PLAYER_1_TEXTURE if current_texture == PLAYER_2_TEXTURE else PLAYER_2_TEXTURE
-	player_sprite.sprite_frames.set_frame(player_sprite.animation, player_sprite.frame, next_texture)
-	var sprite_material := player_sprite.material_override as StandardMaterial3D
-	if sprite_material != null:
-		sprite_material.albedo_texture = next_texture
+	player.set_outfit_2(not player.is_outfit_2())
 	fade_out_start()
 
 func _on_animation_finished(animation_name: StringName) -> void:

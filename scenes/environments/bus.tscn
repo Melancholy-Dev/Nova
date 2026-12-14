@@ -10,7 +10,7 @@
 [ext_resource type="Shader" uid="uid://flofkj6tr0ys" path="res://resources/shaders/screen_pixelation.gdshader" id="4_7ej2b"]
 [ext_resource type="Resource" uid="uid://dob5e41ef1b8u" path="res://dialogues/bus/conversation.dialogue" id="5_hfu36"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_o8o6b"]
-[ext_resource type="Texture2D" uid="uid://cqae37iqx17hw" path="res://assets/characters/player.png" id="5_wro8o"]
+[ext_resource type="Texture2D" uid="uid://cqae37iqx17hw" path="res://assets/characters/player/player.png" id="5_wro8o"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="6_wro8o"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="7_sppp8"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="8_hfu36"]

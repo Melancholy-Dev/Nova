@@ -4,10 +4,9 @@ class_name DiaryPanel extends Panel
 const DIARY_TEXTS: Dictionary = {
 	1: [
 		"26 ottobre 2026\n\nAnche oggi un'altra giornata pesante... Sto pian piano perdendo la voglia di vivere. E' brutto scritto in questo modo, ma mi sento cosi' tanto fuori posto, ogni giorno di piu'...
-Quando vado li', sono costretta a vedere e interagire con persone che mi giudicano e mi insultano, facendomi sentire inutile e sbagliata. Mi danno della cagna, mi dicono di chiudere quella fogna per ogni cosa che provo a dire, e chi non lo fa sta li' a guardare, girandosi dall'altro lato.
-Prima di trasferirmi, ero eccitata per tutto cio' che avrei potuto fare. Il fatto che avrei potuto conoscere nuove persone, cambiare vita, e lavorare sui miei sogni e progetti... E' veramente ironico come tutto quello che avevo inizialmente idealizzato sia improvvisamente diventato la mia condanna a morte.",
-		"Non ho nemmeno nessuno con cui parlare o confrontarmi, mi sono lasciata tutto alle spalle pensando che la nuova pagina che avrei scritto avrebbe dato un senso a tutto.
-Ero una persona estremamente positiva, forse anche un po' troppo, e ora mi ritrovo a scrivere su questo diario come unico mezzo di sfogo. E' l'unica cosa che faccio quando torno a casa, sono troppo stanca e demotivata per fare qualsiasi altra cosa, e voglio solo andare a dormire.",
+Quando vado li', sono costretta a vedere e interagire con persone che mi giudicano e mi insultano, facendomi sentire inutile e sbagliata. Mi danno della cagna, mi dicono di chiudere quella fogna per ogni cosa che provo a dire, e chi non lo fa sta li' a guardare, girandosi dall'altro lato.",
+		"Prima di trasferirmi, ero eccitata per tutto cio' che avrei potuto fare. Il fatto che avrei potuto conoscere nuove persone, cambiare vita, e lavorare sui miei sogni e progetti... E' veramente ironico come tutto quello che avevo inizialmente idealizzato sia improvvisamente diventato la mia condanna a morte. Non ho nemmeno nessuno con cui parlare o confrontarmi, mi sono lasciata tutto alle spalle pensando che la nuova pagina che avrei scritto avrebbe dato un senso a tutto.
+Ero una persona estremamente positiva, forse anche un po' troppo, e ora mi ritrovo a scrivere su questo diario come unico mezzo di sfogo. E' l'unica cosa che faccio quando torno a casa, sono troppo stanca e demotivata per fare qualsiasi altra cosa, voglio solo andare a dormire.",
 		"Detto cio', oggi ho parlato con un signore sul bus. Ha perso da un po' la moglie, e nonostante questo e' riuscito a trovare la forza per rimanere positivo. Mi chiedo se sia io il problema. Se mi facessi scivolare piu' facilmente le cose, sarebbe piu' semplice... Forse sono davvero solo una piagnucolona. Quel signore mi ha detto che il trucco e' vedere il bicchiere mezzo pieno, e andra' tutto bene, ma non so come fare... Sento che non c'e' nulla che vada bene nella mia vita al momento."
 	],
 	2: [
@@ -46,6 +45,7 @@ var _typing_character_index := 0
 var _typing_seconds_per_step := 0.02
 var _typing_time_until_next_character := 0.0
 const FADE_DURATION := 0.3
+const PAGE_TEXT_FADE_DURATION := 0.2
 const DIALOGUE_PAUSE_CHARACTERS := ".?!"
 const DIALOGUE_PAUSE_DURATION := 0.3
 
@@ -98,6 +98,7 @@ func open_diary() -> void:
 	_entries_on_spread = 0
 	text1.text = ""
 	text2.text = ""
+	_set_page_text_opacity(1.0)
 	if _is_rereading:
 		_show_read_spread()
 	_set_player_enabled(false)
@@ -128,14 +129,10 @@ func _advance_diary() -> void:
 		close_diary()
 		return
 	if _is_rereading:
-		_show_read_spread()
-		_play_diary_turn()
+		_turn_read_spread()
 		return
 	if _entries_on_spread >= 2:
-		text1.text = ""
-		text2.text = ""
-		_entries_on_spread = 0
-		_play_diary_turn()
+		_turn_to_blank_spread()
 		return
 	var entry := str(_entries[_next_entry_index])
 	if _entries_on_spread == 0:
@@ -147,13 +144,33 @@ func _advance_diary() -> void:
 	_entries_on_spread += 1
 	_play_diary_scribble()
 
+func _turn_to_blank_spread() -> void:
+	_is_animating = true
+	_play_diary_turn()
+	await _fade_page_text_to(0.0)
+	text1.text = ""
+	text2.text = ""
+	_entries_on_spread = 0
+	_is_animating = false
+
+func _turn_read_spread() -> void:
+	_is_animating = true
+	_play_diary_turn()
+	await _fade_page_text_to(0.0)
+	_show_read_spread()
+	_set_page_text_opacity(0.0)
+	await _fade_page_text_to(1.0)
+	_is_animating = false
+
 func _show_read_spread() -> void:
 	_typing_label = null
 	text1.text = str(_entries[_next_entry_index])
 	text1.visible_characters = -1
+	text1.modulate = Color.WHITE
 	_next_entry_index += 1
 	text2.text = ""
 	text2.visible_characters = -1
+	text2.modulate = Color.WHITE
 	if _next_entry_index < _entries.size():
 		text2.text = str(_entries[_next_entry_index])
 		_next_entry_index += 1
@@ -161,6 +178,7 @@ func _show_read_spread() -> void:
 func _show_entry(label: Label, entry: String) -> void:
 	label.text = entry
 	label.visible_characters = 0
+	label.modulate = Color.WHITE
 	_typing_label = label
 	_typing_character_index = 0
 	_typing_seconds_per_step = maxf(float(Engine.get_meta(&"dialogue_seconds_per_step", 0.02)), 0.0)
@@ -187,12 +205,26 @@ func _fade_to(alpha: float) -> void:
 	tween.tween_property(self, "modulate", Color(1.0, 1.0, 1.0, alpha), FADE_DURATION)
 	await tween.finished
 
+func _fade_page_text_to(alpha: float) -> void:
+	var target_color := Color(1.0, 1.0, 1.0, alpha)
+	var tween := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(text1, "modulate", target_color, PAGE_TEXT_FADE_DURATION)
+	tween.tween_property(text2, "modulate", target_color, PAGE_TEXT_FADE_DURATION)
+	await tween.finished
+
+func _set_page_text_opacity(alpha: float) -> void:
+	var tint := Color(1.0, 1.0, 1.0, alpha)
+	text1.modulate = tint
+	text2.modulate = tint
+
 func _clear_text() -> void:
 	_typing_label = null
 	if text1 != null:
 		text1.text = ""
+		text1.modulate = Color.WHITE
 	if text2 != null:
 		text2.text = ""
+		text2.modulate = Color.WHITE
 
 func _set_player_enabled(enabled: bool) -> void:
 	var player_sprite := get_tree().get_first_node_in_group("player_sprite")
