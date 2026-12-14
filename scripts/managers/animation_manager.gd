@@ -34,6 +34,9 @@ func change_player_sprite() -> void:
 	var current_texture: Texture2D = player_sprite.sprite_frames.get_frame_texture(player_sprite.animation, player_sprite.frame)
 	var next_texture := PLAYER_1_TEXTURE if current_texture == PLAYER_2_TEXTURE else PLAYER_2_TEXTURE
 	player_sprite.sprite_frames.set_frame(player_sprite.animation, player_sprite.frame, next_texture)
+	var sprite_material := player_sprite.material_override as StandardMaterial3D
+	if sprite_material != null:
+		sprite_material.albedo_texture = next_texture
 	fade_out_start()
 
 func _on_animation_finished(animation_name: StringName) -> void:

@@ -23,15 +23,34 @@ const FOOTSTEPS := [
 
 # Variables
 var music_player_volume := 0.0
-var ambient_player_volume := -15.0
 var sound_player_volume := 0.0
 var _footstep_index := 0
 var _open_close_player: AudioStreamPlayer
+var _ui_sound_player: AudioStreamPlayer
+var _ambient_loops := false
 const OPENING_SOUND_DELAY := 2.5
 const CLOSING_SOUND_LEAD := 1.0
 const MUSIC_BUS := "Music"
 const AMBIENT_BUS := "Ambient"
 const SOUND_BUS := "Sound Effects"
+const AMBIENCE_VOLUME_DB := -15.0
+const SCENE_AMBIENCE := {
+	"res://scenes/environments/home.tscn": {
+		"stream": RAIN_INSIDE,
+		"loops": true,
+		"volume_db": AMBIENCE_VOLUME_DB,
+	},
+	"res://scenes/environments/bus.tscn": {
+		"stream": RAIN_INSIDE,
+		"loops": true,
+		"volume_db": AMBIENCE_VOLUME_DB,
+	},
+	"res://scenes/environments/bus_stop.tscn": {
+		"stream": RAIN_OUTSIDE,
+		"loops": true,
+		"volume_db": AMBIENCE_VOLUME_DB,
+	},
+}
 
 
 func _ready() -> void:
@@ -45,6 +64,11 @@ func _ready() -> void:
 	_open_close_player = AudioStreamPlayer.new()
 	_open_close_player.bus = SOUND_BUS
 	add_child(_open_close_player)
+	_ui_sound_player = AudioStreamPlayer.new()
+	_ui_sound_player.name = "UISoundPlayer"
+	_ui_sound_player.bus = SOUND_BUS
+	_ui_sound_player.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_ui_sound_player)
 	if ambient_player != null:
 		ambient_player.finished.connect(_on_ambient_player_finished)
 
@@ -62,7 +86,7 @@ func _ensure_audio_bus(bus_name: String) -> void:
 	AudioServer.set_bus_send(bus_index, "Master")
 
 func _on_ambient_player_finished() -> void:
-	if ambient_player != null and (ambient_player.stream == RAIN_INSIDE or ambient_player.stream == RAIN_OUTSIDE):
+	if ambient_player != null and _ambient_loops and ambient_player.stream != null:
 		ambient_player.play(0.0)
 
 func play_sound(stream: AudioStream) -> void:
@@ -109,25 +133,52 @@ func play_object_interaction() -> void:
 	play_sound(OBJECT_INTERACTION)
 
 func play_ui_select() -> void:
-	if sound_player != null and sound_player.playing and sound_player.stream == UI_CLICK:
+	if _ui_sound_player != null and _ui_sound_player.playing and _ui_sound_player.stream == UI_CLICK:
 		return
-	play_sound(UI_SELECT)
+	_play_ui_sound(UI_SELECT)
 
 func play_ui_click() -> void:
-	play_sound(UI_CLICK)
+	_play_ui_sound(UI_CLICK)
+
+func _play_ui_sound(stream: AudioStream) -> void:
+	if _ui_sound_player == null:
+		return
+	_ui_sound_player.stop()
+	_ui_sound_player.stream = stream
+	_ui_sound_player.play()
 
 func play_footstep() -> void:
 	play_sound(FOOTSTEPS[_footstep_index])
 	_footstep_index = (_footstep_index + 1) % FOOTSTEPS.size()
 
-func play_rain_ambience(inside: bool) -> void:
-	if ambient_player == null:
+func play_ambience(stream: AudioStream, loops := true, volume_db := AMBIENCE_VOLUME_DB) -> void:
+	if ambient_player == null or stream == null:
 		return
-	var ambience := RAIN_INSIDE if inside else RAIN_OUTSIDE
-	ambient_player.volume_db = ambient_player_volume
+	_ambient_loops = loops
+	ambient_player.volume_db = volume_db
 	ambient_player.stream_paused = false
-	if ambient_player.stream == ambience and ambient_player.playing:
+	if ambient_player.stream == stream and ambient_player.playing:
 		return
 	ambient_player.stop()
-	ambient_player.stream = ambience
+	ambient_player.stream = stream
 	ambient_player.play(0.0)
+
+func play_scene_ambience(scene_path: String) -> void:
+	var ambience: Dictionary = SCENE_AMBIENCE.get(scene_path, {})
+	var stream := ambience.get("stream") as AudioStream
+	if stream == null:
+		stop_ambience()
+		return
+	play_ambience(
+		stream,
+		bool(ambience.get("loops", true)),
+		float(ambience.get("volume_db", AMBIENCE_VOLUME_DB))
+	)
+
+func stop_ambience() -> void:
+	_ambient_loops = false
+	if ambient_player == null:
+		return
+	ambient_player.stop()
+	ambient_player.stream_paused = false
+	ambient_player.stream = null

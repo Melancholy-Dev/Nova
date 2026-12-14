@@ -2,6 +2,7 @@ class_name MainMenu extends Control
 
 # Signals
 signal start_requested
+signal settings_closed
 
 # Nodes
 @export var start_button: Button
@@ -31,13 +32,10 @@ var _panel_return_button: Button
 
 # Variables
 var _main_menu_focus_modes: Dictionary = {}
-var _settings_panel_position: Vector2
-var _settings_panel_size: Vector2
+var settings_only_mode := false
 
 
 func _ready() -> void:
-	_settings_panel_position = submenu_panel.position
-	_settings_panel_size = submenu_panel.size
 	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
 	if audio_manager != null:
 		audio_manager.ensure_audio_buses()
@@ -70,7 +68,10 @@ func _ready() -> void:
 	_apply_text_speed(text_speed_slider.value)
 	for button in [start_button, settings_button, credits_button, tutorial_button, quit_button]:
 		_main_menu_focus_modes[button] = button.focus_mode
-	start_button.grab_focus()
+	if settings_only_mode:
+		_hide_main_menu_content()
+	elif is_visible_in_tree():
+		start_button.grab_focus()
 	_connect_ui_audio(self)
 	var state_manager := get_tree().get_first_node_in_group("state_manager")
 	if state_manager != null:
@@ -111,18 +112,37 @@ func _on_start_pressed() -> void:
 
 func _on_settings_pressed() -> void:
 	_set_main_menu_buttons_focusable(false)
-	_restore_submenu_panel_geometry()
 	_panel_return_button = settings_button
 	settings_content.show()
 	information_content.hide()
 	settings_menu.show()
+	await _center_submenu_panel()
 	panel_close_button.grab_focus()
+
+func open_settings_only() -> void:
+	settings_only_mode = true
+	_hide_main_menu_content()
+	show()
+	_on_settings_pressed()
+
+func _hide_main_menu_content() -> void:
+	get_node("Background").hide()
+	get_node("Content").hide()
+	get_node("Characters").hide()
+
+func close_settings_only() -> void:
+	if settings_only_mode and settings_menu.visible:
+		_on_panel_close_pressed()
 
 func _on_panel_close_pressed() -> void:
 	settings_menu.hide()
 	settings_content.show()
 	information_content.hide()
 	_set_main_menu_buttons_focusable(true)
+	if settings_only_mode:
+		hide()
+		settings_closed.emit()
+		return
 	if is_instance_valid(_panel_return_button):
 		_panel_return_button.grab_focus()
 
@@ -156,15 +176,14 @@ func _show_information(title: String, body: String, return_button: Button) -> vo
 	settings_content.hide()
 	information_content.show()
 	settings_menu.show()
+	await _center_submenu_panel()
+	panel_close_button.grab_focus()
+
+func _center_submenu_panel() -> void:
 	await get_tree().process_frame
 	var panel_size := submenu_panel.get_combined_minimum_size()
 	submenu_panel.size = panel_size
 	submenu_panel.position = (get_viewport_rect().size - panel_size) / 2.0
-	panel_close_button.grab_focus()
-
-func _restore_submenu_panel_geometry() -> void:
-	submenu_panel.position = _settings_panel_position
-	submenu_panel.size = _settings_panel_size
 
 func _set_main_menu_buttons_focusable(focusable: bool) -> void:
 	for button in [start_button, settings_button, credits_button, tutorial_button, quit_button]:

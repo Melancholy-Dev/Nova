@@ -91,11 +91,14 @@ use_particle_trails = true
 material = SubResource("StandardMaterial3D_0g6k4")
 curve = SubResource("Curve_jsk65")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_183j4"]
+size = Vector3(1, 9.357422, 17)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r8xcs"]
+size = Vector3(31.4, 9.357422, 0.5840912)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_3w8yu"]
 size = Vector3(5, 2.5, 4.5)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_183j4"]
-albedo_color = Color(0.03529412, 0.015686275, 0.07450981, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jsk65"]
 albedo_color = Color(0.38039216, 0.43529412, 0.47058824, 1)
@@ -103,11 +106,8 @@ albedo_color = Color(0.38039216, 0.43529412, 0.47058824, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_7e6ji"]
 size = Vector3(30.510742, 1, 16.031967)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_183j4"]
-size = Vector3(1, 9.357422, 17)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_r8xcs"]
-size = Vector3(31.4, 9.357422, 0.5840912)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_183j4"]
+albedo_color = Color(0.03529412, 0.015686275, 0.07450981, 1)
 
 [sub_resource type="Animation" id="Animation_jbk7h"]
 length = 0.001
@@ -230,6 +230,44 @@ size = Vector3(55.607967, 2, 4.766162)
 
 [node name="Scene" type="Node3D" parent="." unique_id=1523351166]
 
+[node name="InvisibleBarriers" type="Node3D" parent="Scene" unique_id=185461039]
+
+[node name="Left" type="StaticBody3D" parent="Scene/InvisibleBarriers" unique_id=535391110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.792812, 0, -4.864999)
+script = ExtResource("3_gp6xg")
+dialogue_resource = ExtResource("6_flq41")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/InvisibleBarriers/Left" unique_id=195613664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.9716797, -0.7176657)
+shape = SubResource("BoxShape3D_183j4")
+
+[node name="Right" type="StaticBody3D" parent="Scene/InvisibleBarriers" unique_id=1744506735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.39569, 0, -2)
+script = ExtResource("3_gp6xg")
+dialogue_resource = ExtResource("6_flq41")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/InvisibleBarriers/Right" unique_id=841446104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.965685, -3.442379)
+shape = SubResource("BoxShape3D_183j4")
+
+[node name="Back" type="StaticBody3D" parent="Scene/InvisibleBarriers" unique_id=1606565163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.209175, 0, -3.5782986)
+script = ExtResource("3_gp6xg")
+dialogue_resource = ExtResource("6_vrbf3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/InvisibleBarriers/Back" unique_id=1147449610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017712593, 4.965685, 6.172798)
+shape = SubResource("BoxShape3D_r8xcs")
+
+[node name="Front" type="StaticBody3D" parent="Scene/InvisibleBarriers" unique_id=1335447604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.209175, 0, -20.3783)
+script = ExtResource("3_gp6xg")
+dialogue_resource = ExtResource("12_57do0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/InvisibleBarriers/Front" unique_id=590251769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017712593, 4.965685, 6.172798)
+shape = SubResource("BoxShape3D_r8xcs")
+
 [node name="Background" type="Node3D" parent="Scene" unique_id=2077416934]
 
 [node name="Background" parent="Scene/Background" unique_id=560625067 instance=ExtResource("3_s2v3q")]
@@ -255,12 +293,6 @@ size = Vector3(0.7, 0.2, 2.3)
 
 [node name="OutsideDoor" parent="Scene/Background/Entrance" unique_id=1909594659 instance=ExtResource("7_o2lq5")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11, 2.5, -13)
-
-[node name="Street" type="CSGBox3D" parent="Scene" unique_id=1499347069]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1760426, -0.19524881, 4.1511483)
-use_collision = true
-size = Vector3(55.607967, 0.41305542, 4.766162)
-material = SubResource("StandardMaterial3D_183j4")
 
 [node name="Sidewalk" type="StaticBody3D" parent="Scene" unique_id=1871667786]
 
@@ -483,43 +515,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.3, 0, -12)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7854004, 0.10132569, -5.985832)
 shape = SubResource("BoxShape3D_7e6ji")
 
-[node name="InvisibleBarriers" type="Node3D" parent="Scene" unique_id=185461039]
-
-[node name="Left" type="StaticBody3D" parent="Scene/InvisibleBarriers" unique_id=535391110]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.792812, 0, -4.864999)
-script = ExtResource("3_gp6xg")
-dialogue_resource = ExtResource("6_flq41")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/InvisibleBarriers/Left" unique_id=195613664]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.9716797, -0.7176657)
-shape = SubResource("BoxShape3D_183j4")
-
-[node name="Right" type="StaticBody3D" parent="Scene/InvisibleBarriers" unique_id=1744506735]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.39569, 0, -2)
-script = ExtResource("3_gp6xg")
-dialogue_resource = ExtResource("6_flq41")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/InvisibleBarriers/Right" unique_id=841446104]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.965685, -3.442379)
-shape = SubResource("BoxShape3D_183j4")
-
-[node name="Back" type="StaticBody3D" parent="Scene/InvisibleBarriers" unique_id=1606565163]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.209175, 0, -3.5782986)
-script = ExtResource("3_gp6xg")
-dialogue_resource = ExtResource("6_vrbf3")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/InvisibleBarriers/Back" unique_id=1147449610]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017712593, 4.965685, 6.172798)
-shape = SubResource("BoxShape3D_r8xcs")
-
-[node name="Front" type="StaticBody3D" parent="Scene/InvisibleBarriers" unique_id=1335447604]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.209175, 0, -20.3783)
-script = ExtResource("3_gp6xg")
-dialogue_resource = ExtResource("12_57do0")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/InvisibleBarriers/Front" unique_id=590251769]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017712593, 4.965685, 6.172798)
-shape = SubResource("BoxShape3D_r8xcs")
+[node name="Street" type="CSGBox3D" parent="Scene" unique_id=1499347069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1760426, -0.19524881, 4.1511483)
+use_collision = true
+size = Vector3(55.607967, 0.41305542, 4.766162)
+material = SubResource("StandardMaterial3D_183j4")
 
 [node name="Bus" parent="Scene" unique_id=1210387318 instance=ExtResource("8_jbk7h")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 28, 0, 5)
@@ -527,8 +527,16 @@ transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 28, 0, 5)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Scene/Bus" unique_id=1376058020]
 libraries/ = SubResource("AnimationLibrary_o2lq5")
 
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="Scene/Bus" unique_id=1820877990]
+transform = Transform3D(5.6, 0, 0, 0, 1, 0, 0, 0, 1, 10.36274, 9.842005, -0.016000748)
+size = Vector3(3.2, 0.3, 10.3)
+
 [node name="Player" parent="." unique_id=482957940 instance=ExtResource("7_183j4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 2.2424471, -8.47682)
+
+[node name="AnimatedSprite3D" parent="Player" index="0" unique_id=555946725]
+alpha_scissor_threshold = 0.5
+frame_progress = 0.711043
 
 [node name="Objects" type="Node3D" parent="." unique_id=1766567538]
 

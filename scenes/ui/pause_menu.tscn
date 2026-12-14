@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://be0fv10we6l3k"]
+
+[ext_resource type="Script" uid="uid://b4jgnudl6im4r" path="res://scripts/ui/pause_menu.gd" id="1_p3j8m"]
+[ext_resource type="Theme" uid="uid://djdo5fdcqeh51" path="res://resources/themes/nova_theme.tres" id="2_v8k1n"]
+[ext_resource type="PackedScene" uid="uid://1xfy65dqbtv1" path="res://scenes/ui/main_menu.tscn" id="3_q5r2c"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q8x3m"]
+bg_color = Color(0.23921569, 0.09019608, 0.42745098, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4117647, 0.20392157, 0.58431375, 1)
+corner_radius_top_left = 24
+corner_radius_bottom_right = 24
+expand_margin_left = 64.0
+expand_margin_top = 64.0
+expand_margin_right = 64.0
+expand_margin_bottom = 64.0
+shadow_size = 8
+shadow_offset = Vector2(-10, 6)
+anti_aliasing = false
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1746832951 node_paths=PackedStringArray("pause_panel", "resume_button", "settings_button", "main_menu_button", "confirmation_panel", "confirm_return_button", "cancel_return_button", "settings_host", "background_shade")]
+process_mode = 3
+layer = 5
+visible = false
+script = ExtResource("1_p3j8m")
+pause_panel = NodePath("Overlay/CenterContainer/PausePanel")
+resume_button = NodePath("Overlay/CenterContainer/PausePanel/Content/ResumeButton")
+settings_button = NodePath("Overlay/CenterContainer/PausePanel/Content/SettingsButton")
+main_menu_button = NodePath("Overlay/CenterContainer/PausePanel/Content/MainMenuButton")
+confirmation_panel = NodePath("Overlay/CenterContainer/ConfirmationPanel")
+confirm_return_button = NodePath("Overlay/CenterContainer/ConfirmationPanel/Content/ConfirmButton")
+cancel_return_button = NodePath("Overlay/CenterContainer/ConfirmationPanel/Content/CancelButton")
+settings_host = NodePath("SettingsHost")
+background_shade = NodePath("Overlay/BackgroundShade")
+
+[node name="Overlay" type="Control" parent="." unique_id=1106273584]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_v8k1n")
+
+[node name="BackgroundShade" type="ColorRect" parent="Overlay" unique_id=1538972461]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.01, 0.008, 0.02, 0.78)
+
+[node name="CenterContainer" type="CenterContainer" parent="Overlay" unique_id=1810664209]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PausePanel" type="PanelContainer" parent="Overlay/CenterContainer" unique_id=943789067]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_q8x3m")
+
+[node name="Content" type="VBoxContainer" parent="Overlay/CenterContainer/PausePanel" unique_id=1083751994]
+layout_mode = 2
+theme_override_constants/separation = 48
+
+[node name="Title" type="Label" parent="Overlay/CenterContainer/PausePanel/Content" unique_id=954153210]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "Pausa"
+horizontal_alignment = 1
+
+[node name="Separator" type="Control" parent="Overlay/CenterContainer/PausePanel/Content" unique_id=1210590465]
+layout_mode = 2
+
+[node name="ResumeButton" type="Button" parent="Overlay/CenterContainer/PausePanel/Content" unique_id=1326700058]
+custom_minimum_size = Vector2(400, 56)
+layout_mode = 2
+text = "Riprendi"
+
+[node name="SettingsButton" type="Button" parent="Overlay/CenterContainer/PausePanel/Content" unique_id=1977134056]
+custom_minimum_size = Vector2(400, 56)
+layout_mode = 2
+text = "Impostazioni"
+
+[node name="MainMenuButton" type="Button" parent="Overlay/CenterContainer/PausePanel/Content" unique_id=378233491]
+custom_minimum_size = Vector2(400, 56)
+layout_mode = 2
+text = "Torna al menu principale"
+
+[node name="ConfirmationPanel" type="PanelContainer" parent="Overlay/CenterContainer" unique_id=1301894222]
+visible = false
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_q8x3m")
+
+[node name="Content" type="VBoxContainer" parent="Overlay/CenterContainer/ConfirmationPanel" unique_id=1915600382]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="Overlay/CenterContainer/ConfirmationPanel/Content" unique_id=388292324]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Tornare al menu principale?"
+horizontal_alignment = 1
+
+[node name="Separator1" type="Control" parent="Overlay/CenterContainer/ConfirmationPanel/Content" unique_id=442894272]
+layout_mode = 2
+
+[node name="Warning" type="Label" parent="Overlay/CenterContainer/ConfirmationPanel/Content" unique_id=197882162]
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Perderai tutti i progressi non salvati della giornata. Vuoi continuare?"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Separator2" type="Control" parent="Overlay/CenterContainer/ConfirmationPanel/Content" unique_id=1980319193]
+layout_mode = 2
+
+[node name="ConfirmButton" type="Button" parent="Overlay/CenterContainer/ConfirmationPanel/Content" unique_id=182457046]
+custom_minimum_size = Vector2(480, 56)
+layout_mode = 2
+text = "Torna al menu principale"
+
+[node name="CancelButton" type="Button" parent="Overlay/CenterContainer/ConfirmationPanel/Content" unique_id=2001141453]
+custom_minimum_size = Vector2(480, 56)
+layout_mode = 2
+text = "Annulla"
+
+[node name="SettingsHost" parent="." unique_id=875926143 instance=ExtResource("3_q5r2c")]
+visible = false
