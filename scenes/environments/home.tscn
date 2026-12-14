@@ -31,6 +31,7 @@
 [ext_resource type="Resource" uid="uid://bpdm5r7pfy6me" path="res://dialogues/house/box.dialogue" id="11_qwpy5"]
 [ext_resource type="PackedScene" uid="uid://fmcbwi16rhai" path="res://assets/models/glb/house/fridge.glb" id="14_1xl3t"]
 [ext_resource type="Resource" uid="uid://dtdnr34umklhr" path="res://dialogues/house/plant.dialogue" id="14_gdvir"]
+[ext_resource type="Shader" uid="uid://bbsb7cxj407rg" path="res://resources/shaders/glass_pixel_rect_3d.gdshader" id="14_pq4ey"]
 [ext_resource type="Resource" uid="uid://wo11f6bnrehl" path="res://dialogues/house/fridge.dialogue" id="15_2gjrm"]
 [ext_resource type="PackedScene" uid="uid://d3nlvwjthf547" path="res://assets/models/glb/house/plant.glb" id="15_m0bfp"]
 [ext_resource type="Resource" uid="uid://cl8d00bv7cv86" path="res://dialogues/house/kitchen.dialogue" id="19_giilu"]
@@ -93,9 +94,28 @@ albedo_color = Color(0.24316494, 0.090299994, 0.43, 0.78431374)
 transparency = 1
 albedo_color = Color(1, 0.7963333, 0.74, 0.5882353)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fvhfe"]
-transparency = 1
-albedo_color = Color(0.6574, 0.6232, 0.76, 0.39215687)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x4d1x"]
+render_priority = 0
+shader = ExtResource("14_pq4ey")
+shader_parameter/scale = 120.0
+shader_parameter/gap = 4.5
+shader_parameter/angle = 45.0
+shader_parameter/pixels_per_unit = 32.0
+shader_parameter/screen_pixel_size = 2.0
+shader_parameter/panel_size_m = Vector2(6.11865, 3.46421)
+shader_parameter/glass_tint = Color(0.81700003, 0.86, 0.8564167, 0.14901961)
+shader_parameter/stripe_color = Color(0.81700003, 0.86, 0.8564167, 0.078431375)
+shader_parameter/sun_color = Color(0.81700003, 0.86, 0.8564167, 0.5882353)
+shader_parameter/dash_cell = 6.0
+shader_parameter/dash_density = 0.75
+shader_parameter/dash_size = 0.2
+shader_parameter/dashes_enabled = true
+shader_parameter/border_enabled = true
+shader_parameter/border_size = 1.0
+shader_parameter/border_dash_cell = 15.0
+shader_parameter/border_dash_density = 0.5
+shader_parameter/border_dash_size = 1.0
+shader_parameter/border_dashes_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fvhfe"]
 size = Vector3(1.0468936, 5.0467205, 7.091)
@@ -288,7 +308,7 @@ dialogue_resource = ExtResource("2_2mlg3")
 [node name="Glass" type="CSGBox3D" parent="Scene/Window" unique_id=1471572633]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -12.3, 4.108, 4.471)
 size = Vector3(1, 11.547363, 20.395508)
-material = SubResource("StandardMaterial3D_fvhfe")
+material = SubResource("ShaderMaterial_x4d1x")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/Window" unique_id=1654869339]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.29471, 3.5525155, 4.547056)

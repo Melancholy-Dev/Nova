@@ -49,7 +49,7 @@ void fragment() {
 	// Detect pixels within border_size pixels of the UV edge
 	vec2  b         = vec2(border_size) / rect_size;
 	float is_border = border_enabled ? float(UV.x < b.x || UV.x > 1.0 - b.x ||
-	                                         UV.y < b.y || UV.y > 1.0 - b.y) : 0.0;
+											 UV.y < b.y || UV.y > 1.0 - b.y) : 0.0;
 
 	// --- Stripe geometry ---
 	float rad   = angle * PI / 180.0;
@@ -82,7 +82,7 @@ void fragment() {
 	// Separate UV zone: outermost (border_size * border_dash_size) pixels get the dashes
 	vec2  bd           = vec2(border_size * border_dash_size) / rect_size;
 	float is_dash_zone = float(UV.x < bd.x || UV.x > 1.0 - bd.x ||
-	                           UV.y < bd.y || UV.y > 1.0 - bd.y);
+							   UV.y < bd.y || UV.y > 1.0 - bd.y);
 	// Use x+y as coordinate so dashes flow consistently along all 4 sides
 	float b_coord     = floor(world_pos.x + world_pos.y);
 	float b_cell      = floor(b_coord / border_dash_cell);
@@ -108,4 +108,3 @@ void fragment() {
 
 	COLOR = vec4(rgb, alpha * shape);
 }
-
