@@ -6,8 +6,8 @@
 [ext_resource type="Script" uid="uid://dlojve67m7sns" path="res://scripts/managers/animation_manager.gd" id="1_yqjtg"]
 [ext_resource type="Shader" uid="uid://be4xngwkk7n7c" path="res://resources/shaders/double_dither.gdshader" id="3_lnu2h"]
 [ext_resource type="Script" uid="uid://bcdtd73jige12" path="res://scripts/managers/audio_manager.gd" id="3_p57ef"]
-[ext_resource type="Script" uid="uid://cmbr1wrylx3ce" path="res://scripts/ui/diary_panel.gd" id="4_7cw9m"]
 [ext_resource type="PackedScene" uid="uid://be0fv10we6l3k" path="res://scenes/ui/pause_menu.tscn" id="5_n2w8v"]
+[ext_resource type="PackedScene" uid="uid://cumiavtiim41h" path="res://scenes/ui/diary.tscn" id="7_gee14"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lbhrr"]
 shader = ExtResource("3_lnu2h")
@@ -124,58 +124,8 @@ color = Color(0.14117648, 0.03137255, 0.23529412, 1)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="UILayers/Transitions" unique_id=1159162739]
 libraries/ = SubResource("AnimationLibrary_iywne")
 
-[node name="Diary" type="Panel" parent="UILayers" unique_id=325451384 node_paths=PackedStringArray("close_button") groups=["diary_panel"]]
+[node name="Diary" parent="UILayers" unique_id=475191771 instance=ExtResource("7_gee14")]
 visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("4_7cw9m")
-close_button = NodePath("CenterContainer/PanelContainer/Content/CloseButton")
-
-[node name="CenterContainer" type="CenterContainer" parent="UILayers/Diary" unique_id=1387866238]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="UILayers/Diary/CenterContainer" unique_id=560847858]
-custom_minimum_size = Vector2(760, 560)
-layout_mode = 2
-
-[node name="Content" type="VBoxContainer" parent="UILayers/Diary/CenterContainer/PanelContainer" unique_id=1262511406]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Title" type="Label" parent="UILayers/Diary/CenterContainer/PanelContainer/Content" unique_id=1081458153]
-layout_mode = 2
-text = "Il mio diario"
-horizontal_alignment = 1
-
-[node name="ImagePlaceholder" type="ColorRect" parent="UILayers/Diary/CenterContainer/PanelContainer/Content" unique_id=1175919212]
-custom_minimum_size = Vector2(720, 420)
-layout_mode = 2
-size_flags_vertical = 3
-color = Color(0.16, 0.13, 0.18, 1)
-
-[node name="PlaceholderText" type="Label" parent="UILayers/Diary/CenterContainer/PanelContainer/Content/ImagePlaceholder" unique_id=453018721]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "Immagine del diario"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="CloseButton" type="Button" parent="UILayers/Diary/CenterContainer/PanelContainer/Content" unique_id=1695263009]
-custom_minimum_size = Vector2(0, 48)
-layout_mode = 2
-text = "Chiudi diario"
 
 [node name="PauseMenu" parent="UILayers" unique_id=1853238054 instance=ExtResource("5_n2w8v")]
 

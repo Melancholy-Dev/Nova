@@ -10,6 +10,20 @@ const UI_SELECT := preload("res://assets/audio/sounds/ui/ui_select.wav")
 const UI_CLICK := preload("res://assets/audio/sounds/ui/ui_click.wav")
 const RAIN_INSIDE := preload("res://assets/audio/sounds/ambience/rain/ambience_rain_inside.wav")
 const RAIN_OUTSIDE := preload("res://assets/audio/sounds/ambience/rain/ambience_rain.wav")
+const DIARY_PAGE_TURNS := [
+	preload("res://assets/audio/sounds/interactables/diary/pages/turning_paper_1.wav"),
+	preload("res://assets/audio/sounds/interactables/diary/pages/turning_paper_2.wav"),
+	preload("res://assets/audio/sounds/interactables/diary/pages/turning_paper_3.wav"),
+	preload("res://assets/audio/sounds/interactables/diary/pages/turning_paper_4.wav"),
+]
+const DIARY_SCRIBBLES := [
+	preload("res://assets/audio/sounds/interactables/diary/pencil/paper_scribbling_1.wav"),
+	preload("res://assets/audio/sounds/interactables/diary/pencil/paper_scribbling_2.wav"),
+	preload("res://assets/audio/sounds/interactables/diary/pencil/paper_scribbling_3.wav"),
+	preload("res://assets/audio/sounds/interactables/diary/pencil/paper_scribbling_4.wav"),
+	preload("res://assets/audio/sounds/interactables/diary/pencil/paper_scribbling_5.wav"),
+	preload("res://assets/audio/sounds/interactables/diary/pencil/paper_scribbling_6.wav"),
+]
 const FOOTSTEPS := [
 	preload("res://assets/audio/sounds/footsteps/footsteps_1.wav"),
 	preload("res://assets/audio/sounds/footsteps/footsteps_2.wav"),
@@ -27,6 +41,7 @@ var sound_player_volume := 0.0
 var _footstep_index := 0
 var _open_close_player: AudioStreamPlayer
 var _ui_sound_player: AudioStreamPlayer
+var _diary_player: AudioStreamPlayer
 var _ambient_loops := false
 const OPENING_SOUND_DELAY := 2.5
 const CLOSING_SOUND_LEAD := 1.0
@@ -69,6 +84,11 @@ func _ready() -> void:
 	_ui_sound_player.bus = SOUND_BUS
 	_ui_sound_player.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(_ui_sound_player)
+	_diary_player = AudioStreamPlayer.new()
+	_diary_player.name = "DiarySoundPlayer"
+	_diary_player.bus = SOUND_BUS
+	_diary_player.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_diary_player)
 	if ambient_player != null:
 		ambient_player.finished.connect(_on_ambient_player_finished)
 
@@ -150,6 +170,19 @@ func _play_ui_sound(stream: AudioStream) -> void:
 func play_footstep() -> void:
 	play_sound(FOOTSTEPS[_footstep_index])
 	_footstep_index = (_footstep_index + 1) % FOOTSTEPS.size()
+
+func play_diary_turn() -> void:
+	_play_diary_sound(DIARY_PAGE_TURNS.pick_random())
+
+func play_diary_scribble() -> void:
+	_play_diary_sound(DIARY_SCRIBBLES.pick_random())
+
+func _play_diary_sound(stream: AudioStream) -> void:
+	if _diary_player == null or stream == null:
+		return
+	_diary_player.stop()
+	_diary_player.stream = stream
+	_diary_player.play()
 
 func play_ambience(stream: AudioStream, loops := true, volume_db := AMBIENCE_VOLUME_DB) -> void:
 	if ambient_player == null or stream == null:

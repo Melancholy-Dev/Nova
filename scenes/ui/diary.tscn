@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://cumiavtiim41h"]
+
+[ext_resource type="Script" uid="uid://cmbr1wrylx3ce" path="res://scripts/ui/diary_panel.gd" id="1_rato7"]
+[ext_resource type="Texture2D" uid="uid://cx3brgqvl7oy2" path="res://assets/ui/diary.png" id="2_71vrd"]
+[ext_resource type="FontFile" uid="uid://bk05dhmce1nc1" path="res://assets/fonts/pixel_li.ttf" id="3_71vrd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5iab1"]
+bg_color = Color(0.011764706, 0.007843138, 0.019607844, 0.78039217)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jflvv"]
+bg_color = Color(0.011999995, 0.007999999, 0.02, 0)
+
+[sub_resource type="Theme" id="Theme_71vrd"]
+Panel/styles/panel = SubResource("StyleBoxFlat_5iab1")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_jflvv")
+
+[node name="Diary" type="Panel" unique_id=475191771 node_paths=PackedStringArray("text1", "text2") groups=["diary_panel"]]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_71vrd")
+script = ExtResource("1_rato7")
+text1 = NodePath("CenterContainer/PanelContainer/Content/Image/Text1")
+text2 = NodePath("CenterContainer/PanelContainer/Content/Image/Text2")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=935314324]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.1035156e-05
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1102220460]
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=830430144]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Separator" type="Control" parent="CenterContainer/PanelContainer/Content" unique_id=1888347462]
+layout_mode = 2
+
+[node name="Image" type="TextureRect" parent="CenterContainer/PanelContainer/Content" unique_id=720355984]
+custom_minimum_size = Vector2(720, 420)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("2_71vrd")
+stretch_mode = 5
+
+[node name="Text1" type="Label" parent="CenterContainer/PanelContainer/Content/Image" unique_id=2102951264]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 358.99994
+offset_top = 97.0
+offset_right = -1047.0
+offset_bottom = -97.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.14117648, 0.03137255, 0.23529412, 1)
+theme_override_colors/font_shadow_color = Color(0.9098039, 0.6509804, 0.5764706, 1)
+theme_override_colors/font_outline_color = Color(0.9098039, 0.6509804, 0.5764706, 1)
+theme_override_constants/line_spacing = 1
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("3_71vrd")
+theme_override_font_sizes/font_size = 32
+text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+autowrap_mode = 3
+
+[node name="Text2" type="Label" parent="CenterContainer/PanelContainer/Content/Image" unique_id=236109027]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1057.0
+offset_top = 97.0
+offset_right = -349.0
+offset_bottom = -97.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.14117648, 0.03137255, 0.23529412, 1)
+theme_override_colors/font_shadow_color = Color(0.9098039, 0.6509804, 0.5764706, 1)
+theme_override_colors/font_outline_color = Color(0.9098039, 0.6509804, 0.5764706, 1)
+theme_override_constants/line_spacing = 1
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("3_71vrd")
+theme_override_font_sizes/font_size = 32
+text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+autowrap_mode = 3
+
+[node name="Separator2" type="Control" parent="CenterContainer/PanelContainer/Content" unique_id=633335259]
+layout_mode = 2
