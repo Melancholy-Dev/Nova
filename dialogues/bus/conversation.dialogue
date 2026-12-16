@@ -135,12 +135,28 @@ Sembra l'unico libero sul bus... Mi siedo?
 	Bambina: Ti ringrazio per avermi ascoltata... Spero di rivederti di nuovo un giorno.
 	do return_home()
 - No, controlliamo meglio se ci sono altri posti liberi
-do return_home()
 => END
 
 ~ day3
-
-do return_home()
+C'è un posto libero vicino a questo ragazzo...
+Sta ascoltando della musica con un lettore MP3...? Pensavo che ormai li usassero soltanto i poser sui social network.
+In ogni caso, [wait=0.2]sembra l'unico libero sul bus. Mi siedo?
+- Si, mi avvicino
+	Scusa, posso sedermi?
+	Ragazzo: ...
+	...
+	*Credo non mi abbia sentito...*
+	Scusa...?
+	Ragazzo: ...? Oh si, certo.
+	...
+	do begin_conversation()
+	...
+	Ragazzo: ...
+	*Riesco a sentire la musica che sta ascoltando...*
+	*Non diventerà sordo se tiene il volume così alto?*
+	*Voglio dire, [wait=0.2]non che mi riguardi.*
+	*Sembra musica metal, [wait=0.2]beh dal suo aspetto si poteva intuire.*
+- No, controlliamo meglio se ci sono altri posti liberi
 => END
 
 ~ day4
