@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dlko00wekmoya"
+path="res://.godot/imported/bus_window.dialogue-51e2f05477600ab05de4d2d273f57b0d.tres"
+
+[deps]
+
+source_file="res://dialogues/bus/bus_window.dialogue"
+dest_files=["res://.godot/imported/bus_window.dialogue-51e2f05477600ab05de4d2d273f57b0d.tres"]
+
+[params]
+
+defaults=true

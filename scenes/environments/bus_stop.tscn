@@ -159,7 +159,7 @@ size = Vector3(4, 7, 1)
 size = Vector3(0.001, 7, 12)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kde2a"]
-size = Vector3(1.5, 1.6, 5.5)
+size = Vector3(1.5, 4, 5.5)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jsk65"]
 render_priority = -1
@@ -615,7 +615,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4995003, 3, -5.010756)
 shape = SubResource("BoxShape3D_53oai")
 
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="Objects/BusStop/BusStop" unique_id=1563665884]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7499995, 0.8000001, -2.760757)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7499995, 1.9999999, -2.7607565)
 shape = SubResource("BoxShape3D_kde2a")
 
 [node name="Camera" type="Node3D" parent="." unique_id=278784149]

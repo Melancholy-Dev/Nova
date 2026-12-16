@@ -111,6 +111,7 @@ func _on_start_pressed() -> void:
 	start_requested.emit()
 
 func _on_settings_pressed() -> void:
+	_refresh_volume_controls()
 	_set_main_menu_buttons_focusable(false)
 	_panel_return_button = settings_button
 	settings_content.show()
@@ -204,20 +205,28 @@ func _apply_text_speed(characters_per_second: float) -> void:
 	Engine.set_meta(&"dialogue_seconds_per_step", 1.0 / maxf(characters_per_second, 1.0))
 
 func _connect_volume_control(slider: HSlider, value_label: Label, bus_name: String) -> void:
+	slider.value_changed.connect(_on_volume_changed.bind(bus_name, value_label))
+	_refresh_volume_control(slider, value_label, bus_name)
+
+func _refresh_volume_controls() -> void:
+	_refresh_volume_control(master_slider, master_value, "Master")
+	_refresh_volume_control(music_slider, music_value, "Music")
+	_refresh_volume_control(sound_slider, sound_value, "Sound Effects")
+	_refresh_volume_control(ambient_slider, ambient_value, "Ambient")
+
+func _refresh_volume_control(slider: HSlider, value_label: Label, bus_name: String) -> void:
 	var bus_index := AudioServer.get_bus_index(bus_name)
 	if bus_index < 0:
 		push_warning("Audio bus not found: %s" % bus_name)
 		return
 	var setting_key := "volume_" + bus_name.to_lower().replace(" ", "_")
-	var volume = SaveManager.get_setting(
-		setting_key,
-		db_to_linear(AudioServer.get_bus_volume_db(bus_index))
-	)
-	if typeof(volume) == TYPE_INT or typeof(volume) == TYPE_FLOAT:
-		slider.value = float(volume)
+	var volume := db_to_linear(AudioServer.get_bus_volume_db(bus_index))
+	var saved_volume: Variant = SaveManager.get_setting(setting_key, volume)
+	if typeof(saved_volume) == TYPE_INT or typeof(saved_volume) == TYPE_FLOAT:
+		volume = float(saved_volume)
+	slider.set_value_no_signal(clampf(volume, slider.min_value, slider.max_value))
 	_update_volume_label(slider.value, value_label)
 	AudioServer.set_bus_volume_db(bus_index, linear_to_db(maxf(slider.value, 0.0001)))
-	slider.value_changed.connect(_on_volume_changed.bind(bus_name, value_label))
 
 func _on_volume_changed(value: float, bus_name: String, value_label: Label) -> void:
 	var bus_index := AudioServer.get_bus_index(bus_name)

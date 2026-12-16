@@ -5,39 +5,194 @@
 [ext_resource type="PackedScene" uid="uid://bvlrrlfax8cvn" path="res://scenes/components/player.tscn" id="2_7vdg5"]
 [ext_resource type="Texture2D" uid="uid://cx5o4od137umh" path="res://assets/characters/base_character.png" id="2_jnvd8"]
 [ext_resource type="Resource" uid="uid://b1vaa7k4ae1fp" path="res://dialogues/bus/entrance.dialogue" id="2_wro8o"]
+[ext_resource type="Shader" uid="uid://bk0s2asnp80le" path="res://resources/shaders/glass/glass_pixel_rect_3d_rotated.gdshader" id="3_ddn30"]
 [ext_resource type="PackedScene" uid="uid://dshpftrer3k5t" path="res://scenes/components/pixel_art_post_process.tscn" id="3_jnvd8"]
 [ext_resource type="Resource" uid="uid://nvj45nnqc55k" path="res://dialogues/bus/seats.dialogue" id="3_sppp8"]
 [ext_resource type="Shader" uid="uid://flofkj6tr0ys" path="res://resources/shaders/screen_pixelation.gdshader" id="4_7ej2b"]
+[ext_resource type="Shader" uid="uid://bbsb7cxj407rg" path="res://resources/shaders/glass/glass_pixel_rect_3d.gdshader" id="4_35tct"]
 [ext_resource type="Resource" uid="uid://dob5e41ef1b8u" path="res://dialogues/bus/conversation.dialogue" id="5_hfu36"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_o8o6b"]
+[ext_resource type="Resource" uid="uid://dlko00wekmoya" path="res://dialogues/bus/bus_window.dialogue" id="5_qsuei"]
 [ext_resource type="Texture2D" uid="uid://cqae37iqx17hw" path="res://assets/characters/player/player.png" id="5_wro8o"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="6_wro8o"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="7_sppp8"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="8_hfu36"]
 [ext_resource type="Script" uid="uid://durnj1ai7p5yb" path="res://scripts/environments/bus_conversation.gd" id="15_7x6fk"]
+[ext_resource type="Shader" uid="uid://bsc40i507u5mp" path="res://resources/shaders/bus_scene/bus_window_motion.gdshader" id="16_x9k4v"]
+[ext_resource type="Shader" uid="uid://hex3y3f3g6sk" path="res://resources/shaders/bus_scene/bus_road_motion.gdshader" id="17_h7m2q"]
+[ext_resource type="Script" uid="uid://bs8cd64bd7dow" path="res://scripts/environments/bus_visual_motion.gd" id="18_5b2wx"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qas7a"]
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_35tct"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 
-[sub_resource type="Sky" id="Sky_uwrxv"]
-sky_material = SubResource("ProceduralSkyMaterial_qas7a")
+[sub_resource type="Sky" id="Sky_47gos"]
+sky_material = SubResource("ProceduralSkyMaterial_35tct")
 
-[sub_resource type="Environment" id="Environment_xqgtv"]
+[sub_resource type="Environment" id="Environment_p8t1o"]
 background_mode = 2
-sky = SubResource("Sky_uwrxv")
+sky = SubResource("Sky_47gos")
 glow_enabled = true
 volumetric_fog_enabled = true
+volumetric_fog_density = 0.075
+volumetric_fog_length = 128.0
+adjustment_enabled = true
 
 [sub_resource type="FogMaterial" id="FogMaterial_0htan"]
 density = -0.1
 edge_fade = 0.0
 
+[sub_resource type="FogMaterial" id="FogMaterial_hmxqm"]
+density = 0.7
+edge_fade = 0.6
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_35tct"]
+emission_shape = 3
+emission_box_extents = Vector3(22, 2, 5.5)
+direction = Vector3(1, -1, 0)
+spread = 5.0
+initial_velocity_min = 15.0
+initial_velocity_max = 15.0
+collision_mode = 1
+collision_friction = 1.0
+collision_bounce = 0.0
+sub_emitter_mode = 3
+sub_emitter_amount_at_collision = 8
+
+[sub_resource type="Curve" id="Curve_jsk65"]
+_limits = [0.0, 0.1, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.03539823, 0.061797746), 0.3231869, 0.3231869, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0g6k4"]
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.81700003, 0.86, 0.8564167, 1)
+use_particle_trails = true
+
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_p8t1o"]
+material = SubResource("StandardMaterial3D_0g6k4")
+curve = SubResource("Curve_jsk65")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_p8t1o"]
+emission_shape = 3
+emission_box_extents = Vector3(22, 2, 15)
+direction = Vector3(1, -1, 0)
+spread = 5.0
+initial_velocity_min = 15.0
+initial_velocity_max = 15.0
+collision_mode = 1
+collision_friction = 1.0
+collision_bounce = 0.0
+sub_emitter_mode = 3
+sub_emitter_amount_at_collision = 8
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hmxqm"]
+direction = Vector3(0, 1, 0)
+initial_velocity_min = 2.5
+initial_velocity_max = 3.5
+gravity = Vector3(0, -8, 0)
+scale_min = 0.8
+scale_max = 1.35
+collision_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mbx0w"]
+shading_mode = 0
+albedo_color = Color(0.8156863, 0.85882354, 0.85490197, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_qsuei"]
+material = SubResource("StandardMaterial3D_mbx0w")
+radius = 0.05
+height = 0.1
+radial_segments = 6
+rings = 4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7v3jc"]
+render_priority = 0
+shader = ExtResource("17_h7m2q")
+shader_parameter/asphalt_color = Color(0.03529, 0.01569, 0.07451, 1)
+shader_parameter/lane_color = Color(0.658824, 0.623529, 0.764706, 1)
+shader_parameter/lane_offset = 7.0
+shader_parameter/lane_width = 0.18
+shader_parameter/dash_length = 2.8
+shader_parameter/dash_spacing = 6.0
+shader_parameter/speed = 12.0
+shader_parameter/scroll_direction = -1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4qm8f"]
+render_priority = 0
+shader = ExtResource("16_x9k4v")
+shader_parameter/color_a = Color(0.25098, 0.08235, 0.16471, 1)
+shader_parameter/color_b = Color(0.14118, 0.02353, 0.12549, 1)
+shader_parameter/repeat_length = 18.0
+shader_parameter/speed = 12.0
+shader_parameter/scroll_direction = -1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hmxqm"]
+albedo_color = Color(0.22745098, 0.23529412, 0.3019608, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_35tct"]
+albedo_color = Color(0.22745098, 0.23529412, 0.3019608, 1)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_wfxgp"]
 size = Vector3(1, 3, 3)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_hmxqm"]
+size = Vector3(0.4, 3, 3)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ddn30"]
+render_priority = 0
+shader = ExtResource("3_ddn30")
+shader_parameter/scale = 240.00001121
+shader_parameter/gap = 4.5
+shader_parameter/angle = 45.0
+shader_parameter/pixels_per_unit = 32.0
+shader_parameter/screen_pixel_size = 2.0
+shader_parameter/panel_size_m = Vector2(6.11865, 3.46421)
+shader_parameter/glass_tint = Color(0.81700003, 0.86, 0.8564167, 0.14901961)
+shader_parameter/stripe_color = Color(0.81700003, 0.86, 0.8564167, 0.078431375)
+shader_parameter/sun_color = Color(0.81700003, 0.86, 0.8564167, 0.5882353)
+shader_parameter/dash_cell = 6.0
+shader_parameter/dash_density = 0.75
+shader_parameter/dash_size = 0.2
+shader_parameter/dashes_enabled = true
+shader_parameter/border_enabled = true
+shader_parameter/border_size = 3.00000014180148
+shader_parameter/border_dash_cell = 15.0
+shader_parameter/border_dash_density = 0.5
+shader_parameter/border_dash_size = 1.0
+shader_parameter/border_dashes_enabled = true
+
+[sub_resource type="PrismMesh" id="PrismMesh_khbad"]
+left_to_right = 1.0
+size = Vector3(1, 1, 7)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p8t1o"]
+render_priority = 0
+shader = ExtResource("4_35tct")
+shader_parameter/scale = 240.00001121
+shader_parameter/gap = 4.5
+shader_parameter/angle = 45.0
+shader_parameter/pixels_per_unit = 32.0
+shader_parameter/screen_pixel_size = 2.0
+shader_parameter/panel_size_m = Vector2(6.11865, 3.46421)
+shader_parameter/glass_tint = Color(0.81700003, 0.86, 0.8564167, 0.14901961)
+shader_parameter/stripe_color = Color(0.81700003, 0.86, 0.8564167, 0.078431375)
+shader_parameter/sun_color = Color(0.81700003, 0.86, 0.8564167, 0.5882353)
+shader_parameter/dash_cell = 6.0
+shader_parameter/dash_density = 0.75
+shader_parameter/dash_size = 0.2
+shader_parameter/dashes_enabled = true
+shader_parameter/border_enabled = true
+shader_parameter/border_size = 8.000000379301481
+shader_parameter/border_dash_cell = 15.0
+shader_parameter/border_dash_density = 0.5
+shader_parameter/border_dash_size = 1.0
+shader_parameter/border_dashes_enabled = true
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_7e6ji"]
-size = Vector3(34.5, 2.3, 2)
+size = Vector3(37.7, 2.3, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2t6kq"]
 size = Vector3(25, 2.3, 2)
@@ -47,6 +202,30 @@ size = Vector3(8, 2.3, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hfu36"]
 size = Vector3(5, 3, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q4t9m"]
+resource_local_to_scene = true
+transparency = 2
+alpha_scissor_threshold = 0.6
+alpha_antialiasing_mode = 0
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_jnvd8")
+texture_filter = 0
+stencil_mode = 3
+stencil_flags = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n7c2x"]
+resource_local_to_scene = true
+transparency = 2
+alpha_scissor_threshold = 0.6
+alpha_antialiasing_mode = 0
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("5_wro8o")
+texture_filter = 0
+stencil_mode = 3
+stencil_flags = 2
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2t6kq"]
 render_priority = -1
@@ -67,376 +246,682 @@ script = ExtResource("8_hfu36")
 
 [node name="Environment" type="Node3D" parent="." unique_id=1392318429]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=1701733922]
-environment = SubResource("Environment_xqgtv")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=258496046]
+environment = SubResource("Environment_p8t1o")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=980374892]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
-light_energy = 0.5
+light_energy = 0.25
 shadow_enabled = true
 
 [node name="InteriorFogExclusion" type="FogVolume" parent="Environment" unique_id=429384577]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5209992, 2.9107842, 0.004776478)
-size = Vector3(34, 7, 8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4790008, 2.9107842, 0.004776478)
+size = Vector3(42, 7, 8)
 material = SubResource("FogMaterial_0htan")
+
+[node name="FogIncrease" type="FogVolume" parent="Environment" unique_id=1854907853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.479004, 6.4107842, 0.004776478)
+size = Vector3(48, 14, 32)
+shape = 0
+material = SubResource("FogMaterial_hmxqm")
+
+[node name="Rain" type="Node3D" parent="Environment" unique_id=683629560]
+
+[node name="Rain1" type="GPUParticles3D" parent="Environment/Rain" unique_id=1036503522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8149347, 11.82844, -10.005893)
+amount = 450
+sub_emitter = NodePath("../RainSplash1")
+lifetime = 1.5
+randomness = 0.5
+fixed_fps = 120
+collision_base_size = 0.12
+visibility_aabb = AABB(-34, -50, -14, 69, 53, 22)
+trail_enabled = true
+trail_lifetime = 0.2
+process_material = SubResource("ParticleProcessMaterial_35tct")
+draw_pass_1 = SubResource("RibbonTrailMesh_p8t1o")
+
+[node name="Rain2" type="GPUParticles3D" parent="Environment/Rain" unique_id=1545076620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8149347, 11.82844, 9.994107)
+amount = 450
+sub_emitter = NodePath("../RainSplash2")
+lifetime = 1.5
+randomness = 0.5
+fixed_fps = 120
+collision_base_size = 0.12
+visibility_aabb = AABB(-34, -50, -14, 69, 53, 22)
+trail_enabled = true
+trail_lifetime = 0.2
+process_material = SubResource("ParticleProcessMaterial_35tct")
+draw_pass_1 = SubResource("RibbonTrailMesh_p8t1o")
+
+[node name="Rain3" type="GPUParticles3D" parent="Environment/Rain" unique_id=120463565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.814934, 11.82844, -0.0058927536)
+amount = 450
+sub_emitter = NodePath("../RainSplash3")
+lifetime = 1.5
+randomness = 0.5
+fixed_fps = 120
+collision_base_size = 0.12
+visibility_aabb = AABB(-40, -50, -20, 70, 53, 40)
+trail_enabled = true
+trail_lifetime = 0.2
+process_material = SubResource("ParticleProcessMaterial_p8t1o")
+draw_pass_1 = SubResource("RibbonTrailMesh_p8t1o")
+
+[node name="RainSplash3" type="GPUParticles3D" parent="Environment/Rain" unique_id=37658598]
+amount = 2048
+lifetime = 0.25
+fixed_fps = 120
+visibility_aabb = AABB(-85, -4, -20, 120, 12, 40)
+process_material = SubResource("ParticleProcessMaterial_hmxqm")
+draw_pass_1 = SubResource("SphereMesh_qsuei")
+
+[node name="RainSplash1" type="GPUParticles3D" parent="Environment/Rain" unique_id=1155002298]
+amount = 2048
+lifetime = 0.25
+fixed_fps = 120
+visibility_aabb = AABB(-85, -4, -20, 120, 12, 40)
+process_material = SubResource("ParticleProcessMaterial_hmxqm")
+draw_pass_1 = SubResource("SphereMesh_qsuei")
+
+[node name="RainSplash2" type="GPUParticles3D" parent="Environment/Rain" unique_id=1229482245]
+amount = 2048
+lifetime = 0.25
+fixed_fps = 120
+visibility_aabb = AABB(-85, -4, -20, 120, 12, 40)
+process_material = SubResource("ParticleProcessMaterial_hmxqm")
+draw_pass_1 = SubResource("SphereMesh_qsuei")
+
+[node name="GPUParticlesCollisionBox3D1" type="GPUParticlesCollisionBox3D" parent="Environment/Rain" unique_id=375746051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3269348, -1.858558, -10.049591)
+size = Vector3(46, 0.3, 12)
+
+[node name="GPUParticlesCollisionBox3D2" type="GPUParticlesCollisionBox3D" parent="Environment/Rain" unique_id=1678081729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3269348, -1.858558, 9.950409)
+size = Vector3(46, 0.3, 12)
+
+[node name="GPUParticlesCollisionBox3D3" type="GPUParticlesCollisionBox3D" parent="Environment/Rain" unique_id=1870124242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.826935, -1.858558, -0.049591064)
+size = Vector3(58, 0.3, 32)
 
 [node name="Scene" type="Node3D" parent="." unique_id=1044202955]
 
-[node name="Floor" type="CSGBox3D" parent="Scene" unique_id=2052715718]
+[node name="Background" type="Node3D" parent="Scene" unique_id=24158305]
+
+[node name="Street" type="CSGBox3D" parent="Scene/Background" unique_id=592986242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.419975, -2.1952488, -0.06577015)
+use_collision = true
+size = Vector3(101, 0.41305542, 32)
+material = SubResource("ShaderMaterial_7v3jc")
+
+[node name="Background1" type="CSGBox3D" parent="Scene/Background" unique_id=826207043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.419975, 5.138, -16.56577)
+use_collision = true
+size = Vector3(105, 15, 1)
+material = SubResource("ShaderMaterial_4qm8f")
+
+[node name="Background2" type="CSGBox3D" parent="Scene/Background" unique_id=542920160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.419975, 5.138, 16.43423)
+use_collision = true
+size = Vector3(105, 15, 1)
+material = SubResource("ShaderMaterial_4qm8f")
+
+[node name="Bus" type="Node3D" parent="Scene" unique_id=181477366]
+script = ExtResource("18_5b2wx")
+
+[node name="Floor" type="CSGBox3D" parent="Scene/Bus" unique_id=2052715718]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
 use_collision = true
 size = Vector3(41, 0.6, 7)
+material = SubResource("StandardMaterial3D_hmxqm")
 
-[node name="Ceiling" type="CSGBox3D" parent="Scene" unique_id=1000184100]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.1, 0)
+[node name="Ceiling" type="CSGBox3D" parent="Scene/Bus" unique_id=1000184100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 6.1, 0)
 use_collision = true
-size = Vector3(41, 0.6, 7)
+size = Vector3(42, 0.6, 7)
+material = SubResource("StandardMaterial3D_35tct")
 
-[node name="InvisibleBarrier" type="StaticBody3D" parent="Scene" unique_id=542285080]
+[node name="InvisibleBarriers" type="Node3D" parent="Scene/Bus" unique_id=603554077]
+
+[node name="InvisibleBarrierBack" type="StaticBody3D" parent="Scene/Bus/InvisibleBarriers" unique_id=542285080]
 script = ExtResource("1_o8o6b")
 dialogue_resource = ExtResource("2_wro8o")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/InvisibleBarrier" unique_id=855996516]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/Bus/InvisibleBarriers/InvisibleBarrierBack" unique_id=855996516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.6, 1.5, 0)
 shape = SubResource("BoxShape3D_wfxgp")
 
-[node name="Walls" type="Node3D" parent="Scene" unique_id=97951073]
+[node name="InvisibleBarrierFront" type="StaticBody3D" parent="Scene/Bus/InvisibleBarriers" unique_id=1718686805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 0, 0)
+script = ExtResource("1_o8o6b")
+dialogue_resource = ExtResource("5_qsuei")
 
-[node name="Left" type="CSGBox3D" parent="Scene/Walls" unique_id=396422016]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 3.75)
-size = Vector3(41, 7, 0.5)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/Bus/InvisibleBarriers/InvisibleBarrierFront" unique_id=17509587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.300001, 1.5, 0)
+shape = SubResource("BoxShape3D_hmxqm")
 
-[node name="Right" type="CSGBox3D" parent="Scene/Walls" unique_id=1392175515]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7683716e-07, 2.9, -3.75)
-size = Vector3(41, 7, 0.5)
+[node name="Walls" type="Node3D" parent="Scene/Bus" unique_id=97951073]
 
-[node name="Front" type="CSGBox3D" parent="Scene/Walls" unique_id=1472155164]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 2.8999996, 0)
+[node name="Left" type="Node3D" parent="Scene/Bus/Walls" unique_id=1282571211]
+
+[node name="Wall1" type="CSGBox3D" parent="Scene/Bus/Walls/Left" unique_id=396422016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.60000014, 3.75)
+size = Vector3(41, 2.4, 0.5)
+material = SubResource("StandardMaterial3D_35tct")
+
+[node name="Wall2" type="CSGBox3D" parent="Scene/Bus/Walls/Left" unique_id=525782803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 5.9, 3.75)
+size = Vector3(42, 1, 0.5)
+material = SubResource("StandardMaterial3D_35tct")
+
+[node name="Glass" type="CSGBox3D" parent="Scene/Bus/Walls/Left" unique_id=69885718]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 3.59407, 3.69356)
+size = Vector3(40, 3.6000001, 0.2)
+material = SubResource("ShaderMaterial_ddn30")
+
+[node name="Right" type="Node3D" parent="Scene/Bus/Walls" unique_id=1699822176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.5)
+
+[node name="Wall" type="CSGBox3D" parent="Scene/Bus/Walls/Right" unique_id=348126451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.60000014, 3.75)
+size = Vector3(41, 2.4, 0.5)
+material = SubResource("StandardMaterial3D_35tct")
+
+[node name="Wall2" type="CSGBox3D" parent="Scene/Bus/Walls/Right" unique_id=1961968575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 5.9, 3.75)
+size = Vector3(42, 1, 0.5)
+material = SubResource("StandardMaterial3D_35tct")
+
+[node name="Glass" type="CSGBox3D" parent="Scene/Bus/Walls/Right" unique_id=1574848941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 3.6, 3.75)
+size = Vector3(40, 3.6000001, 0.1)
+material = SubResource("ShaderMaterial_ddn30")
+
+[node name="Front" type="Node3D" parent="Scene/Bus/Walls" unique_id=330003805]
+
+[node name="Wall1" type="CSGBox3D" parent="Scene/Bus/Walls/Front" unique_id=1472155164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0.39999962, 0)
 use_collision = true
-size = Vector3(1, 7, 8)
+size = Vector3(1, 2, 8)
+material = SubResource("StandardMaterial3D_35tct")
 
-[node name="Back" type="CSGBox3D" parent="Scene/Walls" unique_id=1303565513]
+[node name="Wall2" type="CSGBox3D" parent="Scene/Bus/Walls/Front" unique_id=1219248580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.5, 3.3999996, -3.75)
+use_collision = true
+size = Vector3(2, 4, 0.5)
+material = SubResource("StandardMaterial3D_35tct")
+
+[node name="Wall3" type="CSGBox3D" parent="Scene/Bus/Walls/Front" unique_id=2115620554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.5, 3.3999996, 3.75)
+use_collision = true
+size = Vector3(2, 4, 0.5)
+material = SubResource("StandardMaterial3D_35tct")
+
+[node name="Wall4" type="CSGBox3D" parent="Scene/Bus/Walls/Front" unique_id=222415547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 5.299999, 0)
+use_collision = true
+size = Vector3(1, 1, 7)
+material = SubResource("StandardMaterial3D_35tct")
+
+[node name="InsideEdge" type="CSGMesh3D" parent="Scene/Bus/Walls/Front" unique_id=90376926]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, -19.947998, 5.2999997, 0)
+use_collision = true
+mesh = SubResource("PrismMesh_khbad")
+material = SubResource("StandardMaterial3D_35tct")
+
+[node name="Glass" type="CSGBox3D" parent="Scene/Bus/Walls/Front" unique_id=305900113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 3.1000001, 0)
+size = Vector3(0.4, 3.4, 7)
+material = SubResource("ShaderMaterial_p8t1o")
+
+[node name="Back" type="CSGBox3D" parent="Scene/Bus/Walls" unique_id=1303565513]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 2.8999996, 0)
 use_collision = true
 size = Vector3(1, 7, 8)
+material = SubResource("StandardMaterial3D_35tct")
 
-[node name="Seats" type="Node3D" parent="Scene" unique_id=296842622]
+[node name="Seats" type="Node3D" parent="Scene/Bus" unique_id=296842622]
 
-[node name="Seats1" type="StaticBody3D" parent="Scene/Seats" unique_id=298784541]
+[node name="Seats1" type="StaticBody3D" parent="Scene/Bus/Seats" unique_id=298784541]
 script = ExtResource("1_o8o6b")
 dialogue_resource = ExtResource("3_sppp8")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/Seats/Seats1" unique_id=1820912525]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -2.5)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/Bus/Seats/Seats1" unique_id=1820912525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6000004, 1.15, -2.5)
 shape = SubResource("BoxShape3D_7e6ji")
 
-[node name="BusSeat" parent="Scene/Seats/Seats1" unique_id=1682952565 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat" parent="Scene/Bus/Seats/Seats1" unique_id=1682952565 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -2.5)
 
-[node name="BusSeat2" parent="Scene/Seats/Seats1" unique_id=1844444118 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat2" parent="Scene/Bus/Seats/Seats1" unique_id=1844444118 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17, 0, -2.5)
 
-[node name="BusSeat3" parent="Scene/Seats/Seats1" unique_id=929352926 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat3" parent="Scene/Bus/Seats/Seats1" unique_id=929352926 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, -2.5)
 
-[node name="BusSeat4" parent="Scene/Seats/Seats1" unique_id=351028044 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat4" parent="Scene/Bus/Seats/Seats1" unique_id=351028044 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12, 0, -2.5)
 
-[node name="BusSeat5" parent="Scene/Seats/Seats1" unique_id=1414416576 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat5" parent="Scene/Bus/Seats/Seats1" unique_id=1414416576 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -2.5)
 
-[node name="BusSeat6" parent="Scene/Seats/Seats1" unique_id=51746395 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat6" parent="Scene/Bus/Seats/Seats1" unique_id=51746395 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7, 0, -2.5)
 
-[node name="BusSeat7" parent="Scene/Seats/Seats1" unique_id=1805063298 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat7" parent="Scene/Bus/Seats/Seats1" unique_id=1805063298 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -2.5)
 
-[node name="BusSeat8" parent="Scene/Seats/Seats1" unique_id=179454800 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat8" parent="Scene/Bus/Seats/Seats1" unique_id=179454800 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0, -2.5)
 
-[node name="BusSeat9" parent="Scene/Seats/Seats1" unique_id=138528193 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat9" parent="Scene/Bus/Seats/Seats1" unique_id=138528193 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -2.5)
 
-[node name="BusSeat10" parent="Scene/Seats/Seats1" unique_id=1289647869 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat10" parent="Scene/Bus/Seats/Seats1" unique_id=1289647869 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3, 0, -2.5)
 
-[node name="BusSeat11" parent="Scene/Seats/Seats1" unique_id=286070073 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat11" parent="Scene/Bus/Seats/Seats1" unique_id=286070073 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -2.5)
 
-[node name="BusSeat12" parent="Scene/Seats/Seats1" unique_id=811946206 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat12" parent="Scene/Bus/Seats/Seats1" unique_id=811946206 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8, 0, -2.5)
 
-[node name="BusSeat13" parent="Scene/Seats/Seats1" unique_id=1189067434 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat13" parent="Scene/Bus/Seats/Seats1" unique_id=1189067434 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -2.5)
 
-[node name="BusSeat14" parent="Scene/Seats/Seats1" unique_id=591798548 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat14" parent="Scene/Bus/Seats/Seats1" unique_id=591798548 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13, 0, -2.5)
 
-[node name="BusSeat15" parent="Scene/Seats/Seats1" unique_id=1203640468 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat15" parent="Scene/Bus/Seats/Seats1" unique_id=1203640468 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, -2.5)
 
-[node name="BusSeat16" parent="Scene/Seats/Seats1" unique_id=535503686 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat16" parent="Scene/Bus/Seats/Seats1" unique_id=535503686 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18, 0, -2.5)
 
-[node name="Seats2" type="StaticBody3D" parent="Scene/Seats" unique_id=57374168]
+[node name="Seats2" type="StaticBody3D" parent="Scene/Bus/Seats" unique_id=57374168]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
 script = ExtResource("1_o8o6b")
 dialogue_resource = ExtResource("3_sppp8")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/Seats/Seats2" unique_id=343625695]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/Bus/Seats/Seats2" unique_id=343625695]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.15, -2.5)
 shape = SubResource("BoxShape3D_2t6kq")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Scene/Seats/Seats2" unique_id=2045561082]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Scene/Bus/Seats/Seats2" unique_id=2045561082]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 1.15, -2.5)
 shape = SubResource("BoxShape3D_sppp8")
 
-[node name="BusSeat" parent="Scene/Seats/Seats2" unique_id=260738105 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat" parent="Scene/Bus/Seats/Seats2" unique_id=260738105 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -2.5)
 
-[node name="BusSeat2" parent="Scene/Seats/Seats2" unique_id=2015207162 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat2" parent="Scene/Bus/Seats/Seats2" unique_id=2015207162 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17, 0, -2.5)
 
-[node name="BusSeat3" parent="Scene/Seats/Seats2" unique_id=665879159 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat3" parent="Scene/Bus/Seats/Seats2" unique_id=665879159 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, -2.5)
 
-[node name="BusSeat4" parent="Scene/Seats/Seats2" unique_id=1649709270 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat4" parent="Scene/Bus/Seats/Seats2" unique_id=1649709270 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12, 0, -2.5)
 
-[node name="BusSeat5" parent="Scene/Seats/Seats2" unique_id=2112726433 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat5" parent="Scene/Bus/Seats/Seats2" unique_id=2112726433 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -2.5)
 
-[node name="BusSeat6" parent="Scene/Seats/Seats2" unique_id=1037246325 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat6" parent="Scene/Bus/Seats/Seats2" unique_id=1037246325 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7, 0, -2.5)
 
-[node name="BusSeat7" parent="Scene/Seats/Seats2" unique_id=1147484807 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat7" parent="Scene/Bus/Seats/Seats2" unique_id=1147484807 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -2.5)
 
-[node name="BusSeat8" parent="Scene/Seats/Seats2" unique_id=1656944379 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat8" parent="Scene/Bus/Seats/Seats2" unique_id=1656944379 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0, -2.5)
 
-[node name="BusSeat9" parent="Scene/Seats/Seats2" unique_id=912475694 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat9" parent="Scene/Bus/Seats/Seats2" unique_id=912475694 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -2.5)
 
-[node name="BusSeat10" parent="Scene/Seats/Seats2" unique_id=1114802841 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat10" parent="Scene/Bus/Seats/Seats2" unique_id=1114802841 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3, 0, -2.5)
 
-[node name="BusSeat11" parent="Scene/Seats/Seats2" unique_id=2035604210 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat11" parent="Scene/Bus/Seats/Seats2" unique_id=2035604210 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -2.5)
 
-[node name="BusSeat12" parent="Scene/Seats/Seats2" unique_id=2027026157 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat12" parent="Scene/Bus/Seats/Seats2" unique_id=2027026157 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -13, 0, -2.5)
 
-[node name="BusSeat13" parent="Scene/Seats/Seats2" unique_id=1100348946 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat13" parent="Scene/Bus/Seats/Seats2" unique_id=1100348946 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, -2.5)
 
-[node name="BusSeat14" parent="Scene/Seats/Seats2" unique_id=429216943 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat14" parent="Scene/Bus/Seats/Seats2" unique_id=429216943 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18, 0, -2.5)
 
-[node name="SeatsValid" type="StaticBody3D" parent="Scene/Seats" unique_id=285676603 node_paths=PackedStringArray("player", "main_npc", "phantom_camera")]
+[node name="SeatsValid" type="StaticBody3D" parent="Scene/Bus/Seats" unique_id=285676603 node_paths=PackedStringArray("player", "main_npc", "phantom_camera")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
 script = ExtResource("15_7x6fk")
-player = NodePath("../../../Player")
+player = NodePath("../../../../Player")
 main_npc = NodePath("../../People/MainNPC")
-phantom_camera = NodePath("../../../Camera/PhantomCamera3D")
+phantom_camera = NodePath("../../../../Camera/PhantomCamera3D")
 dialogue_resource = ExtResource("5_hfu36")
 
-[node name="BusSeat1" parent="Scene/Seats/SeatsValid" unique_id=288788601 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat1" parent="Scene/Bus/Seats/SeatsValid" unique_id=288788601 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8, 0, -2.5)
 
-[node name="BusSeat2" parent="Scene/Seats/SeatsValid" unique_id=1881266753 instance=ExtResource("1_xqgtv")]
+[node name="BusSeat2" parent="Scene/Bus/Seats/SeatsValid" unique_id=1881266753 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -2.5)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/Seats/SeatsValid" unique_id=492478498]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/Bus/Seats/SeatsValid" unique_id=492478498]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.79999995, -2.5)
 shape = SubResource("BoxShape3D_hfu36")
 
-[node name="People" type="Node3D" parent="Scene" unique_id=949901770]
+[node name="People" type="Node3D" parent="Scene/Bus" unique_id=949901770]
 
-[node name="Person1" type="Sprite3D" parent="Scene/People" unique_id=2107372532]
+[node name="Person1" type="Sprite3D" parent="Scene/Bus/People" unique_id=2107372532]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.1, 1.6, 2.3999999)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person2" type="Sprite3D" parent="Scene/People" unique_id=1088202121]
+[node name="Person2" type="Sprite3D" parent="Scene/Bus/People" unique_id=1088202121]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.1, 1.6, -2.4)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person3" type="Sprite3D" parent="Scene/People" unique_id=1918847572]
+[node name="Person3" type="Sprite3D" parent="Scene/Bus/People" unique_id=1918847572]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.900001, 1.6, 2.3999999)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person4" type="Sprite3D" parent="Scene/People" unique_id=618644982]
+[node name="Person4" type="Sprite3D" parent="Scene/Bus/People" unique_id=618644982]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.900001, 1.6, -2.4)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person5" type="Sprite3D" parent="Scene/People" unique_id=1087460849]
+[node name="Person5" type="Sprite3D" parent="Scene/Bus/People" unique_id=1087460849]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.1, 1.6, 2.3999999)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person6" type="Sprite3D" parent="Scene/People" unique_id=1724628151]
+[node name="Person6" type="Sprite3D" parent="Scene/Bus/People" unique_id=1724628151]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.1, 1.6, -2.4)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person7" type="Sprite3D" parent="Scene/People" unique_id=666882134]
+[node name="Person7" type="Sprite3D" parent="Scene/Bus/People" unique_id=666882134]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.900001, 1.6, 2.3999999)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person8" type="Sprite3D" parent="Scene/People" unique_id=1561016518]
+[node name="Person8" type="Sprite3D" parent="Scene/Bus/People" unique_id=1561016518]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.900001, 1.6, -2.4)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person9" type="Sprite3D" parent="Scene/People" unique_id=1627966381]
+[node name="Person9" type="Sprite3D" parent="Scene/Bus/People" unique_id=1627966381]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9.1, 1.6, 2.3999999)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person10" type="Sprite3D" parent="Scene/People" unique_id=1234512907]
+[node name="Person10" type="Sprite3D" parent="Scene/Bus/People" unique_id=1234512907]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9.1, 1.6, -2.4)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person11" type="Sprite3D" parent="Scene/People" unique_id=2024389493]
+[node name="Person11" type="Sprite3D" parent="Scene/Bus/People" unique_id=2024389493]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.9000006, 1.6, 2.3999999)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person12" type="Sprite3D" parent="Scene/People" unique_id=1524532409]
+[node name="Person12" type="Sprite3D" parent="Scene/Bus/People" unique_id=1524532409]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.9000006, 1.6, -2.4)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person13" type="Sprite3D" parent="Scene/People" unique_id=138230925]
+[node name="Person13" type="Sprite3D" parent="Scene/Bus/People" unique_id=138230925]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.1000004, 1.6, 2.3999999)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person14" type="Sprite3D" parent="Scene/People" unique_id=410888105]
+[node name="Person14" type="Sprite3D" parent="Scene/Bus/People" unique_id=410888105]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.1000004, 1.6, -2.4)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person15" type="Sprite3D" parent="Scene/People" unique_id=1237613208]
+[node name="Person15" type="Sprite3D" parent="Scene/Bus/People" unique_id=1237613208]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.90000033, 1.6, 2.3999999)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person16" type="Sprite3D" parent="Scene/People" unique_id=305652075]
+[node name="Person16" type="Sprite3D" parent="Scene/Bus/People" unique_id=305652075]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.90000033, 1.6, -2.4)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person17" type="Sprite3D" parent="Scene/People" unique_id=423237171]
+[node name="Person17" type="Sprite3D" parent="Scene/Bus/People" unique_id=423237171]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.8999996, 1.6, 2.3999999)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person18" type="Sprite3D" parent="Scene/People" unique_id=1821785662]
+[node name="Person18" type="Sprite3D" parent="Scene/Bus/People" unique_id=1821785662]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.8999996, 1.6, -2.4)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person19" type="Sprite3D" parent="Scene/People" unique_id=1273626179]
+[node name="Person19" type="Sprite3D" parent="Scene/Bus/People" unique_id=1273626179]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.0999994, 1.6, 2.3999999)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person20" type="Sprite3D" parent="Scene/People" unique_id=960957258]
+[node name="Person20" type="Sprite3D" parent="Scene/Bus/People" unique_id=960957258]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.0999994, 1.6, -2.4)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person21" type="Sprite3D" parent="Scene/People" unique_id=628289165]
+[node name="Person21" type="Sprite3D" parent="Scene/Bus/People" unique_id=628289165]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.8999996, 1.6, 2.3999999)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person22" type="Sprite3D" parent="Scene/People" unique_id=1149064977]
+[node name="Person22" type="Sprite3D" parent="Scene/Bus/People" unique_id=1149064977]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.8999996, 1.6, -2.4)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person23" type="Sprite3D" parent="Scene/People" unique_id=1544846972]
+[node name="Person23" type="Sprite3D" parent="Scene/Bus/People" unique_id=1544846972]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.099999, 1.6, -2.4)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person24" type="Sprite3D" parent="Scene/People" unique_id=809278207]
+[node name="Person24" type="Sprite3D" parent="Scene/Bus/People" unique_id=809278207]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.9, 1.6, -2.4)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person25" type="Sprite3D" parent="Scene/People" unique_id=784233163]
+[node name="Person25" type="Sprite3D" parent="Scene/Bus/People" unique_id=784233163]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.099999, 1.6, -2.4)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person26" type="Sprite3D" parent="Scene/People" unique_id=1595860265]
+[node name="Person26" type="Sprite3D" parent="Scene/Bus/People" unique_id=1595860265]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.099999, 1.6, 2.6)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person27" type="Sprite3D" parent="Scene/People" unique_id=1860843954]
+[node name="Person27" type="Sprite3D" parent="Scene/Bus/People" unique_id=1860843954]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -15.899999, 1.6, -2.4)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person28" type="Sprite3D" parent="Scene/People" unique_id=1027829070]
+[node name="Person28" type="Sprite3D" parent="Scene/Bus/People" unique_id=1027829070]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -15.899999, 1.6, 2.6)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person29" type="Sprite3D" parent="Scene/People" unique_id=2101527114]
+[node name="Person29" type="Sprite3D" parent="Scene/Bus/People" unique_id=2101527114]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.099998, 1.6, -2.4)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="Person30" type="Sprite3D" parent="Scene/People" unique_id=594352309]
+[node name="Person30" type="Sprite3D" parent="Scene/Bus/People" unique_id=594352309]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.099998, 1.6, 2.6)
+material_override = SubResource("StandardMaterial3D_q4t9m")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="MainNPC" type="Sprite3D" parent="Scene/People" unique_id=588263458]
+[node name="MainNPC" type="Sprite3D" parent="Scene/Bus/People" unique_id=588263458]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.900001, 1.6, 2.6)
+material_override = SubResource("StandardMaterial3D_n7c2x")
 shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
 texture_filter = 0
+render_priority = 1
 texture = ExtResource("5_wro8o")
 
 [node name="Player" parent="." unique_id=482957940 instance=ExtResource("2_7vdg5")]
@@ -446,7 +931,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.2
 
 [node name="Camera3D" type="Camera3D" parent="Camera" unique_id=204742419]
 physics_interpolation_mode = 2
-transform = Transform3D(-0.4226184, -0.38302225, 0.82139385, 1.4901161e-08, 0.9063078, 0.42261827, -0.9063078, 0.17860621, -0.3830223, 15.855234, 5.3226185, -2.3213937)
+transform = Transform3D(-0.4226089, -0.38302058, 0.8213597, 0, 0.9063039, 0.42260078, -0.90628755, 0.17860547, -0.38300642, 15.855234, 5.3226185, -2.3213937)
 top_level = true
 
 [node name="PixelArtPostProcess" parent="Camera/Camera3D" unique_id=1995416460 instance=ExtResource("3_jnvd8")]
@@ -469,6 +954,3 @@ camera_3d_resource = SubResource("Resource_p8t1o")
 follow_offset = Vector3(5, 3.25, -1.5)
 vertical_rotation_offset = 0.4363323129985824
 horizontal_rotation_offset = -2.007128639793479
-align_transform_with_view = Callable()
-align_position_with_view = Callable()
-align_rotation_with_view = Callable()

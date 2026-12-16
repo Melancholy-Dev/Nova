@@ -31,7 +31,7 @@
 [ext_resource type="Resource" uid="uid://bpdm5r7pfy6me" path="res://dialogues/house/box.dialogue" id="11_qwpy5"]
 [ext_resource type="PackedScene" uid="uid://fmcbwi16rhai" path="res://assets/models/glb/house/fridge.glb" id="14_1xl3t"]
 [ext_resource type="Resource" uid="uid://dtdnr34umklhr" path="res://dialogues/house/plant.dialogue" id="14_gdvir"]
-[ext_resource type="Shader" uid="uid://bbsb7cxj407rg" path="res://resources/shaders/glass_pixel_rect_3d.gdshader" id="14_pq4ey"]
+[ext_resource type="Shader" uid="uid://bbsb7cxj407rg" path="res://resources/shaders/glass/glass_pixel_rect_3d.gdshader" id="14_pq4ey"]
 [ext_resource type="Resource" uid="uid://wo11f6bnrehl" path="res://dialogues/house/fridge.dialogue" id="15_2gjrm"]
 [ext_resource type="PackedScene" uid="uid://d3nlvwjthf547" path="res://assets/models/glb/house/plant.glb" id="15_m0bfp"]
 [ext_resource type="Resource" uid="uid://cl8d00bv7cv86" path="res://dialogues/house/kitchen.dialogue" id="19_giilu"]
@@ -500,7 +500,7 @@ shape = SubResource("BoxShape3D_wfxgp")
 
 [node name="Camera3D" type="Camera3D" parent="Camera" unique_id=1119389507]
 physics_interpolation_mode = 2
-transform = Transform3D(0.80739117, -0.19227326, 0.5578087, -7.450581e-09, 0.9454119, 0.32587773, -0.59001654, -0.26311082, 0.7633172, 3.5, 7.5, 10)
+transform = Transform3D(0.80739117, -0.19227326, 0.5578087, -7.450581e-09, 0.9454119, 0.32587776, -0.59001654, -0.26311082, 0.7633172, 3.5, 7.5, 10)
 top_level = true
 
 [node name="PixelArtPostProcess" parent="Camera/Camera3D" unique_id=22398076 instance=ExtResource("4_hxpaa")]
@@ -520,5 +520,3 @@ look_at_mode = 2
 look_at_target = NodePath("../../Player")
 tween_resource = SubResource("Resource_snym5")
 camera_3d_resource = SubResource("Resource_6nekb")
-align_transform_with_view = Callable()
-align_rotation_with_view = Callable()
