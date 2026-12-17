@@ -3,7 +3,7 @@ class_name DiaryPanel extends Panel
 # Texts
 const DIARY_TEXTS: Dictionary = {
 	1: [
-		"26 ottobre 2026\n\nAnche oggi un'altra giornata pesante... Sto pian piano perdendo la voglia di vivere. E' brutto scritto in questo modo, ma mi sento cosi' tanto fuori posto, ogni giorno di piu'...
+		"Lunedi' 26 ottobre 2026.\n\nAnche oggi un'altra giornata pesante... Sto pian piano perdendo la voglia di vivere. E' brutto scritto in questo modo, ma mi sento cosi' tanto fuori posto, ogni giorno di piu'...
 Quando vado li', sono costretta a vedere e interagire con persone che mi giudicano e mi insultano, facendomi sentire inutile e sbagliata. Mi danno della cagna, mi dicono di chiudere quella fogna per ogni cosa che provo a dire, e chi non lo fa sta li' a guardare, girandosi dall'altro lato.",
 		"Prima di trasferirmi, ero eccitata per tutto cio' che avrei potuto fare. Il fatto che avrei potuto conoscere nuove persone, cambiare vita, e lavorare sui miei sogni e progetti... E' veramente ironico come tutto quello che avevo inizialmente idealizzato sia improvvisamente diventato la mia condanna a morte. Non ho nemmeno nessuno con cui parlare o confrontarmi, mi sono lasciata tutto alle spalle pensando che la nuova pagina che avrei scritto avrebbe dato un senso a tutto.
 Ero una persona estremamente positiva, forse anche un po' troppo, e ora mi ritrovo a scrivere su questo diario come unico mezzo di sfogo. E' l'unica cosa che faccio quando torno a casa, sono troppo stanca e demotivata per fare qualsiasi altra cosa, voglio solo andare a dormire.",
