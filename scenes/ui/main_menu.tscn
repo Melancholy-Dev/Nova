@@ -113,7 +113,7 @@ shadow_size = 8
 shadow_offset = Vector2(-10, 6)
 anti_aliasing = false
 
-[node name="MainMenu" type="Control" unique_id=1667929490 node_paths=PackedStringArray("start_button", "settings_button", "credits_button", "tutorial_button", "quit_button", "settings_menu", "settings_content", "information_content", "panel_close_button", "submenu_panel", "display_option", "text_speed_slider", "text_speed_value", "information_title", "information_text", "master_slider", "master_value", "music_slider", "music_value", "sound_slider", "sound_value", "ambient_slider", "ambient_value")]
+[node name="MainMenu" type="Control" unique_id=1667929490 node_paths=PackedStringArray("start_button", "settings_button", "credits_button", "tutorial_button", "quit_button", "settings_menu", "settings_content", "information_content", "panel_close_button", "submenu_panel", "display_option", "text_speed_slider", "text_speed_value", "information_title", "information_text", "master_slider", "master_value", "music_slider", "music_value", "sound_slider", "sound_value", "ambient_slider", "ambient_value", "game_version_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -145,6 +145,7 @@ sound_slider = NodePath("SubMenu/Panel/PanelContent/SettingsContent/SoundRow/Sou
 sound_value = NodePath("SubMenu/Panel/PanelContent/SettingsContent/SoundRow/SoundValue")
 ambient_slider = NodePath("SubMenu/Panel/PanelContent/SettingsContent/AmbientRow/AmbientSlider")
 ambient_value = NodePath("SubMenu/Panel/PanelContent/SettingsContent/AmbientRow/AmbientValue")
+game_version_label = NodePath("Content/GameVersion")
 
 [node name="Background" type="ColorRect" parent="." unique_id=6784070 groups=["background"]]
 layout_mode = 1
@@ -174,6 +175,14 @@ size_flags_horizontal = 0
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 42
 text = "NOVA"
+horizontal_alignment = 1
+
+[node name="GameVersion" type="Label" parent="Content" unique_id=1499628999]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 42
+text = "vx.x.x - Melancholy"
 horizontal_alignment = 1
 
 [node name="Buttons" type="VBoxContainer" parent="Content" unique_id=1516581575]

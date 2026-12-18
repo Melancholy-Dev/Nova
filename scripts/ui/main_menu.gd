@@ -28,14 +28,20 @@ signal settings_closed
 @export var sound_value: Label
 @export var ambient_slider: HSlider
 @export var ambient_value: Label
+@export var game_version_label: Label
 var _panel_return_button: Button
 
 # Variables
 var _main_menu_focus_modes: Dictionary = {}
 var settings_only_mode := false
+var game_version: String = ProjectSettings.get_setting(
+	"application/config/version",
+	"1.0"
+)
 
 
 func _ready() -> void:
+	game_version_label.text = "v" + game_version + " - Melancholy"
 	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
 	if audio_manager != null:
 		audio_manager.ensure_audio_buses()
