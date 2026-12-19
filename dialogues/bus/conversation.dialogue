@@ -143,19 +143,61 @@ Sta ascoltando della musica con un lettore MP3...? Pensavo che ormai li usassero
 In ogni caso, [wait=0.2]sembra l'unico libero sul bus. Mi siedo?
 - Si, mi avvicino
 	Scusa, posso sedermi?
-	Ragazzo: ...
+	Ragazzo metallaro: ...
 	...
 	*Credo non mi abbia sentito...*
 	Scusa...?
-	Ragazzo: ...? Oh si, certo.
+	Ragazzo metallaro: ...? Oh si, certo.
 	...
 	do begin_conversation()
 	...
-	Ragazzo: ...
+	Ragazzo metallaro: ...
 	*Riesco a sentire la musica che sta ascoltando...*
 	*Non diventerà sordo se tiene il volume così alto?*
 	*Voglio dire, [wait=0.2]non che mi riguardi.*
-	*Sembra musica metal, [wait=0.2]beh dal suo aspetto si poteva intuire.*
+	*Sembra musica metal, [wait=0.2]beh dal suo aspetto si poteva intuire anche senza sentire l'audio.*
+	...
+	*Sta iniziando a darmi fastidio... Dovrei chiedergli di abbassare il volume?*
+	- Si
+		...
+		*Mi vergogno da morire.*
+		Scusa... Per caso riusciresti ad abbassare un po' il volume della musica?
+		Ragazzo metallaro: ...
+		*Mi sa che non mi ha sentito di nuovo... Forse dovrei lasciar perdere*
+	- Non fa niente
+	Ragazzo metallaro: ...
+	Ragazzo metallaro: Mi sta venendo mal di testa... Forse dovrei fare una pausa...
+	*Che coincidenza...*
+	Ragazzo metallaro: Mh...?
+	Ragazzo metallaro: Oh scusa, [wait=0.2]per caso ti stavo dando fastidio?
+	- Un pochino...
+		Ragazzo metallaro: Perdonami... A volte mi scordo che se tengo il volume troppo alto la musica si sente al di fuori delle cuffie.
+	- Ma no, figurati
+		Ragazzo metallaro: Oh, [wait=0.2]menomale...
+	Ragazzo metallaro: ...
+	Ragazzo metallaro: E anche oggi sono riuscito a distinguermi in mezzo alla massa... Che fortuna.
+	- Non devi preoccuparti di quello che pensano le persone
+		Ragazzo metallaro: Hai ragione, [wait=0.2]ma purtroppo non è sempre facile.
+	- Non vedo un lettore MP3 dal 2009
+		Ragazzo metallaro: Ahah...
+		Ragazzo metallaro: Era di mio padre, [wait=0.2]ci sono molto affezionato...
+		Ragazzo metallaro: Una volta andavano di moda perchè internet era poco diffuso, [wait=0.2]tuttavia hanno ancora moltissimi benefici sottovalutati.
+		Ragazzo metallaro: Dovrebbero essere più diffusi, [wait=0.2]stiamo andando in una direzione in cui possediamo sempre meno cose concrete.
+		Ragazzo metallaro: Immagina se un giorno, [wait=0.2]per qualche ragione, [wait=0.2]volessero rimuovere la tua canzone preferita dal servizio in streaming che stai usando... Orribile.
+		Ragazzo metallaro: Comunque capisco cosa intendi...
+	Ragazzo metallaro: In certi contesti ci si deve adeguare.
+	Ragazzo metallaro: Nel modo in cui ti presenti e ti comporti.
+	Ragazzo metallaro: Questo include tutte le tue azioni e le cose che dici.
+	Ragazzo metallaro: Le persone hanno paura di mostrare ciò che sono veramente, [wait=0.2]anche chi all'apparenza sembra spavaldo o super performante.
+	Ragazzo metallaro: La verità è che tutti abbiamo fragilità ed emozioni, [wait=0.2]eppure cerchiamo di nasconderle o mostrarle il meno possibile per paura del giudizio e delle conseguenze.
+	Ragazzo metallaro: In certi contesti tutto va preso seriamente e in altri tutto alla leggera, [wait=0.2]in base al gruppo con cui ti trovi.
+	Ragazzo metallaro: E la forza delle masse è ciò che ci fa così paura, [wait=0.2]perchè non è oggettivamente possibile difendersi da un numero così grande di persone.
+	Ragazzo metallaro: L'unico modo per farlo è adeguarsi, [wait=0.2]ma così finiamo per perdere noi stessi, [wait=0.2].
+	Ragazzo metallaro: Tra l'altro, [wait=0.2]in questo modo il gruppo diventa ancora più forte, [wait=0.2]e sempre più difficile da contrastare e ignorare.
+	Ragazzo metallaro: È un vero e proprio cane che si morde la coda.
+	*Penso di saperne qualcosa...*
+	Ragazzo metallaro: ...
+	Ragazzo metallaro:
 - No, controlliamo meglio se ci sono altri posti liberi
 => END
 

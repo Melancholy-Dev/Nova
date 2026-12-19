@@ -10,22 +10,22 @@ Ero una persona estremamente positiva, forse anche un po' troppo, e ora mi ritro
 		"Detto cio', oggi ho parlato con un signore sul bus. Ha perso da un po' la moglie, e nonostante questo e' riuscito a trovare la forza per rimanere positivo. Mi chiedo se sia io il problema. Se mi facessi scivolare piu' facilmente le cose, sarebbe piu' semplice... Forse sono davvero solo una piagnucolona. Quel signore mi ha detto che il trucco e' vedere il bicchiere mezzo pieno, e andra' tutto bene, ma non so come fare... Sento che non c'e' nulla che vada bene nella mia vita al momento."
 	],
 	2: [
-        "27 ottobre 2026\n\n"
+        "Martedì 27 ottobre 2026.\n\n"
 	],
 	3: [
-        "28 ottobre 2026\n\n"
+        "Mercoledì 28 ottobre 2026.\n\n"
 	],
 	4: [
-        "29 ottobre 2026\n\n"
+        "Giovedì 29 ottobre 2026.\n\n"
 	],
 	5: [
-        "30 ottobre 2026\n\n"
+        "Venerdì 30 ottobre 2026.\n\n"
 	],
 	6: [
-        "31 ottobre 2026\n\n"
+        "Sabato 31 ottobre 2026.\n\n"
 	],
 	7: [
-        "1 novembre 2026\n\n"
+        "Domenica 1 novembre 2026.\n\n"
 	]
 }
 
