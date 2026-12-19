@@ -204,18 +204,6 @@ size = Vector3(8, 2.3, 2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_hfu36"]
 size = Vector3(5, 3, 2)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q4t9m"]
-resource_local_to_scene = true
-transparency = 2
-alpha_scissor_threshold = 0.6
-alpha_antialiasing_mode = 0
-cull_mode = 2
-vertex_color_use_as_albedo = true
-albedo_texture = ExtResource("2_jnvd8")
-texture_filter = 0
-stencil_mode = 3
-stencil_flags = 2
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n7c2x"]
 resource_local_to_scene = true
 transparency = 2
@@ -224,6 +212,18 @@ alpha_antialiasing_mode = 0
 cull_mode = 2
 vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("20_h3r7x")
+texture_filter = 0
+stencil_mode = 3
+stencil_flags = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q4t9m"]
+resource_local_to_scene = true
+transparency = 2
+alpha_scissor_threshold = 0.6
+alpha_antialiasing_mode = 0
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_jnvd8")
 texture_filter = 0
 stencil_mode = 3
 stencil_flags = 2
@@ -615,6 +615,17 @@ shape = SubResource("BoxShape3D_hfu36")
 
 [node name="People" type="Node3D" parent="Scene/Bus" unique_id=949901770]
 
+[node name="MainNPC" type="Sprite3D" parent="Scene/Bus/People" unique_id=588263458]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.900001, 1.6, 2.6)
+material_override = SubResource("StandardMaterial3D_n7c2x")
+shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("20_h3r7x")
+script = ExtResource("19_8g5q2")
+
 [node name="Person1" type="Sprite3D" parent="Scene/Bus/People" unique_id=2107372532]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.1, 1.6, 2.3999999)
 material_override = SubResource("StandardMaterial3D_q4t9m")
@@ -915,17 +926,6 @@ texture_filter = 0
 render_priority = 1
 texture = ExtResource("2_jnvd8")
 
-[node name="MainNPC" type="Sprite3D" parent="Scene/Bus/People" unique_id=588263458]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.900001, 1.6, 2.6)
-material_override = SubResource("StandardMaterial3D_n7c2x")
-shaded = true
-alpha_cut = 1
-alpha_scissor_threshold = 0.6
-texture_filter = 0
-render_priority = 1
-texture = ExtResource("20_h3r7x")
-script = ExtResource("19_8g5q2")
-
 [node name="Player" parent="." unique_id=482957940 instance=ExtResource("2_7vdg5")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.238256, 1.6500001, 0)
 
@@ -933,7 +933,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.2
 
 [node name="Camera3D" type="Camera3D" parent="Camera" unique_id=204742419]
 physics_interpolation_mode = 2
-transform = Transform3D(-0.4226089, -0.38302058, 0.8213597, 0, 0.9063039, 0.42260078, -0.90628755, 0.17860547, -0.38300642, 15.855234, 5.3226185, -2.3213937)
+transform = Transform3D(-0.42261833, -0.38302222, 0.8213938, 0, 0.90630776, 0.42261827, -0.90630776, 0.17860623, -0.38302228, 15.855234, 5.3226185, -2.3213937)
 top_level = true
 
 [node name="PixelArtPostProcess" parent="Camera/Camera3D" unique_id=1995416460 instance=ExtResource("3_jnvd8")]
@@ -956,6 +956,3 @@ camera_3d_resource = SubResource("Resource_p8t1o")
 follow_offset = Vector3(5, 3.25, -1.5)
 vertical_rotation_offset = 0.4363323129985824
 horizontal_rotation_offset = -2.007128639793479
-align_transform_with_view = Callable()
-align_position_with_view = Callable()
-align_rotation_with_view = Callable()

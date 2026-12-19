@@ -5,6 +5,11 @@ var current_day: int:
 		return SaveManager.get_current_day()
 	set(value):
 		SaveManager.set_current_day(value)
+var game_completed: bool:
+	get:
+		return SaveManager.get_game_completed()
+	set(value):
+		SaveManager.set_game_completed(value)
 var is_evening := false
 var has_eaten := false
 var has_eaten_dinner := false
@@ -27,7 +32,14 @@ func start_day() -> void:
 	has_changed_clothes = false
 	has_read_diary = false
 
+func begin_play() -> void:
+	if game_completed:
+		SaveManager.restart_game()
+	start_day()
+
 func advance_day() -> void:
-	if current_day < 7 and current_day > 0:
+	if current_day < SaveManager.LAST_DAY and current_day > 0:
 		current_day += 1
+	elif current_day == SaveManager.LAST_DAY:
+		game_completed = true
 	start_day()

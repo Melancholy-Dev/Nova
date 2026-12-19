@@ -81,19 +81,25 @@ func _ready() -> void:
 	_connect_ui_audio(self)
 	var state_manager := get_tree().get_first_node_in_group("state_manager")
 	if state_manager != null:
-		refresh_for_day(state_manager.current_day)
+		refresh_for_day(state_manager.current_day, state_manager.game_completed)
 
-func refresh_for_day(day: int) -> void:
-	if day == 1:
-		start_button.text = "Inizia"
-	elif day == 7:
+func refresh_for_day(day: int, game_completed: bool = false) -> void:
+	if game_completed:
 		start_button.text = "Ricomincia"
+	elif day == 1:
+		start_button.text = "Inizia"
 	else:
 		start_button.text = "Continua"
-	for marker_day in range(1, 7):
-		var marker := get_node_or_null("Characters/TextureRect%d" % marker_day) as TextureRect
-		if marker != null:
-			marker.visible = marker_day <= mini(day, 6)
+	var npc_grid := get_node_or_null("Content/Characters/NPCs") as GridContainer
+	if npc_grid == null:
+		push_warning("NPC grid is missing from the main menu")
+		return
+
+	var visible_npc_count := clampi(day - 1, 0, npc_grid.get_child_count())
+	for npc_index in range(npc_grid.get_child_count()):
+		var npc := npc_grid.get_child(npc_index) as CanvasItem
+		if npc != null:
+			npc.visible = npc_index < visible_npc_count
 
 func _connect_ui_audio(node: Node) -> void:
 	if node is Control and node.focus_mode != Control.FOCUS_NONE:

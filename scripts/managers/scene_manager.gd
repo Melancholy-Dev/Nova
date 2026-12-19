@@ -14,11 +14,11 @@ func _ready() -> void:
 	main_menu.start_requested.connect(_on_start_requested)
 
 func _on_start_requested() -> void:
+	if _scene_transition_pending:
+		return
 	var state_manager := get_tree().get_first_node_in_group("state_manager")
 	if state_manager != null:
-		if state_manager.current_day == 7:
-			state_manager.current_day = 1
-		state_manager.start_day()
+		state_manager.begin_play()
 	await change_scene(HOME_SCENE_PATH)
 
 func return_to_main_menu() -> void:
@@ -45,7 +45,7 @@ func _transition_to_main_menu(advance_day: bool) -> void:
 	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
 	if audio_manager != null:
 		audio_manager.stop_ambience()
-	main_menu.refresh_for_day(state_manager.current_day)
+	main_menu.refresh_for_day(state_manager.current_day, state_manager.game_completed)
 	main_menu.visible = true
 	main_menu.start_button.grab_focus()
 	animation_manager.fade_out_start()

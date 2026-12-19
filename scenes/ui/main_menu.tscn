@@ -3,7 +3,11 @@
 [ext_resource type="Script" uid="uid://c6t5p6cqnl1ny" path="res://scripts/ui/main_menu.gd" id="1_v8h3n"]
 [ext_resource type="Theme" uid="uid://djdo5fdcqeh51" path="res://resources/themes/nova_theme.tres" id="2_q7m5c"]
 [ext_resource type="Texture2D" uid="uid://cqae37iqx17hw" path="res://assets/characters/player/player.png" id="3_1g8jr"]
+[ext_resource type="Texture2D" uid="uid://6uc78jotqi17" path="res://assets/characters/main_characters/character_1.png" id="4_btxxm"]
 [ext_resource type="Texture2D" uid="uid://dxud1yle7ehu4" path="res://assets/ui/arrow.png" id="4_m1kxf"]
+[ext_resource type="Texture2D" uid="uid://dxuss1xwgnun5" path="res://assets/characters/player/player_2.png" id="4_x2yvf"]
+[ext_resource type="Texture2D" uid="uid://cisijruxbqaex" path="res://assets/characters/main_characters/character_2.png" id="5_wb0q5"]
+[ext_resource type="Texture2D" uid="uid://cx5o4od137umh" path="res://assets/characters/base_character.png" id="6_wb0q5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1g8jr"]
 bg_color = Color(0.23921569, 0.09019608, 0.42745098, 1)
@@ -215,51 +219,64 @@ custom_minimum_size = Vector2(300, 48)
 layout_mode = 2
 text = "Esci"
 
-[node name="Characters" type="GridContainer" parent="." unique_id=962235775]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -580.0
-offset_top = -334.0
-offset_right = 184.0
-offset_bottom = 334.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Characters" type="HBoxContainer" parent="Content" unique_id=1864413121]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(230, 0)
+theme_override_constants/separation = 64
+
+[node name="Player" type="TextureRect" parent="Content/Characters" unique_id=633899838]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("3_1g8jr")
+
+[node name="NPCs" type="GridContainer" parent="Content/Characters" unique_id=962235775]
+layout_mode = 2
 theme_override_constants/h_separation = 64
 theme_override_constants/v_separation = 64
 columns = 3
 
-[node name="TextureRect1" type="TextureRect" parent="Characters" unique_id=909915823]
-layout_mode = 2
-texture = ExtResource("3_1g8jr")
-
-[node name="TextureRect2" type="TextureRect" parent="Characters" unique_id=838505926]
+[node name="Character1" type="TextureRect" parent="Content/Characters/NPCs" unique_id=909915823]
 visible = false
 layout_mode = 2
-texture = ExtResource("3_1g8jr")
+texture = ExtResource("4_btxxm")
 
-[node name="TextureRect3" type="TextureRect" parent="Characters" unique_id=1180010238]
+[node name="Character2" type="TextureRect" parent="Content/Characters/NPCs" unique_id=532975083]
 visible = false
 layout_mode = 2
-texture = ExtResource("3_1g8jr")
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 40)
+offset_transform_scale = Vector2(0.75, 0.75)
+texture = ExtResource("5_wb0q5")
 
-[node name="TextureRect4" type="TextureRect" parent="Characters" unique_id=1098257548]
+[node name="Character3" type="TextureRect" parent="Content/Characters/NPCs" unique_id=931248230]
 visible = false
 layout_mode = 2
-texture = ExtResource("3_1g8jr")
+texture = ExtResource("6_wb0q5")
 
-[node name="TextureRect5" type="TextureRect" parent="Characters" unique_id=1029404331]
+[node name="Character4" type="TextureRect" parent="Content/Characters/NPCs" unique_id=1794499077]
 visible = false
 layout_mode = 2
-texture = ExtResource("3_1g8jr")
+texture = ExtResource("6_wb0q5")
 
-[node name="TextureRect6" type="TextureRect" parent="Characters" unique_id=1641063385]
+[node name="Character5" type="TextureRect" parent="Content/Characters/NPCs" unique_id=298713227]
 visible = false
 layout_mode = 2
-texture = ExtResource("3_1g8jr")
+texture = ExtResource("6_wb0q5")
+
+[node name="Character6" type="TextureRect" parent="Content/Characters/NPCs" unique_id=1709761666]
+visible = false
+layout_mode = 2
+texture = ExtResource("6_wb0q5")
+
+[node name="Player2" type="TextureRect" parent="Content/Characters" unique_id=1576690035]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("4_x2yvf")
 
 [node name="SubMenu" type="Control" parent="." unique_id=616540297]
 visible = false
