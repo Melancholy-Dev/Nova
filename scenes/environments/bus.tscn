@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cb0apl6px3xov" path="res://scripts/ui/dialogues/interactable.gd" id="1_o8o6b"]
 [ext_resource type="PackedScene" uid="uid://71e0cl1x4a4b" path="res://assets/models/glb/bus/bus_seat.glb" id="1_xqgtv"]
 [ext_resource type="PackedScene" uid="uid://bvlrrlfax8cvn" path="res://scenes/components/player.tscn" id="2_7vdg5"]
-[ext_resource type="Texture2D" uid="uid://cx5o4od137umh" path="res://assets/characters/base_character.png" id="2_jnvd8"]
+[ext_resource type="Texture2D" uid="uid://bqssdf2h3w5sx" path="res://assets/characters/base_character/base_character.png" id="2_jnvd8"]
 [ext_resource type="Resource" uid="uid://b1vaa7k4ae1fp" path="res://dialogues/bus/entrance.dialogue" id="2_wro8o"]
 [ext_resource type="Shader" uid="uid://bk0s2asnp80le" path="res://resources/shaders/glass/glass_pixel_rect_3d_rotated.gdshader" id="3_ddn30"]
 [ext_resource type="PackedScene" uid="uid://dshpftrer3k5t" path="res://scenes/components/pixel_art_post_process.tscn" id="3_jnvd8"]
@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="7_sppp8"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="8_hfu36"]
 [ext_resource type="Script" uid="uid://durnj1ai7p5yb" path="res://scripts/environments/bus_conversation.gd" id="15_7x6fk"]
+[ext_resource type="Texture2D" uid="uid://diapvstpw6ds4" path="res://assets/characters/base_character/base_character_back.png" id="16_esspp"]
 [ext_resource type="Shader" uid="uid://bsc40i507u5mp" path="res://resources/shaders/bus_scene/bus_window_motion.gdshader" id="16_x9k4v"]
 [ext_resource type="Shader" uid="uid://hex3y3f3g6sk" path="res://resources/shaders/bus_scene/bus_road_motion.gdshader" id="17_h7m2q"]
 [ext_resource type="Script" uid="uid://bs8cd64bd7dow" path="res://scripts/environments/bus_visual_motion.gd" id="18_5b2wx"]
@@ -119,7 +120,7 @@ shader_parameter/lane_width = 0.18
 shader_parameter/dash_length = 2.8
 shader_parameter/dash_spacing = 6.0
 shader_parameter/speed = 12.0
-shader_parameter/scroll_direction = -1.0
+shader_parameter/scroll_direction = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4qm8f"]
 render_priority = 0
@@ -224,6 +225,18 @@ alpha_antialiasing_mode = 0
 cull_mode = 2
 vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("2_jnvd8")
+texture_filter = 0
+stencil_mode = 3
+stencil_flags = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hpdj3"]
+resource_local_to_scene = true
+transparency = 2
+alpha_scissor_threshold = 0.6
+alpha_antialiasing_mode = 0
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("16_esspp")
 texture_filter = 0
 stencil_mode = 3
 stencil_flags = 2
@@ -648,23 +661,23 @@ texture = ExtResource("2_jnvd8")
 
 [node name="Person3" type="Sprite3D" parent="Scene/Bus/People" unique_id=1918847572]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.900001, 1.6, 2.3999999)
-material_override = SubResource("StandardMaterial3D_q4t9m")
+material_override = SubResource("StandardMaterial3D_hpdj3")
 shaded = true
 alpha_cut = 1
 alpha_scissor_threshold = 0.6
 texture_filter = 0
 render_priority = 1
-texture = ExtResource("2_jnvd8")
+texture = ExtResource("16_esspp")
 
 [node name="Person4" type="Sprite3D" parent="Scene/Bus/People" unique_id=618644982]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.900001, 1.6, -2.4)
-material_override = SubResource("StandardMaterial3D_q4t9m")
+material_override = SubResource("StandardMaterial3D_hpdj3")
 shaded = true
 alpha_cut = 1
 alpha_scissor_threshold = 0.6
 texture_filter = 0
 render_priority = 1
-texture = ExtResource("2_jnvd8")
+texture = ExtResource("16_esspp")
 
 [node name="Person5" type="Sprite3D" parent="Scene/Bus/People" unique_id=1087460849]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14.1, 1.6, 2.3999999)
@@ -688,23 +701,23 @@ texture = ExtResource("2_jnvd8")
 
 [node name="Person7" type="Sprite3D" parent="Scene/Bus/People" unique_id=666882134]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.900001, 1.6, 2.3999999)
-material_override = SubResource("StandardMaterial3D_q4t9m")
+material_override = SubResource("StandardMaterial3D_hpdj3")
 shaded = true
 alpha_cut = 1
 alpha_scissor_threshold = 0.6
 texture_filter = 0
 render_priority = 1
-texture = ExtResource("2_jnvd8")
+texture = ExtResource("16_esspp")
 
 [node name="Person8" type="Sprite3D" parent="Scene/Bus/People" unique_id=1561016518]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.900001, 1.6, -2.4)
-material_override = SubResource("StandardMaterial3D_q4t9m")
+material_override = SubResource("StandardMaterial3D_hpdj3")
 shaded = true
 alpha_cut = 1
 alpha_scissor_threshold = 0.6
 texture_filter = 0
 render_priority = 1
-texture = ExtResource("2_jnvd8")
+texture = ExtResource("16_esspp")
 
 [node name="Person9" type="Sprite3D" parent="Scene/Bus/People" unique_id=1627966381]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9.1, 1.6, 2.3999999)
@@ -728,23 +741,23 @@ texture = ExtResource("2_jnvd8")
 
 [node name="Person11" type="Sprite3D" parent="Scene/Bus/People" unique_id=2024389493]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.9000006, 1.6, 2.3999999)
-material_override = SubResource("StandardMaterial3D_q4t9m")
+material_override = SubResource("StandardMaterial3D_hpdj3")
 shaded = true
 alpha_cut = 1
 alpha_scissor_threshold = 0.6
 texture_filter = 0
 render_priority = 1
-texture = ExtResource("2_jnvd8")
+texture = ExtResource("16_esspp")
 
 [node name="Person12" type="Sprite3D" parent="Scene/Bus/People" unique_id=1524532409]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.9000006, 1.6, -2.4)
-material_override = SubResource("StandardMaterial3D_q4t9m")
+material_override = SubResource("StandardMaterial3D_hpdj3")
 shaded = true
 alpha_cut = 1
 alpha_scissor_threshold = 0.6
 texture_filter = 0
 render_priority = 1
-texture = ExtResource("2_jnvd8")
+texture = ExtResource("16_esspp")
 
 [node name="Person13" type="Sprite3D" parent="Scene/Bus/People" unique_id=138230925]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.1000004, 1.6, 2.3999999)
@@ -768,23 +781,23 @@ texture = ExtResource("2_jnvd8")
 
 [node name="Person15" type="Sprite3D" parent="Scene/Bus/People" unique_id=1237613208]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.90000033, 1.6, 2.3999999)
-material_override = SubResource("StandardMaterial3D_q4t9m")
+material_override = SubResource("StandardMaterial3D_hpdj3")
 shaded = true
 alpha_cut = 1
 alpha_scissor_threshold = 0.6
 texture_filter = 0
 render_priority = 1
-texture = ExtResource("2_jnvd8")
+texture = ExtResource("16_esspp")
 
 [node name="Person16" type="Sprite3D" parent="Scene/Bus/People" unique_id=305652075]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.90000033, 1.6, -2.4)
-material_override = SubResource("StandardMaterial3D_q4t9m")
+material_override = SubResource("StandardMaterial3D_hpdj3")
 shaded = true
 alpha_cut = 1
 alpha_scissor_threshold = 0.6
 texture_filter = 0
 render_priority = 1
-texture = ExtResource("2_jnvd8")
+texture = ExtResource("16_esspp")
 
 [node name="Person17" type="Sprite3D" parent="Scene/Bus/People" unique_id=423237171]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.8999996, 1.6, 2.3999999)
@@ -808,23 +821,23 @@ texture = ExtResource("2_jnvd8")
 
 [node name="Person19" type="Sprite3D" parent="Scene/Bus/People" unique_id=1273626179]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.0999994, 1.6, 2.3999999)
-material_override = SubResource("StandardMaterial3D_q4t9m")
+material_override = SubResource("StandardMaterial3D_hpdj3")
 shaded = true
 alpha_cut = 1
 alpha_scissor_threshold = 0.6
 texture_filter = 0
 render_priority = 1
-texture = ExtResource("2_jnvd8")
+texture = ExtResource("16_esspp")
 
 [node name="Person20" type="Sprite3D" parent="Scene/Bus/People" unique_id=960957258]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.0999994, 1.6, -2.4)
-material_override = SubResource("StandardMaterial3D_q4t9m")
+material_override = SubResource("StandardMaterial3D_hpdj3")
 shaded = true
 alpha_cut = 1
 alpha_scissor_threshold = 0.6
 texture_filter = 0
 render_priority = 1
-texture = ExtResource("2_jnvd8")
+texture = ExtResource("16_esspp")
 
 [node name="Person21" type="Sprite3D" parent="Scene/Bus/People" unique_id=628289165]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.8999996, 1.6, 2.3999999)
@@ -848,13 +861,13 @@ texture = ExtResource("2_jnvd8")
 
 [node name="Person23" type="Sprite3D" parent="Scene/Bus/People" unique_id=1544846972]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.099999, 1.6, -2.4)
-material_override = SubResource("StandardMaterial3D_q4t9m")
+material_override = SubResource("StandardMaterial3D_hpdj3")
 shaded = true
 alpha_cut = 1
 alpha_scissor_threshold = 0.6
 texture_filter = 0
 render_priority = 1
-texture = ExtResource("2_jnvd8")
+texture = ExtResource("16_esspp")
 
 [node name="Person24" type="Sprite3D" parent="Scene/Bus/People" unique_id=809278207]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.9, 1.6, -2.4)
@@ -868,23 +881,23 @@ texture = ExtResource("2_jnvd8")
 
 [node name="Person25" type="Sprite3D" parent="Scene/Bus/People" unique_id=784233163]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.099999, 1.6, -2.4)
-material_override = SubResource("StandardMaterial3D_q4t9m")
+material_override = SubResource("StandardMaterial3D_hpdj3")
 shaded = true
 alpha_cut = 1
 alpha_scissor_threshold = 0.6
 texture_filter = 0
 render_priority = 1
-texture = ExtResource("2_jnvd8")
+texture = ExtResource("16_esspp")
 
 [node name="Person26" type="Sprite3D" parent="Scene/Bus/People" unique_id=1595860265]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.099999, 1.6, 2.6)
-material_override = SubResource("StandardMaterial3D_q4t9m")
+material_override = SubResource("StandardMaterial3D_hpdj3")
 shaded = true
 alpha_cut = 1
 alpha_scissor_threshold = 0.6
 texture_filter = 0
 render_priority = 1
-texture = ExtResource("2_jnvd8")
+texture = ExtResource("16_esspp")
 
 [node name="Person27" type="Sprite3D" parent="Scene/Bus/People" unique_id=1860843954]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -15.899999, 1.6, -2.4)
@@ -908,23 +921,23 @@ texture = ExtResource("2_jnvd8")
 
 [node name="Person29" type="Sprite3D" parent="Scene/Bus/People" unique_id=2101527114]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.099998, 1.6, -2.4)
-material_override = SubResource("StandardMaterial3D_q4t9m")
+material_override = SubResource("StandardMaterial3D_hpdj3")
 shaded = true
 alpha_cut = 1
 alpha_scissor_threshold = 0.6
 texture_filter = 0
 render_priority = 1
-texture = ExtResource("2_jnvd8")
+texture = ExtResource("16_esspp")
 
 [node name="Person30" type="Sprite3D" parent="Scene/Bus/People" unique_id=594352309]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.099998, 1.6, 2.6)
-material_override = SubResource("StandardMaterial3D_q4t9m")
+material_override = SubResource("StandardMaterial3D_hpdj3")
 shaded = true
 alpha_cut = 1
 alpha_scissor_threshold = 0.6
 texture_filter = 0
 render_priority = 1
-texture = ExtResource("2_jnvd8")
+texture = ExtResource("16_esspp")
 
 [node name="Player" parent="." unique_id=482957940 instance=ExtResource("2_7vdg5")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.238256, 1.6500001, 0)

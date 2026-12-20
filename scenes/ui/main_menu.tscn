@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dxuss1xwgnun5" path="res://assets/characters/player/player_2.png" id="4_x2yvf"]
 [ext_resource type="Texture2D" uid="uid://cisijruxbqaex" path="res://assets/characters/main_characters/character_2.png" id="5_wb0q5"]
 [ext_resource type="Texture2D" uid="uid://c7hxah8hpj7f4" path="res://assets/characters/main_characters/character_3.png" id="6_q85j6"]
-[ext_resource type="Texture2D" uid="uid://cx5o4od137umh" path="res://assets/characters/base_character.png" id="6_wb0q5"]
+[ext_resource type="Texture2D" uid="uid://bqssdf2h3w5sx" path="res://assets/characters/base_character/base_character.png" id="6_wb0q5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1g8jr"]
 bg_color = Color(0.23921569, 0.09019608, 0.42745098, 1)
