@@ -251,4 +251,12 @@ func _update_volume_label(value: float, value_label: Label) -> void:
 	value_label.text = "%d%%" % roundi(value * 100.0)
 
 func _on_quit_pressed() -> void:
+	var animation_manager := get_tree().get_first_node_in_group("animation_manager")
+	if animation_manager != null:
+		if animation_manager.transition_active:
+			return
+		for button in [start_button, settings_button, credits_button, tutorial_button, quit_button]:
+			button.disabled = true
+		animation_manager.fade_in_start()
+		await animation_manager.fade_in_finished
 	get_tree().quit()
