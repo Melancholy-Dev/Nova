@@ -67,10 +67,15 @@ var _last_mutation_index: int = -1
 var _waiting_seconds: float = 0
 var _is_awaiting_mutation: bool = false
 var _is_skipping_mutations: bool = false
+var _starred: bool = false
 
 
 func _process(delta: float) -> void:
 	if _is_typing:
+		if _starred:
+			var cursor := maxi(0, visible_characters - 1)
+			text = dialogue_line.text
+			visible_characters = cursor
 		# Type out text
 		if visible_ratio < 1:
 			# See if we are waiting
@@ -83,6 +88,14 @@ func _process(delta: float) -> void:
 			# Make sure any mutations at the end of the line get run
 			_mutate_inline_mutations(get_total_character_count())
 			is_typing = false
+		if _starred:
+			var source: String = dialogue_line.text
+			if _is_typing and visible_characters < source.length():
+				var split_index := maxi(1, visible_characters)
+				text = source.left(split_index) + "*" + source.substr(split_index, source.length() - split_index - 1)
+				visible_characters = split_index + 1
+			else:
+				_starred = false
 
 
 ## Sets the label's text from the current dialogue line. Override if you want
@@ -97,6 +110,7 @@ func _update_text() -> void:
 ## Start typing out the text
 func type_out() -> void:
 	_update_text()
+	_starred = seconds_per_step != 0 and text.length() >= 2 and text.begins_with("*") and text.ends_with("*") and text == get_parsed_text()
 	visible_characters = 0
 	visible_ratio = 0
 	_waiting_seconds = 0
@@ -120,6 +134,11 @@ func type_out() -> void:
 
 ## Stop typing out the text and jump right to the end
 func skip_typing() -> void:
+	if _starred:
+		var cursor := maxi(0, visible_characters - 1)
+		text = dialogue_line.text
+		visible_characters = mini(cursor, get_total_character_count())
+		_starred = false
 	_mutate_remaining_mutations()
 	visible_characters = get_total_character_count()
 	is_typing = false
@@ -138,8 +157,18 @@ func _type_next(delta: float, seconds_needed: float) -> void:
 		_mutate_inline_mutations(visible_characters)
 		if _is_awaiting_mutation: return
 
+	if _starred and (visible_characters == 0 or visible_characters == get_total_character_count() - 1):
+		visible_characters += 1
+		if visible_characters < get_total_character_count():
+			_type_next(delta, seconds_needed)
+		return
+
 	# Pause on characters like "."
 	var waiting_seconds: float = seconds_per_pause_step if _should_auto_pause() else 0.0
+	if visible_characters > 0:
+		match get_parsed_text().substr(visible_characters - 1, 1):
+			",": waiting_seconds = 0.2
+			":": waiting_seconds = 0.3
 	if _last_wait_index != visible_characters and waiting_seconds > 0:
 		_last_wait_index = visible_characters
 		_waiting_seconds += waiting_seconds

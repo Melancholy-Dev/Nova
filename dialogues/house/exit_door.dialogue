@@ -1,12 +1,12 @@
 ~ start
 if state_manager.is_evening:
-	Sono appena tornata a casa, [wait=0.2]non ho ne motivo ne le forze necessarie per uscire di nuovo.
+	Sono appena tornata a casa, non ho ne motivo ne le forze necessarie per uscire di nuovo.
 	Prima di dormire dovrei cenare, cambiarmi e scrivere sul diario...
 	=> END
 else:
 	...
-	Non ho proprio voglia di uscire, [wait=0.2]vorrei solo potermi prendere un giorno per me stessa...
-	Purtroppo devo proprio, [wait=0.2]non ho altra scelta.
+	Non ho proprio voglia di uscire, vorrei solo potermi prendere un giorno per me stessa...
+	Purtroppo devo proprio, non ho altra scelta.
 	if state_manager.can_leave_home():
 		Ho fatto colazione e mi sono cambiata.
 		È ora di uscire. Vado alla fermata?
@@ -15,6 +15,6 @@ else:
 		- Non ancora
 			=> END
 	else:
-		In ogni caso, [wait=0.2]mi sono appena svegliata, [wait=0.2]non posso andare in queste condizioni. Devo prima fare colazione e cambiarmi.
+		In ogni caso, mi sono appena svegliata, non posso andare in queste condizioni. Devo prima fare colazione e cambiarmi.
 		=> END
 => END

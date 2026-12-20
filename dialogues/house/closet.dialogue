@@ -1,19 +1,19 @@
 ~ start
 if state_manager.is_evening:
 	if state_manager.has_changed_clothes:
-		Vorrei mettermi comoda, [wait=0.2]almeno per la notte...
+		Vorrei mettermi comoda, almeno per la notte...
 		Mi cambio?
 		- Si
 			do change_clothes()
 		- Lo farò dopo
 			=> END
 	else:
-		Mi sono già cambiata. Non ha senso rimettersi i vestiti per uscire, [wait=0.2]e poi adesso sono molto più comoda.
+		Mi sono già cambiata. Non ha senso rimettersi i vestiti per uscire, e poi adesso sono molto più comoda.
 		=> END
 else:
 	if is_player_changed():
 		...
-		Per quanto io voglia rimanere in casa, [wait=0.2]non posso.
+		Per quanto io voglia rimanere in casa, non posso.
 		Mi sono appena cambiata, non ha senso cambiarsi un'altra volta.
 		=> END
 	Qua ci sono i vestiti che devo prendere per uscire.

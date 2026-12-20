@@ -8,30 +8,30 @@ if state_manager.is_evening:
 		- Non ancora
 			=> END
 	elif state_manager.has_changed_clothes and not state_manager.has_eaten_dinner and not state_manager.has_read_diary:
-		Sono esausta... Vorrei andare a dormire subito, [wait=0.2]ma ci sono ancora delle cose che dovrei fare.
-		Devo ancora cenare, cambiarmi e scrivere sul diario.
+		Sono esausta... Vorrei andare a dormire subito, ma ci sono ancora delle cose che dovrei fare.
+		Devo ancora cenare, cambiarmi, e scrivere sul diario.
 	elif state_manager.has_changed_clothes and not state_manager.has_eaten_dinner and state_manager.has_read_diary:
-		Sono esausta... Vorrei andare a dormire subito, [wait=0.2]ma ci sono ancora delle cose che dovrei fare.
-		Ho già scritto sul diario, [wait=0.2]ma devo ancora cenare e cambiarmi prima di dormire.
+		Sono esausta... Vorrei andare a dormire subito, ma ci sono ancora delle cose che dovrei fare.
+		Ho già scritto sul diario, ma devo ancora cenare e cambiarmi prima di dormire.
 	elif state_manager.has_changed_clothes and state_manager.has_eaten_dinner and not state_manager.has_read_diary:
-		Sono esausta... Vorrei andare a dormire subito, [wait=0.2]ma ci sono ancora delle cose che dovrei fare.
-		Ho già cenato, [wait=0.2]ma devo ancora cambiarmi e scrivere sul diario.
+		Sono esausta... Vorrei andare a dormire subito, ma ci sono ancora delle cose che dovrei fare.
+		Ho già cenato, ma devo ancora cambiarmi e scrivere sul diario.
 	elif state_manager.has_changed_clothes and state_manager.has_eaten_dinner and state_manager.has_read_diary:
-		Sono esausta... Vorrei andare a dormire subito, [wait=0.2]ma ci sono ancora delle cose che dovrei fare.
-		Ho già cenato e scritto sul diario, [wait=0.2]ma sono ancora vestita per uscire. Dovrei cambiarmi...
+		Sono esausta... Vorrei andare a dormire subito, ma ci sono ancora delle cose che dovrei fare.
+		Ho già cenato e scritto sul diario, ma sono ancora vestita per uscire. Dovrei cambiarmi...
 	elif not state_manager.has_changed_clothes and not state_manager.has_eaten_dinner and not state_manager.has_read_diary:
-		Sono esausta... Vorrei andare a dormire subito, [wait=0.2]ma ci sono ancora delle cose che dovrei fare.
+		Sono esausta... Vorrei andare a dormire subito, ma ci sono ancora delle cose che dovrei fare.
 		Devo ancora cenare e scrivere sul diario.
 	elif not state_manager.has_changed_clothes and not state_manager.has_eaten_dinner and state_manager.has_read_diary:
-		Sono esausta... Vorrei andare a dormire subito, [wait=0.2]ma ci sono ancora delle cose che dovrei fare.
-		Ho già scritto sul diario, [wait=0.2]ma devo ancora cenare.
+		Sono esausta... Vorrei andare a dormire subito, ma ci sono ancora delle cose che dovrei fare.
+		Ho già scritto sul diario, ma devo ancora cenare.
 	elif not state_manager.has_changed_clothes and state_manager.has_eaten_dinner and not state_manager.has_read_diary:
-		Sono esausta... Vorrei andare a dormire subito, [wait=0.2]ma ci sono ancora delle cose che dovrei fare.
-		Ho già cenato, [wait=0.2]ma devo ancora scrivere sul diario.
+		Sono esausta... Vorrei andare a dormire subito, ma ci sono ancora delle cose che dovrei fare.
+		Ho già cenato, ma devo ancora scrivere sul diario.
 else:
 	È il letto su cui dormo tutti i giorni.
 	Mi sono appena svegliata...
 	...
 	Ho sonno.
-	Per quanto voglia tornare a dormire, [wait=0.2]devo alzarmi, [wait=0.2]o altrimenti farò tardi.
+	Per quanto voglia tornare a dormire, devo alzarmi, o altrimenti farò tardi.
 => END

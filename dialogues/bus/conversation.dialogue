@@ -20,37 +20,37 @@ C'è un posto libero vicino a questo signore anziano.
 Sembra l'unico libero sul bus... Mi siedo?
 - Si, mi avvicino
 	Scusi, posso sedermi?
-	Signore: Certo cara ragazza, [wait=0.2]nessun problema.
+	Signore: Certo cara ragazza, nessun problema.
 	Grazie.
 	do begin_conversation()
 	...
 	Oggi ci mancava solo la pioggia... Chissà quando si deciderà a smettere...
 	Signore: La pioggia ti mette tristezza?
 	- Si, un pochino
-		Signore: È normale, [wait=0.2]purtroppo la vita è fatta di alti e bassi, [wait=0.2]e questo si riflette anche sul meteo.
+		Signore: È normale, purtroppo la vita è fatta di alti e bassi, e questo si riflette anche sul meteo.
 	- ...
 		Signore: Vedo che non sei di molte parole cara giovane...
-		Signore: Tranquilla, non c'è nulla di cui aver paura... Sono solo un povero signore anziano che sta andando a trovare sua moglie, [wait=0.2]non mordo mica.
+		Signore: Tranquilla, non c'è nulla di cui aver paura... Sono solo un povero signore anziano che sta andando a trovare sua moglie, non mordo mica.
 	Signore: Anche io quando vedo la pioggia mi deprimo.
-	Signore: Era proprio una giornata come questa, [wait=0.2]il giorno il cui lei se ne andò.
+	Signore: Era proprio una giornata come questa, il giorno il cui lei se ne andò.
 	- Mi dispiace molto, deve essere dura...
 	- ...
 	Signore: Oh, non ti preoccupare... Ormai ci ho fatto l'abitudine.
-	Signore: È il ciclo della vita, [wait=0.2]è così e basta.
-	Signore: Dopotutto, [wait=0.2]siamo esseri mortali, [wait=0.2]e se ci facciamo dominare dalla solitudine e dalla tristezza, [wait=0.2]stiamo solamente sprecando il nostro tempo.
-	Signore: Lo dico come se io non ne soffrissi... Ma è così, [wait=0.2]e lei mi avrebbe detto le stesse cose.
-	Signore: In giornate come queste, [wait=0.2]vado sempre a trovarla, [wait=0.2]mi fa sentire molto meno solo.
-	Signore: Non mi rimane molto tempo, [wait=0.2]e un giorno forse non troppo lontano, [wait=0.2]andrò finalmente a trovarla.
-	Signore: Ma per ora, [wait=0.2]voglio dare valore al tempo che mi rimane, [wait=0.2]anche se le giornate sono dure e la società non è più come una volta.
-	Signore: Il trucco è cercare di vedere sempre il bicchiere mezzo pieno, [wait=0.2]anche in situazioni dove sembra andare tutto male.
-	Signore: Ad esempio, quando torno a casa, sembra tutto così silenzioso e vuoto. Mi sembra come di essere l'unico al mondo, [wait=0.2]quando ricordo che non è sempre stato così.
-	Signore: Il passato è ciò che ci ha formati, [wait=0.2]e ciò di cui è composta la nostra vita.
-	Signore: Il concetto di presente non esiste realmente, [wait=0.2]e anche il futuro prima o poi diventerà passato.
-	Signore: Pensando a ciò, [wait=0.2]ricordo a tutti i momenti passati insieme a mia moglie, [wait=0.2]a quanto eravamo felici insieme...
-	Signore: Quella nostalgia mi da gioia, [wait=0.2]anche se ora è tutto finito.
-	Signore: La mia casa, [wait=0.2]anzi, [wait=0.2]la nostra, [wait=0.2]non è ne vuota ne silenziosa. È piena di ricordi, risate e momenti costruiti insieme, [wait=0.2]ha una storia che nessun'altro luogo potrà mai avere...
-	Signore: Cavoli! [wait=0.2]Questa è la fermata dove devo scendere, [wait=0.2]ho divagato troppo.
-	Signore: Spero di non averti rimbambito troppo con i miei discorsi da vecchio. Hai ancora una grande strada da fare, [wait=0.2]non scoraggiarti, [wait=0.2]andrà tutto bene.
+	Signore: È il ciclo della vita, è così e basta.
+	Signore: Dopotutto, siamo esseri mortali, e se ci facciamo dominare dalla solitudine e dalla tristezza, stiamo solamente sprecando il nostro tempo.
+	Signore: Lo dico come se io non ne soffrissi... Ma è così, e lei mi avrebbe detto le stesse cose.
+	Signore: In giornate come queste, vado sempre a trovarla, mi fa sentire molto meno solo.
+	Signore: Non mi rimane molto tempo, e un giorno forse non troppo lontano, andrò finalmente a trovarla.
+	Signore: Ma per ora, voglio dare valore al tempo che mi rimane, anche se le giornate sono dure e la società non è più come una volta.
+	Signore: Il trucco è cercare di vedere sempre il bicchiere mezzo pieno, anche in situazioni dove sembra andare tutto male.
+	Signore: Ad esempio, quando torno a casa, sembra tutto così silenzioso e vuoto. Mi sembra come di essere l'unico al mondo, quando ricordo che non è sempre stato così.
+	Signore: Il passato è ciò che ci ha formati, e ciò di cui è composta la nostra vita.
+	Signore: Il concetto di presente non esiste realmente, e anche il futuro prima o poi diventerà passato.
+	Signore: Pensando a ciò, ricordo a tutti i momenti passati insieme a mia moglie, a quanto eravamo felici insieme...
+	Signore: Quella nostalgia mi da gioia, anche se ora è tutto finito.
+	Signore: La mia casa, anzi, la nostra, non è ne vuota ne silenziosa. È piena di ricordi, risate e momenti costruiti insieme, ha una storia che nessun'altro luogo potrà mai avere...
+	Signore: Cavoli! Questa è la fermata dove devo scendere, ho divagato troppo.
+	Signore: Spero di non averti rimbambito troppo con i miei discorsi da vecchio. Hai ancora una grande strada da fare, non scoraggiarti, andrà tutto bene.
 	do return_home()
 - No, controlliamo meglio se ci sono altri posti liberi
 => END
@@ -61,7 +61,7 @@ Sembra l'unico libero sul bus... Mi siedo?
 - Si, mi avvicino
 	Scusa, posso sedermi?
 	Bambina: Ugh... Si...
-	*Al contrario del signore di ieri, [wait=0.2]questa ragazzina sembra molto timida e riservata... Spero che non abbia paura di me.*
+	*Al contrario del signore di ieri, questa ragazzina sembra molto timida e riservata... Spero che non abbia paura di me.*
 	do begin_conversation()
 	...
 	Bambina: ...
@@ -70,66 +70,66 @@ Sembra l'unico libero sul bus... Mi siedo?
 		Bambina: ...
 		Bambina: Si...
 		Bambina: ...
-		*Non sembra volersi aprire. D'altronde, [wait=0.2]sono una sconosciuta, [wait=0.2]è normale che non si fidi di me.*
+		*Non sembra volersi aprire. D'altronde, sono una sconosciuta, è normale che non si fidi di me.*
 		...
 	- ...
-	Bambina: Pensi che io sia strana, [wait=0.2]non è così?
+	Bambina: Pensi che io sia strana, non è così?
 	- No, assolutamente
 		Bambina: Non ti credo...
 	- Un pochino...
-		Bambina: Lo sapevo... Tranquilla, [wait=0.2]non ce l'ho con te.
+		Bambina: Lo sapevo... Tranquilla, non ce l'ho con te.
 	Bambina: Tutti gli adulti pensano che io lo sia.
 	Bambina: Hanno tutti grandi aspettative su di me ed il mio futuro...
-	Bambina: Proprio non li riesco a capire, [wait=0.2]sembra come se non si volessero più divertire godendosi il presente.
+	Bambina: Proprio non li riesco a capire, sembra come se non si volessero più divertire godendosi il presente.
 	Bambina: Non giocano più e stanno tutto il tempo a preoccuparsi... È così difficile la vita da adulti?
 	- Si, è dura
 		Bambina: Ugh...
 	- Dovrebbero prendere le cose con più leggerezza
-		Bambina: Esatto! La vita è fatta per divertirsi, [wait=0.2]non capisco perchè si comportino in questo modo.
+		Bambina: Esatto! La vita è fatta per divertirsi, non capisco perchè si comportino in questo modo.
 	Bambina: ...
 	Bambina: Non voglio diventare adulta. Il futuro mi fa paura...
-	Bambina: Andando avanti dovrò sempre di più adattarmi, [wait=0.2]e pensare ad un sacco di cose complicate.
-	Bambina: Ho paura che non ce la farò, [wait=0.2]e che la vita divernerà sempre più noiosa.
+	Bambina: Andando avanti dovrò sempre di più adattarmi, e pensare ad un sacco di cose complicate.
+	Bambina: Ho paura che non ce la farò, e che la vita divernerà sempre più noiosa.
 	Bambina: Vorrei solo tornare indietro con il mio Bricio... Lui si che mi capiva.
-	Bambina: Con lui ero felice, [wait=0.2]perchè non aveva aspettative da me.
-	Bambina: Ci divertivamo passeggiando e giocando, [wait=0.2]senza pensare a niente.
-	Bambina: Non capisco perchè siano tutti così fissati sulle parole, [wait=0.2]sui modi con cui ci si atteggia, [wait=0.2]dai risultati...
-	Bambina: Con lui non avevo bisogno di nulla di tutto questo, [wait=0.2]e andava comunque tutto bene.
+	Bambina: Con lui ero felice, perchè non aveva aspettative da me.
+	Bambina: Ci divertivamo passeggiando e giocando, senza pensare a niente.
+	Bambina: Non capisco perchè siano tutti così fissati sulle parole, sui modi con cui ci si atteggia, dai risultati...
+	Bambina: Con lui non avevo bisogno di nulla di tutto questo, e andava comunque tutto bene.
 	- Mi spiace molto...
 		Bambina: Non preoccuparti...
 	- Hai ragione, gli adulti sono stupidi
 		Bambina: Non capisco, non ha senso.
-	Bambina: Una cosa però l'ho capita, [wait=0.2]il tempo scorre inevitabilmente.
+	Bambina: Una cosa però l'ho capita, il tempo scorre inevitabilmente.
 	Bambina: Vorrei davvero che ci fosse un modo per poter evitare di diventare grandi.
 	Bambina: Ma se ora lui non c'è più...
-	Bambina: Vuol dire che prima o poi diventerò anche io così, [wait=0.2]che io lo voglia o meno.
+	Bambina: Vuol dire che prima o poi diventerò anche io così, che io lo voglia o meno.
 	- Puoi sempre scegliere di restare così
 		Bambina: Dici davvero?
-		Bambina: Spero ce tu abbia ragione, [wait=0.2]ma allora perchè anche gli altri adulti non sono così?
+		Bambina: Spero ce tu abbia ragione, ma allora perchè anche gli altri adulti non sono così?
 	- Sei molto matura per la tua età
 		Bambina: Dici davvero?
 		Bambina: Eppure sembra che io non ragioni proprio da adulta...
 	- Mi spiace davvero tanto
 		Bambina: Non ti preoccupare...
 	Bambina: Vorrei solo non sentirmi così sola...
-	Bambina: Voglio dire, [wait=0.2]ho degli amici, [wait=0.2]e la mia famiglia...
+	Bambina: Voglio dire, ho degli amici, e la mia famiglia...
 	Bambina: Però è come se fossi sempre in gara con loro.
-	Bambina: Sento che non è una vera compagnia, [wait=0.2]perchè appena faccio qualcosa che per qualche motivo a loro non piace, [wait=0.2]finiamo per litigare.
-	Bambina: Quando succede sto male, [wait=0.2]ma nessuno mi prende mai sul serio, [wait=0.2]perchè i sentimenti di una bambina non sono alla pari di quelli di un adulto.
+	Bambina: Sento che non è una vera compagnia, perchè appena faccio qualcosa che per qualche motivo a loro non piace, finiamo per litigare.
+	Bambina: Quando succede sto male, ma nessuno mi prende mai sul serio, perchè i sentimenti di una bambina non sono alla pari di quelli di un adulto.
 	- Se ti senti sola, magari potresti prendere un nuovo cane
 		Bambina: Cosa??? Sarebbe come tradire il mio Bricio. Non potrei mai farlo...
-		Bambina: Ma immagino potrebbe avere senso... Dopotutto, [wait=0.2]i miei genitori mi hanno proposto la stessa cosa.
+		Bambina: Ma immagino potrebbe avere senso... Dopotutto, i miei genitori mi hanno proposto la stessa cosa.
 	- Devi solo trovare qualcuno con cui vai davvero d'accordo
 		Bambina: Purtroppo non credo esistano persone del genere...
-		Bambina: I miei genitori mi hanno proposto invece di prendere un nuovo cane, [wait=0.2]o un altro animale domestico.
-	Bambina: Ma anche se fosse, [wait=0.2]non sarebbe più lo stesso...
-	Bambina: I ricordi che ho passato con lui, [wait=0.2]svanirebbero.
-	Bambina: Andare avanti fa davvero paura, [wait=0.2]non so che fare.
-	Bambina: So solo che non voglio un nuovo cane... Mi sembrerebbe di sostituirlo, [wait=0.2]e al posto suo ci sarei rimasta veramente male...
-	Bambina: Per quanto sia triste, [wait=0.2]penso che le cose debbano rimanere così come sono.
+		Bambina: I miei genitori mi hanno proposto invece di prendere un nuovo cane, o un altro animale domestico.
+	Bambina: Ma anche se fosse, non sarebbe più lo stesso...
+	Bambina: I ricordi che ho passato con lui, svanirebbero.
+	Bambina: Andare avanti fa davvero paura, non so che fare.
+	Bambina: So solo che non voglio un nuovo cane... Mi sembrerebbe di sostituirlo, e al posto suo ci sarei rimasta veramente male...
+	Bambina: Per quanto sia triste, penso che le cose debbano rimanere così come sono.
 	Bambina: Custodirò per sempre le memorie che ho con lui...
 	Bambina: E andrò avanti.
-	Bambina: Forse davvero potrò scegliere di essere un'adulta migliore, [wait=0.2]quando arriverà il giorno.
+	Bambina: Forse davvero potrò scegliere di essere un'adulta migliore, quando arriverà il giorno.
 	Bambina: Oh... Quella è la mia scuola...
 	Bambina: Non ho proprio voglia di andare... Che noia.
 	Bambina: Ti ringrazio per avermi ascoltata... Spero di rivederti di nuovo un giorno.
@@ -140,7 +140,7 @@ Sembra l'unico libero sul bus... Mi siedo?
 ~ day3
 C'è un posto libero vicino a questo ragazzo...
 Sta ascoltando della musica con un lettore MP3...? Pensavo che ormai li usassero soltanto i poser sui social network.
-In ogni caso, [wait=0.2]sembra l'unico libero sul bus. Mi siedo?
+In ogni caso, sembra l'unico libero sul bus. Mi siedo?
 - Si, mi avvicino
 	Scusa, posso sedermi?
 	Ragazzo metallaro: ...
@@ -154,8 +154,8 @@ In ogni caso, [wait=0.2]sembra l'unico libero sul bus. Mi siedo?
 	Ragazzo metallaro: ...
 	*Riesco a sentire la musica che sta ascoltando...*
 	*Non diventerà sordo se tiene il volume così alto?*
-	*Voglio dire, [wait=0.2]non che mi riguardi.*
-	*Sembra musica metal, [wait=0.2]beh dal suo aspetto si poteva intuire anche senza sentire l'audio.*
+	*Voglio dire, non che mi riguardi.*
+	*Sembra musica metal... Beh, dal suo aspetto si poteva intuire anche senza sentire l'audio.*
 	...
 	*Sta iniziando a darmi fastidio... Dovrei chiedergli di abbassare il volume?*
 	- Si
@@ -166,38 +166,74 @@ In ogni caso, [wait=0.2]sembra l'unico libero sul bus. Mi siedo?
 		*Mi sa che non mi ha sentito di nuovo... Forse dovrei lasciar perdere*
 	- Non fa niente
 	Ragazzo metallaro: ...
-	Ragazzo metallaro: Mi sta venendo mal di testa... Forse dovrei fare una pausa...
+	Ragazzo metallaro: Mi sta venendo mal di testa... Forse dovrei fare una pausa.
 	*Che coincidenza...*
 	Ragazzo metallaro: Mh...?
-	Ragazzo metallaro: Oh scusa, [wait=0.2]per caso ti stavo dando fastidio?
+	Ragazzo metallaro: Oh scusa, per caso ti stavo dando fastidio?
 	- Un pochino...
 		Ragazzo metallaro: Perdonami... A volte mi scordo che se tengo il volume troppo alto la musica si sente al di fuori delle cuffie.
 	- Ma no, figurati
-		Ragazzo metallaro: Oh, [wait=0.2]menomale...
+		Ragazzo metallaro: Oh, menomale...
 	Ragazzo metallaro: ...
 	Ragazzo metallaro: E anche oggi sono riuscito a distinguermi in mezzo alla massa... Che fortuna.
 	- Non devi preoccuparti di quello che pensano le persone
-		Ragazzo metallaro: Hai ragione, [wait=0.2]ma purtroppo non è sempre facile.
+		Ragazzo metallaro: Hai ragione, ma purtroppo non è sempre facile.
 	- Non vedo un lettore MP3 dal 2009
 		Ragazzo metallaro: Ahah...
-		Ragazzo metallaro: Era di mio padre, [wait=0.2]ci sono molto affezionato...
-		Ragazzo metallaro: Una volta andavano di moda perchè internet era poco diffuso, [wait=0.2]tuttavia hanno ancora moltissimi benefici sottovalutati.
-		Ragazzo metallaro: Dovrebbero essere più diffusi, [wait=0.2]stiamo andando in una direzione in cui possediamo sempre meno cose concrete.
-		Ragazzo metallaro: Immagina se un giorno, [wait=0.2]per qualche ragione, [wait=0.2]volessero rimuovere la tua canzone preferita dal servizio in streaming che stai usando... Orribile.
+		Ragazzo metallaro: Era di mio padre, ci sono molto affezionato...
+		Ragazzo metallaro: Una volta andavano di moda perchè internet era poco diffuso, tuttavia hanno ancora moltissimi benefici sottovalutati.
+		Ragazzo metallaro: Dovrebbero essere più diffusi, stiamo andando in una direzione in cui possediamo sempre meno cose concrete.
+		Ragazzo metallaro: Immagina se un giorno, per qualche ragione, volessero rimuovere la tua canzone preferita dal servizio in streaming che stai usando... Orribile.
 		Ragazzo metallaro: Comunque capisco cosa intendi...
 	Ragazzo metallaro: In certi contesti ci si deve adeguare.
 	Ragazzo metallaro: Nel modo in cui ti presenti e ti comporti.
 	Ragazzo metallaro: Questo include tutte le tue azioni e le cose che dici.
-	Ragazzo metallaro: Le persone hanno paura di mostrare ciò che sono veramente, [wait=0.2]anche chi all'apparenza sembra spavaldo o super performante.
-	Ragazzo metallaro: La verità è che tutti abbiamo fragilità ed emozioni, [wait=0.2]eppure cerchiamo di nasconderle o mostrarle il meno possibile per paura del giudizio e delle conseguenze.
-	Ragazzo metallaro: In certi contesti tutto va preso seriamente e in altri tutto alla leggera, [wait=0.2]in base al gruppo con cui ti trovi.
-	Ragazzo metallaro: E la forza delle masse è ciò che ci fa così paura, [wait=0.2]perchè non è oggettivamente possibile difendersi da un numero così grande di persone.
-	Ragazzo metallaro: L'unico modo per farlo è adeguarsi, [wait=0.2]ma così finiamo per perdere noi stessi, [wait=0.2].
-	Ragazzo metallaro: Tra l'altro, [wait=0.2]in questo modo il gruppo diventa ancora più forte, [wait=0.2]e sempre più difficile da contrastare e ignorare.
+	Ragazzo metallaro: Le persone hanno paura di mostrare ciò che sono veramente, anche chi all'apparenza sembra spavaldo o super performante.
+	Ragazzo metallaro: La verità è che tutti abbiamo fragilità ed emozioni, eppure cerchiamo di nasconderle o mostrarle il meno possibile per paura del giudizio e delle conseguenze.
+	Ragazzo metallaro: In certi contesti tutto va preso seriamente e in altri tutto alla leggera, in base al gruppo con cui ti trovi.
+	Ragazzo metallaro: E la forza delle masse è ciò che ci fa così paura, perchè non è oggettivamente possibile difendersi da un numero così grande di persone.
+	Ragazzo metallaro: L'unico modo per farlo è adeguarsi, ma così finiamo per perdere noi stessi.
+	Ragazzo metallaro: Tra l'altro, in questo modo il gruppo diventa ancora più forte, e sempre più difficile da contrastare e ignorare.
 	Ragazzo metallaro: È un vero e proprio cane che si morde la coda.
 	*Penso di saperne qualcosa...*
 	Ragazzo metallaro: ...
-	Ragazzo metallaro:
+	Ragazzo metallaro: Nascondere chi si è davvero è stressante. L'ideale sarebbe trovare qualcuno con cui si può essere se stessi, anche una singola persona che però ti faccia sentire a casa.
+	Ragazzo metallaro: Io ce l'avevo, nel mio caso con mio padre.
+	Ragazzo metallaro: In ogni momento potevo far affidamento su di lui, era l'amico migliore che potessi avere.
+	Ragazzo metallaro: Non mi mancava praticamente nulla, giocavamo ai videogiochi, ci telefonavamo e parlavamo per ore.
+	Ragazzo metallaro: È ironico come tutti mi invidiassero per la mia situazione... Sembra che molti non abbiano dei buoni rapporti con i propri genitori.
+	Ragazzo metallaro: Non che in famiglia non abbia mai avuto problemi... Spesso i miei litigavano, cosa che li ha alla fine portati al divorzio.
+	Ragazzo metallaro: Mi sono goduto ogni giorno con lui, ma avrei voluto che almeno durante i suoi ultimi anni di vita potessimo essere felici e uniti come famiglia...
+	Ragazzo metallaro: Alla fine, il mondo mi ha ricordato ancora una volta che le cose belle non durano per sempre.
+	- Condoglianze
+		Ragazzo metallaro: Grazie...
+	- Mi dispiace molto
+		Ragazzo metallaro: Tranquilla, non ti devi preccupare...
+	Ragazzo metallaro: Dopotutto, sapevo comunque che prima o poi sarebbe successo.
+	Ragazzo metallaro: Soffriva di una malattia terminale, poteva accadere da un momento all'altro.
+	Ragazzo metallaro: Avrei voluto con tutto il mio cuore che ci potesse essere ancora qualcosa da fare per cambiare le cose...
+	Ragazzo metallaro: Purtroppo certe situazioni devono capitare e basta.
+	Ragazzo metallaro: La mia vita è inevitabilmente andata avanti, e questo evento con il tempo mi ha fatto riflettere su quanto le persone ci cambino.
+	Ragazzo metallaro: Mi è sempre piaciuto ascoltare musica, ma dopo questo avvenitmento, ho iniziato a rifugiarmici dentro ogni giorno di più.
+	Ragazzo metallaro: Sono diventato progressivamente più introverso per non dovermi più adattare ai miei compagni e alle altre persone che avevo intorno.
+	Ragazzo metallaro: Quando è successo tutto ciò, mi aspettavo della compassione, ma al suo posto tutti hanno iniziato a ridere e a scherzarci su.
+	Ragazzo metallaro: Non sapevo come comportarmi, faceva così male...
+	Ragazzo metallaro: Alla fine ho fatto quello che mai mi sarei aspettato: mi sono unito a loro.
+	Ragazzo metallaro: Mi viene il voltastomaco solo a pensarci...
+	Ragazzo metallaro: Per non essere isolato, o etichettato come "il ragazzo depresso", alla fine anche io ho iniziato ad ironizzarci su.
+	Ragazzo metallaro: Dopotutto nessuno vorrebbe essere amico di una persona così pesante...
+	Ragazzo metallaro: Quando torno a casa, sfogo quello che ho covato durante la giornata con la musica.
+	Ragazzo metallaro: Ho iniziato a scrivere tutto ciò che avevo in testa, e ho imparato a suonare la chitarra.
+	Ragazzo metallaro: La musica ha iniziato a diventare la mia compagnia principale, e mi sono reso conto che non è necessario stare insieme ad altre persone o accontentarsi di gente che ci fa sentire male per non sentirsi soli.
+	Ragazzo metallaro: ...
+	Ragazzo metallaro: Ancora adesso a volte ho crisi e ricadute, ma è normale, siamo umani.
+	Ragazzo metallaro: A volte bisogna solo accettare di essere noi stessi.
+	Ragazzo metallaro: Bisogna comprendere che il nostro futuro rimane tutto da scrivere. Oggi siamo tristi e arrabbiati con noi e il mondo, domani tutto ciò potrebbe cambiare.
+	Ragazzo metallaro: Oh... Quella è la fermata del mio istituto...
+	Ragazzo metallaro: Ultimo anno, e sarò libero.
+	Ragazzo metallaro: È stato bello parlare con te. Se ci becchiamo di nuovo, magari potremmo organizzarci per uscire da qualche parte.
+	Ragazzo metallaro: A presto.
+	do return_home()
 - No, controlliamo meglio se ci sono altri posti liberi
 => END
 

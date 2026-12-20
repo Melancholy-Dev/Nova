@@ -16,5 +16,5 @@ if state_manager.is_evening:
 		=> END
 else:
 	È il tavolo. Sopra c'è il diario su cui scrivo tutti i giorni.
-	Per il momento è mattina. La giornata è appena iniziata e non è ancora successo niente, [wait=0.2]ci scriverò su stasera.
+	Per il momento è mattina. La giornata è appena iniziata e non è ancora successo niente, ci scriverò su stasera.
 => END
