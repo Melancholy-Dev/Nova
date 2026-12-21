@@ -3,14 +3,13 @@ class_name DiaryPanel extends Panel
 # Texts
 const DIARY_TEXTS: Dictionary = {
 	1: [
-		"Lunedi' 26 ottobre 2026.\n\nAnche oggi un'altra giornata pesante... Sto pian piano perdendo la voglia di vivere. E' brutto scritto in questo modo, ma mi sento cosi' tanto fuori posto, ogni giorno di piu'...
-Quando vado li', sono costretta a vedere e interagire con persone che mi giudicano e mi insultano, facendomi sentire inutile e sbagliata. Mi danno della cagna, mi dicono di chiudere quella fogna per ogni cosa che provo a dire, e chi non lo fa sta li' a guardare, girandosi dall'altro lato.",
-		"Prima di trasferirmi, ero eccitata per tutto cio' che avrei potuto fare. Il fatto che avrei potuto conoscere nuove persone, cambiare vita, e lavorare sui miei sogni e progetti... E' veramente ironico come tutto quello che avevo inizialmente idealizzato sia improvvisamente diventato la mia condanna a morte. Non ho nemmeno nessuno con cui parlare o confrontarmi, mi sono lasciata tutto alle spalle pensando che la nuova pagina che avrei scritto avrebbe dato un senso a tutto.
-Ero una persona estremamente positiva, forse anche un po' troppo, e ora mi ritrovo a scrivere su questo diario come unico mezzo di sfogo. E' l'unica cosa che faccio quando torno a casa, sono troppo stanca e demotivata per fare qualsiasi altra cosa, voglio solo andare a dormire.",
+		"Lunedi' 26 ottobre 2026.\n\nAnche oggi un'altra giornata pesante... Sto pian piano perdendo la voglia di vivere. E' brutto scritto in questo modo, ma mi sento cosi' tanto fuori posto, ogni giorno di piu'... Quando vado li', sono costretta a vedere e interagire con persone che mi giudicano e mi insultano, facendomi sentire inutile e sbagliata. Mi danno della cagna, mi dicono di chiudere quella fogna per ogni cosa che provo a dire, e chi non lo fa sta li' a guardare, girandosi dall'altro lato.",
+		"Prima di trasferirmi, ero eccitata per tutto cio' che avrei potuto fare. Il fatto che avrei potuto conoscere nuove persone, cambiare vita, e lavorare sui miei sogni e progetti... E' veramente ironico come tutto quello che avevo inizialmente idealizzato sia improvvisamente diventato la mia condanna a morte. Non ho nemmeno nessuno con cui parlare o confrontarmi, mi sono lasciata tutto alle spalle pensando che la nuova pagina che avrei scritto avrebbe dato un senso a tutto. Ero una persona estremamente positiva, forse anche un po' troppo, e ora mi ritrovo a scrivere su questo diario come unico mezzo di sfogo. E' l'unica cosa che faccio quando torno a casa, sono troppo stanca e demotivata per fare qualsiasi altra cosa, voglio solo andare a dormire.",
 		"Detto cio', oggi ho parlato con un signore sul bus. Ha perso da un po' la moglie, e nonostante questo e' riuscito a trovare la forza per rimanere positivo. Mi chiedo se sia io il problema. Se mi facessi scivolare piu' facilmente le cose, sarebbe piu' semplice... Forse sono davvero solo una piagnucolona. Quel signore mi ha detto che il trucco e' vedere il bicchiere mezzo pieno, e andra' tutto bene, ma non so come fare... Sento che non c'e' nulla che vada bene nella mia vita al momento."
 	],
 	2: [
-        "Martedì 27 ottobre 2026.\n\n"
+		"Martedì 27 ottobre 2026.\n\nNon ce la faccio piu', basta. Tutti i giorni mi sento nel posto sbagliato, e mi chiedo come sia finita qui con tutte le strade che potevo percorrere. E' come se vivessimo in una festa di etichette, e io fossi tra quelli che non sanno ballare. Tutti si divertono e sono a loro agio, mentre io resto emarginata e vista come strana. Probabilmente non sono cosi' importante, dopotutto quando succede qualcosa e' sempre colpa mia, e gli altri sono piu' bravi di me in tutto. Quando penso a queste cose vorrei scompormi in fattori primi. Vorrei non avere un genere, una corporatura, una personalita', una voce...",
+		"Eppure, non capisco perche' ragiono cosi'. Forse sto solo impazzendo, o sono una persona estremamente incoerente che scrive contraddicendosi rispetto al proprio modo di essere. E' tutto cosi' complicato... Quella bambina sul bus aveva ragione. Le persone, me compresa, si riempono di aspettative e si trucidano la testa di pensieri spesso e volentieri superflui. Vorrei che le cose fossero piu' semplici, e che ognuno potesse decidere di vivere come meglio crede, in base a com'e' nato e alle sue esperienze. Mi chiedo se sia per caso un'utopia..."
 	],
 	3: [
         "Mercoledì 28 ottobre 2026.\n\n"
@@ -50,6 +49,7 @@ const FADE_DURATION := 0.3
 const PAGE_TEXT_FADE_DURATION := 0.2
 const DIALOGUE_PAUSE_CHARACTERS := ".?!"
 const DIALOGUE_PAUSE_DURATION := 0.3
+const COMMA_PAUSE_DURATION := 0.2
 
 
 func _ready() -> void:
@@ -75,6 +75,8 @@ func _process(delta: float) -> void:
 		_typing_time_until_next_character += _typing_seconds_per_step
 		if DIALOGUE_PAUSE_CHARACTERS.contains(character):
 			_typing_time_until_next_character += DIALOGUE_PAUSE_DURATION
+		elif character == ",":
+			_typing_time_until_next_character += COMMA_PAUSE_DURATION
 	if _typing_label != null and _typing_character_index >= _typing_label.text.length():
 		_typing_label = null
 
