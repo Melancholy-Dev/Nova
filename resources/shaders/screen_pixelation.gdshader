@@ -7,7 +7,8 @@ uniform float pixel_size : hint_range(1.0, 16.0, 1.0) = 6.0;
 uniform float effect_mix : hint_range(0.0, 1.0, 0.01) = 1.0;
 
 void fragment() {
-	vec2 pixel_span = (vec2(1.0) / VIEWPORT_SIZE) * pixel_size;
+	float scaled_pixel_size = max(1.0, round(pixel_size * VIEWPORT_SIZE.y / 1080.0));
+	vec2 pixel_span = vec2(scaled_pixel_size) / VIEWPORT_SIZE;
 	vec2 snapped_uv = (floor(SCREEN_UV / pixel_span) + 0.5) * pixel_span;
 	vec2 half_pixel = pixel_span * 0.5;
 	snapped_uv = clamp(snapped_uv, half_pixel, vec2(1.0) - half_pixel);
