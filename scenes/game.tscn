@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://bcdtd73jige12" path="res://scripts/managers/audio_manager.gd" id="3_p57ef"]
 [ext_resource type="PackedScene" uid="uid://be0fv10we6l3k" path="res://scenes/ui/pause_menu.tscn" id="5_n2w8v"]
 [ext_resource type="PackedScene" uid="uid://cumiavtiim41h" path="res://scenes/ui/diary.tscn" id="7_gee14"]
+[ext_resource type="VideoStream" uid="uid://k3sln76bs52l" path="res://assets/ui/video.ogv" id="8_0tnpc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lbhrr"]
 shader = ExtResource("3_lnu2h")
@@ -80,12 +81,14 @@ _data = {
 
 [node name="Managers" type="Node" parent="." unique_id=1594746143]
 
-[node name="SceneManager" type="Node" parent="Managers" unique_id=2076143890 node_paths=PackedStringArray("main_menu", "world", "animation_manager") groups=["scene_manager"]]
+[node name="SceneManager" type="Node" parent="Managers" unique_id=2076143890 node_paths=PackedStringArray("main_menu", "world", "animation_manager", "ending_screen", "ending_video") groups=["scene_manager"]]
 unique_name_in_owner = true
 script = ExtResource("1_lbhrr")
 main_menu = NodePath("../../UILayers/MainMenu")
 world = NodePath("../../World")
 animation_manager = NodePath("../AnimationManager")
+ending_screen = NodePath("../../UILayers/EndingVideo")
+ending_video = NodePath("../../UILayers/EndingVideo/Frame/Video")
 
 [node name="AnimationManager" type="Node" parent="Managers" unique_id=816020297 node_paths=PackedStringArray("animation_player") groups=["animation_manager"]]
 unique_name_in_owner = true
@@ -112,6 +115,7 @@ script = ExtResource("1_dyu2a")
 [node name="Transitions" type="Node" parent="UILayers" unique_id=1186510058]
 
 [node name="Fade" type="ColorRect" parent="UILayers/Transitions" unique_id=1924717264]
+z_index = 100
 material = SubResource("ShaderMaterial_lbhrr")
 anchors_preset = 15
 anchor_right = 1.0
@@ -126,6 +130,26 @@ libraries/ = SubResource("AnimationLibrary_iywne")
 
 [node name="Diary" parent="UILayers" unique_id=475191771 instance=ExtResource("7_gee14")]
 visible = false
+
+[node name="EndingVideo" type="ColorRect" parent="UILayers" unique_id=327688794]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.14117648, 0.03137255, 0.23529412, 1)
+
+[node name="Frame" type="AspectRatioContainer" parent="UILayers/EndingVideo" unique_id=1117394256]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+ratio = 1.7777778
+
+[node name="Video" type="VideoStreamPlayer" parent="UILayers/EndingVideo/Frame" unique_id=2069181036]
+layout_mode = 2
+mouse_filter = 2
+stream = ExtResource("8_0tnpc")
+expand = true
 
 [node name="PauseMenu" parent="UILayers" unique_id=1853238054 instance=ExtResource("5_n2w8v")]
 

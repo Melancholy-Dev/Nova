@@ -25,7 +25,8 @@ Ero una persona estremamente positiva, forse anche un po' troppo, e ora mi ritro
         "Sabato 31 ottobre 2026.\n\n"
 	],
 	7: [
-        "Domenica 1 novembre 2026.\n\n"
+		"Domenica 1 novembre 2026.\n\nOggi posso restare a casa. Per una volta non devo guardare l'orologio o prepararmi per uscire...",
+		"Ripenso alle persone che ho incontrato e alle loro parole. Forse ho ancora molto da imparare, anche su me stessa."
 	]
 }
 
@@ -44,6 +45,7 @@ var _typing_label: Label
 var _typing_character_index := 0
 var _typing_seconds_per_step := 0.02
 var _typing_time_until_next_character := 0.0
+var _background_tween: Tween
 const FADE_DURATION := 0.3
 const PAGE_TEXT_FADE_DURATION := 0.2
 const DIALOGUE_PAUSE_CHARACTERS := ".?!"
@@ -88,12 +90,12 @@ func _input(event: InputEvent) -> void:
 	_advance_diary()
 
 func open_diary() -> void:
-	if _state_manager == null or not _state_manager.is_evening or visible or _is_animating:
+	if _state_manager == null or not _state_manager.can_open_diary() or visible or _is_animating:
 		return
 	var current_day := clampi(_state_manager.current_day, 1, 7)
 	var day_entries: Array = DIARY_TEXTS.get(current_day, [])
 	_entries = day_entries.duplicate()
-	_is_rereading = _state_manager.has_read_diary
+	_is_rereading = _state_manager.has_read_diary or _state_manager.is_final_day()
 	_next_entry_index = 0
 	_entries_on_spread = 0
 	text1.text = ""
@@ -108,15 +110,31 @@ func open_diary() -> void:
 	_play_diary_turn()
 	await _fade_to(1.0)
 	_is_animating = false
+	if _state_manager.is_final_day():
+		var background := get_theme_stylebox("panel").duplicate() as StyleBoxFlat
+		add_theme_stylebox_override("panel", background)
+		_background_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		_background_tween.tween_property(background, "bg_color", Color("#24083c"), 2.0)
 
 func close_diary() -> void:
 	if not visible or _is_animating:
 		return
 	_is_animating = true
 	_typing_label = null
-	await _fade_to(0.0)
+	if _state_manager != null and _state_manager.is_final_day():
+		var scene_manager := get_tree().get_first_node_in_group("scene_manager")
+		if scene_manager != null:
+			await scene_manager.play_ending(self)
+		else:
+			await _fade_to(0.0)
+	else:
+		await _fade_to(0.0)
 	hide()
 	modulate = Color.WHITE
+	if _background_tween != null:
+		_background_tween.kill()
+		_background_tween = null
+		remove_theme_stylebox_override("panel")
 	_clear_text()
 	_entries.clear()
 	_set_player_enabled(true)
@@ -234,3 +252,4 @@ func _set_player_enabled(enabled: bool) -> void:
 	if player != null:
 		player.velocity = Vector3.ZERO
 		player.set_physics_process(enabled)
+		player.get_node("Components/InteractComponent").set_process_unhandled_input(enabled)

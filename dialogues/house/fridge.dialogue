@@ -1,5 +1,8 @@
 ~ start
-if state_manager.is_evening:
+if state_manager.is_final_day() and not state_manager.is_evening:
+	Per ora non ho fame, oggi posso prendermi la mattinata con calma.
+	=> END
+elif state_manager.is_evening:
 	if state_manager.has_eaten_dinner:
 		Ho già cenato... Non ho più fame.
 		=> END

@@ -1,5 +1,8 @@
 ~ start
-if state_manager.is_evening:
+if state_manager.is_final_day() and not state_manager.is_evening:
+	Oggi non devo uscire, posso restare a casa.
+	=> END
+elif state_manager.is_evening:
 	Sono appena tornata a casa, non ho ne motivo ne le forze necessarie per uscire di nuovo.
 	Prima di dormire dovrei cenare, cambiarmi e scrivere sul diario...
 	=> END

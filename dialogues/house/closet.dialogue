@@ -1,5 +1,8 @@
 ~ start
-if state_manager.is_evening:
+if state_manager.is_final_day() and not state_manager.is_evening:
+	Oggi non devo uscire, credo che rimarrò vestita così, e mi prenderò un po' di tempo per me.
+	=> END
+elif state_manager.is_evening:
 	if state_manager.has_changed_clothes:
 		Vorrei mettermi comoda, almeno per la notte...
 		Mi cambio?

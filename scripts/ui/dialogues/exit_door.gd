@@ -5,7 +5,7 @@ const BUS_STATION_SCENE_PATH := "res://scenes/environments/bus_stop.tscn"
 
 
 func leave() -> void:
-	if state_manager != null and state_manager.is_evening:
+	if state_manager == null or not state_manager.can_leave_home():
 		return
 	var scene_manager := get_tree().get_first_node_in_group("scene_manager")
 	if scene_manager == null:

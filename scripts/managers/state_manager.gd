@@ -19,8 +19,14 @@ var has_read_diary := false
 func is_player_dressed() -> bool:
 	return has_changed_clothes
 
+func is_final_day() -> bool:
+	return current_day == SaveManager.LAST_DAY
+
 func can_leave_home() -> bool:
-	return not is_evening and has_eaten and is_player_dressed()
+	return not is_final_day() and not is_evening and has_eaten and is_player_dressed()
+
+func can_open_diary() -> bool:
+	return is_evening or is_final_day()
 
 func can_sleep() -> bool:
 	return is_evening and has_eaten_dinner and not has_changed_clothes and has_read_diary

@@ -34,6 +34,27 @@ var _panel_return_button: Button
 # Variables
 var _main_menu_focus_modes: Dictionary = {}
 var settings_only_mode := false
+var _normal_textures: Array[Texture2D] = []
+@onready var _characters := [
+	$Content/Characters/Player,
+	$Content/Characters/NPCs/Character1,
+	$Content/Characters/NPCs/Character2,
+	$Content/Characters/NPCs/Character3,
+	$Content/Characters/NPCs/Character4,
+	$Content/Characters/NPCs/Character5,
+	$Content/Characters/NPCs/Character6,
+	$Content/Characters/Player2,
+]
+const HAPPY_TEXTURES := [
+	preload("res://assets/characters/happy/player_happy.png"),
+	preload("res://assets/characters/happy/character_1_happy.png"),
+	preload("res://assets/characters/happy/character_2_happy.png"),
+	preload("res://assets/characters/happy/character_3_happy.png"),
+	preload("res://assets/characters/happy/character_4_happy.png"),
+	preload("res://assets/characters/happy/character_5_happy.png"),
+	preload("res://assets/characters/happy/character_6_happy.png"),
+	preload("res://assets/characters/happy/player_2_happy.png"),
+]
 var game_version: String = ProjectSettings.get_setting(
 	"application/config/version",
 	"1.0"
@@ -41,6 +62,8 @@ var game_version: String = ProjectSettings.get_setting(
 
 
 func _ready() -> void:
+	for character in _characters:
+		_normal_textures.append(character.texture)
 	game_version_label.text = "v" + game_version + " - Melancholy"
 	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
 	if audio_manager != null:
@@ -95,7 +118,10 @@ func refresh_for_day(day: int, game_completed: bool = false) -> void:
 		push_warning("NPC grid is missing from the main menu")
 		return
 
-	var visible_npc_count := clampi(day - 1, 0, npc_grid.get_child_count())
+	for index in range(_characters.size()):
+		_characters[index].texture = HAPPY_TEXTURES[index] if game_completed else _normal_textures[index]
+
+	var visible_npc_count := npc_grid.get_child_count() if game_completed else clampi(day - 1, 0, npc_grid.get_child_count())
 	for npc_index in range(npc_grid.get_child_count()):
 		var npc := npc_grid.get_child(npc_index) as CanvasItem
 		if npc != null:

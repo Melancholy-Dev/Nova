@@ -2,6 +2,8 @@ class_name Fridge extends Interactable
 
 
 func eat() -> void:
+	if state_manager != null and state_manager.is_final_day() and not state_manager.is_evening:
+		return
 	var animation_manager := get_tree().get_first_node_in_group("animation_manager")
 	if state_manager == null or animation_manager == null:
 		push_warning("StateManager or AnimationManager group is missing")

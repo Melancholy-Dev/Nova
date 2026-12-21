@@ -1,5 +1,11 @@
 ~ start
-if state_manager.is_evening:
+if state_manager.is_final_day() and not state_manager.is_evening:
+	Scrivo sul diario?
+	- Si, scrivo
+		do open_diary()
+	- Non ora
+		=> END
+elif state_manager.is_evening:
 	if state_manager.has_read_diary:
 		Ho già scritto sul diario.
 		Rileggo la pagina di oggi?

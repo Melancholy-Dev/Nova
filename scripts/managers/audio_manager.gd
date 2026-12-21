@@ -199,6 +199,9 @@ func play_ambience(stream: AudioStream, loops := true, volume_db := AMBIENCE_VOL
 func play_scene_ambience(scene_path: String) -> void:
 	var ambience: Dictionary = SCENE_AMBIENCE.get(scene_path, {})
 	var stream := ambience.get("stream") as AudioStream
+	var state_manager := get_tree().get_first_node_in_group("state_manager")
+	if state_manager != null and state_manager.is_final_day() and stream in [RAIN_INSIDE, RAIN_OUTSIDE]:
+		stream = null
 	if stream == null:
 		stop_ambience()
 		return

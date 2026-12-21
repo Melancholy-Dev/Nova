@@ -42,6 +42,13 @@ func _input(event: InputEvent) -> void:
 		return
 	if not _has_active_game_scene():
 		return
+	if _scene_manager != null and _scene_manager.ending_screen.visible:
+		return
+	var diary := get_tree().get_first_node_in_group("diary_panel")
+	if diary != null and diary.visible:
+		var state := get_tree().get_first_node_in_group("state_manager")
+		if state != null and state.is_final_day():
+			return
 	if not get_tree().paused and _active_dialogues > 0:
 		return
 	if _animation_manager != null and _animation_manager.transition_active:

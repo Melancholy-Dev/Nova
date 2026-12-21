@@ -15,7 +15,7 @@ func _ready() -> void:
 	change_clothes_requested.connect(animation_manager.change_player_sprite)
 
 func change_clothes() -> void:
-	if animation_manager == null:
+	if animation_manager == null or (state_manager != null and state_manager.is_final_day() and not state_manager.is_evening):
 		return
 	var action := Callable(self, "_change_clothes_after_open")
 	var audio_manager := get_tree().get_first_node_in_group("audio_manager")

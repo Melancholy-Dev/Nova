@@ -1,4 +1,7 @@
 ~ start
-È la finestra del mio appartamento.
-Fuori c'è una fantastica giornata di sole.
+if state_manager.is_final_day() and not state_manager.is_evening:
+	Ha smesso di piovere.
+else:
+	È la finestra del mio appartamento.
+	Fuori c'è una fantastica giornata di sole.
 => END
