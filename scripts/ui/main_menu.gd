@@ -35,6 +35,10 @@ var _panel_return_button: Button
 var _main_menu_focus_modes: Dictionary = {}
 var settings_only_mode := false
 var _normal_textures: Array[Texture2D] = []
+var game_version: String = ProjectSettings.get_setting(
+	"application/config/version",
+	"1.0"
+)
 @onready var _characters := [
 	$Content/Characters/Player,
 	$Content/Characters/NPCs/Character1,
@@ -55,10 +59,6 @@ const HAPPY_TEXTURES := [
 	preload("res://assets/characters/happy/character_6_happy.png"),
 	preload("res://assets/characters/happy/player_2_happy.png"),
 ]
-var game_version: String = ProjectSettings.get_setting(
-	"application/config/version",
-	"1.0"
-)
 
 
 func _ready() -> void:
@@ -193,7 +193,8 @@ func _on_credits_pressed() -> void:
 		Disegni e modelli 3D: Melancholy\n
 		Level design: Melancholy\n
 		Suoni: Melancholy, Alessandro Cellamare\n
-		Musica: Alessandro Cellamare",
+		Musica: Alessandro Cellamare\n
+		Ringraziamenti speciali: Nova",
 		credits_button
 	)
 

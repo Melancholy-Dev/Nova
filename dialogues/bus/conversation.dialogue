@@ -238,19 +238,33 @@ In ogni caso, sembra l'unico libero sul bus. Mi siedo?
 => END
 
 ~ day4
-
-do return_home()
+C'è un posto libero vicino a questa donna.
+Sembra vestita con abiti da ristorazione, che lavori in questo settore?
+In ogni caso, sembra l'unico libero sul bus... Mi siedo?
+- Si, mi avvicino
+	Scusa, posso sedermi?
+	Donna appassionata di cucina: Si, nessun problema.
+	do begin_conversation()
+	do return_home()
+- No, controlliamo meglio se ci sono altri posti liberi
 => END
 
 ~ day5
-
-do return_home()
+C'è un posto libero vicino a questa ragazza.
+Sembra avere la mia età... Mi siedo?
+- Si, mi avvicino
+	Scusa, posso sedermi?
+	Ragazza: Si
+	do begin_conversation()
+	do return_home()
+- No, controlliamo meglio se ci sono altri posti liberi
 => END
 
 ~ day6
-
-do return_home()
-=> END
-
-do return_home()
+C'è un posto libero vicino a questo ragazzo...
+Mi siedo?
+- Si, mi avvicino
+	do begin_conversation()
+	do return_home()
+- No, controlliamo meglio se ci sono altri posti liberi
 => END
