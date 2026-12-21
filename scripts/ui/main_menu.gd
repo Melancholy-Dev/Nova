@@ -167,7 +167,6 @@ func open_settings_only() -> void:
 func _hide_main_menu_content() -> void:
 	get_node("Background").hide()
 	get_node("Content").hide()
-	get_node("Characters").hide()
 
 func close_settings_only() -> void:
 	if settings_only_mode and settings_menu.visible:
