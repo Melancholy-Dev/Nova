@@ -38,6 +38,7 @@ const DIARY_TEXTS: Dictionary = {
 @export var text1: Label
 @export var text2: Label
 @onready var _state_manager: StateManager = get_tree().get_first_node_in_group("state_manager")
+@onready var _audio_manager: AudioManager = get_tree().get_first_node_in_group("audio_manager")
 
 # Variables
 var _entries: Array = []
@@ -99,6 +100,8 @@ func _input(event: InputEvent) -> void:
 func open_diary() -> void:
 	if _state_manager == null or not _state_manager.can_open_diary() or visible or _is_animating:
 		return
+	if _audio_manager != null:
+		_audio_manager.play_ending_music()
 	var current_day := clampi(_state_manager.current_day, 1, 7)
 	var day_entries: Array = DIARY_TEXTS.get(current_day, [])
 	_entries = day_entries.duplicate()
@@ -135,7 +138,12 @@ func close_diary() -> void:
 		else:
 			await _fade_to(0.0)
 	else:
+		if _audio_manager != null:
+			_audio_manager.play_scene_music(AudioManager.HOME_SCENE)
 		await _fade_to(0.0)
+	reset_diary()
+
+func reset_diary() -> void:
 	hide()
 	modulate = Color.WHITE
 	if _background_tween != null:
