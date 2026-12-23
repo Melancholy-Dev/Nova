@@ -14,7 +14,6 @@ signal settings_closed
 @export var settings_content: Control
 @export var information_content: Control
 @export var panel_close_button: Button
-@export var submenu_panel: PanelContainer
 @export var display_option: OptionButton
 @export var text_speed_slider: HSlider
 @export var text_speed_value: Label
@@ -163,7 +162,6 @@ func _on_settings_pressed() -> void:
 	settings_content.show()
 	information_content.hide()
 	settings_menu.show()
-	await _center_submenu_panel()
 	panel_close_button.grab_focus()
 
 func open_settings_only() -> void:
@@ -223,14 +221,7 @@ func _show_information(title: String, body: String, return_button: Button) -> vo
 	settings_content.hide()
 	information_content.show()
 	settings_menu.show()
-	await _center_submenu_panel()
 	panel_close_button.grab_focus()
-
-func _center_submenu_panel() -> void:
-	await get_tree().process_frame
-	var panel_size := submenu_panel.get_combined_minimum_size()
-	submenu_panel.size = panel_size
-	submenu_panel.position = (get_viewport_rect().size - panel_size) / 2.0
 
 func _set_main_menu_buttons_focusable(focusable: bool) -> void:
 	for button in [start_button, settings_button, credits_button, tutorial_button, quit_button]:

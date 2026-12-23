@@ -46,6 +46,8 @@ var _next_entry_index := 0
 var _entries_on_spread := 0
 var _is_animating := false
 var _is_rereading := false
+var _auto_advance := false
+var _auto_advance_delay := 0.0
 var _typing_label: Label
 var _typing_character_index := 0
 var _typing_seconds_per_step := 0.02
@@ -53,6 +55,7 @@ var _typing_time_until_next_character := 0.0
 var _background_tween: Tween
 const FADE_DURATION := 0.3
 const PAGE_TEXT_FADE_DURATION := 0.2
+const FINAL_DIARY_HOLD_SECONDS := 3.0
 const DIALOGUE_PAUSE_CHARACTERS := ".?!"
 const DIALOGUE_PAUSE_DURATION := 0.3
 const COMMA_PAUSE_DURATION := 0.2
@@ -71,7 +74,13 @@ func _ready() -> void:
 	_clear_text()
 
 func _process(delta: float) -> void:
-	if _typing_label == null or not visible:
+	if not visible:
+		return
+	if _typing_label == null:
+		if _auto_advance and _auto_advance_delay > 0.0:
+			_auto_advance_delay -= delta
+			if _auto_advance_delay <= 0.0:
+				_advance_diary()
 		return
 	_typing_time_until_next_character -= delta
 	while _typing_label != null and _typing_character_index < _typing_label.text.length() and _typing_time_until_next_character <= 0.0:
@@ -85,12 +94,14 @@ func _process(delta: float) -> void:
 			_typing_time_until_next_character += COMMA_PAUSE_DURATION
 	if _typing_label != null and _typing_character_index >= _typing_label.text.length():
 		_typing_label = null
+		if _auto_advance:
+			_auto_advance_delay = FINAL_DIARY_HOLD_SECONDS
 
 func _input(event: InputEvent) -> void:
 	if not visible or not event.is_action_pressed("interact") or event.is_echo():
 		return
 	get_viewport().set_input_as_handled()
-	if _is_animating:
+	if _is_animating or _auto_advance:
 		return
 	if _typing_label != null:
 		_finish_typing()
@@ -105,7 +116,8 @@ func open_diary() -> void:
 	var current_day := clampi(_state_manager.current_day, 1, 7)
 	var day_entries: Array = DIARY_TEXTS.get(current_day, [])
 	_entries = day_entries.duplicate()
-	_is_rereading = _state_manager.has_read_diary or _state_manager.is_final_day()
+	_auto_advance = _state_manager.is_final_day() and not _state_manager.is_evening
+	_is_rereading = not _auto_advance and (_state_manager.has_read_diary or _state_manager.is_final_day())
 	_next_entry_index = 0
 	_entries_on_spread = 0
 	text1.text = ""
@@ -125,6 +137,8 @@ func open_diary() -> void:
 		add_theme_stylebox_override("panel", background)
 		_background_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		_background_tween.tween_property(background, "bg_color", Color("#24083c"), 2.0)
+	if _auto_advance:
+		_advance_diary()
 
 func close_diary() -> void:
 	if not visible or _is_animating:
@@ -145,6 +159,8 @@ func close_diary() -> void:
 
 func reset_diary() -> void:
 	hide()
+	_auto_advance = false
+	_auto_advance_delay = 0.0
 	modulate = Color.WHITE
 	if _background_tween != null:
 		_background_tween.kill()
@@ -185,6 +201,8 @@ func _turn_to_blank_spread() -> void:
 	text2.text = ""
 	_entries_on_spread = 0
 	_is_animating = false
+	if _auto_advance:
+		_advance_diary()
 
 func _turn_read_spread() -> void:
 	_is_animating = true
