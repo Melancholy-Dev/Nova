@@ -8,9 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://dxuss1xwgnun5" path="res://assets/characters/player/player_2.png" id="4_x2yvf"]
 [ext_resource type="Texture2D" uid="uid://cisijruxbqaex" path="res://assets/characters/main_characters/character_2.png" id="5_wb0q5"]
 [ext_resource type="Texture2D" uid="uid://c7hxah8hpj7f4" path="res://assets/characters/main_characters/character_3.png" id="6_q85j6"]
-[ext_resource type="Texture2D" uid="uid://bqssdf2h3w5sx" path="res://assets/characters/base_character/base_character.png" id="6_wb0q5"]
 [ext_resource type="Texture2D" uid="uid://cvhbnpav3386j" path="res://assets/characters/main_characters/character_4.png" id="7_8g5eo"]
 [ext_resource type="Texture2D" uid="uid://de363gxqwviab" path="res://assets/characters/main_characters/character_5.png" id="8_7suek"]
+[ext_resource type="Texture2D" uid="uid://dnfnjrcryfwrd" path="res://assets/characters/main_characters/character_6.png" id="9_7suek"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1g8jr"]
 bg_color = Color(0.23921569, 0.09019608, 0.42745098, 1)
@@ -273,7 +273,7 @@ texture = ExtResource("8_7suek")
 [node name="Character6" type="TextureRect" parent="Content/Characters/NPCs" unique_id=1709761666]
 visible = false
 layout_mode = 2
-texture = ExtResource("6_wb0q5")
+texture = ExtResource("9_7suek")
 
 [node name="Player2" type="TextureRect" parent="Content/Characters" unique_id=1576690035]
 layout_mode = 2
@@ -298,7 +298,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.01, 0.008, 0.02, 0.78)
 
-[node name="CenterContainer" type="CenterContainer" parent="SubMenu"]
+[node name="CenterContainer" type="CenterContainer" parent="SubMenu" unique_id=55478663]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

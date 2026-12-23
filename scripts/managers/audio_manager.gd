@@ -264,13 +264,7 @@ func _set_layer(layer: StringName, stream: AudioStream, bus: String, level_db: f
 	player.process_mode = Node.PROCESS_MODE_ALWAYS if bus == MUSIC_BUS else Node.PROCESS_MODE_PAUSABLE
 	player.bus = bus
 	player.volume_db = SILENT_DB
-	# Crossfade each repeat
-	var playback := stream
-	if stream is AudioStreamWAV and stream.loop_mode != AudioStreamWAV.LOOP_DISABLED:
-		var wav := stream.duplicate() as AudioStreamWAV
-		wav.loop_mode = AudioStreamWAV.LOOP_DISABLED
-		playback = wav
-	player.stream = playback
+	player.stream = stream
 	add_child(player)
 	player.play(start_at)
 	var tween := create_tween().set_pause_mode(pause_mode)
