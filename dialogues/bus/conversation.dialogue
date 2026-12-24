@@ -268,7 +268,9 @@ In ogni caso, sembra l'unico libero sul bus... Mi siedo?
 		Donna appassionata di cucina: Provare cose nuove fa parte della vita, ed è un ottimo modo per trovare nuovi hobby, a cui ci si può appassionare.
 	Donna appassionata di cucina: A me è tornata la voglia solo recentemente, anche se da ragazzina passavo ore in cucina con mia sorella.
 	Donna appassionata di cucina: Insieme sognavamo di scrivere un libro e aprire un ristorante...
-	Donna appassionata di cucina: Davvero, era divertente. Entrambe potevamo pensare a nuove combinazioni, e sperimentare, segnando tutto sul manuale che condividevamo insieme.
+	Donna appassionata di cucina: Davvero, era divertente. Entrambe potevamo pensare a nuove combinazioni e sperimentare, segnando tutto sul manuale che condividevamo insieme.
+	Donna appassionata di cucina: Ammetto che alcune delle idee che ci eravamo segnate erano diciamo... Discutibili, o coraggiose in base alla prospettiva dal quale si guarda.
+	Donna appassionata di cucina: Tuttavia fa anche questo parte del processo creativo e il divertimento che c'è dietro.
 	Donna appassionata di cucina: Sono davvero felice di averlo ritrovato, deve essere sicuramente stato un segno del destino.
 	- Lo avevi perso?
 		Donna appassionata di cucina: Purtroppo si...
@@ -320,9 +322,9 @@ In ogni caso, sembra l'unico libero sul bus... Mi siedo?
 		Donna appassionata di cucina: Ahahah, sarai la prima a cui lo farò sapere.
 	Donna appassionata di cucina: Ho già iniziato, prendendo la mia prima grande decisione, ossia quella di licenziarmi.
 	Donna appassionata di cucina: Dopo averlo fatto, sono effettivamente riuscita ad inserirmi nel settore. Data la mia esperienza pregressa, non è stato difficile.
-	Donna appassionata di cucina: Lavoro in un ristorante. Non è di mia proprietà, e non faccio nulla di speciale per ora, ma si deve pur partire in qualche modo.
+	Donna appassionata di cucina: Lavoro in un ristorante. Non è di mia proprietà, non sono uno chef e non faccio nulla di speciale per ora, ma si deve pur partire in qualche modo.
 	Donna appassionata di cucina: Userò il tempo a disposizione per togliere un po' di ruggine accumulatasi negli anni.
-	Donna appassionata di cucina: Se continuerò ad impegnarmi, riuscirò davvero a raggiungere il mio obiettivo, e quando rivedrò mia sorella le racconterò tutto quanto.
+	Donna appassionata di cucina: Se continuerò ad impegnarmi, riuscirò davvero a raggiungere il mio obiettivo, e quando rivedrò mia sorella potrò dirle che ce l'ho fatta.
 	Donna appassionata di cucina: Cavolo... È stata una lunga chiacchierata... Anche se in realtà ho parlato quasi solo io, ahah.
 	Donna appassionata di cucina: La mia fermata è questa, ci vediamo in giro!
 	do return_home()
@@ -346,7 +348,9 @@ C'è un posto libero vicino a questo ragazzo...
 Mi siedo?
 - Si, mi avvicino
 	do begin_conversation()
-	
+	Chi è morto stavolta?
+	Ragazzo: ...Cosa?
+	*Sembra che io lo abbia detto ad alta voce.*
 	do return_home()
 - No, controlliamo meglio se ci sono altri posti liberi
 => END
