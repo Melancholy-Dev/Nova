@@ -112,7 +112,7 @@ func open_diary() -> void:
 	if _state_manager == null or not _state_manager.can_open_diary() or visible or _is_animating:
 		return
 	if _audio_manager != null:
-		_audio_manager.play_ending_music()
+		_audio_manager.play_diary_music()
 	var current_day := clampi(_state_manager.current_day, 1, 7)
 	var day_entries: Array = DIARY_TEXTS.get(current_day, [])
 	_entries = day_entries.duplicate()
@@ -129,7 +129,7 @@ func open_diary() -> void:
 	_is_animating = true
 	modulate = Color(1.0, 1.0, 1.0, 0.0)
 	show()
-	_play_diary_turn()
+	_play_diary_page_turn()
 	await _fade_to(1.0)
 	_is_animating = false
 	if _state_manager.is_final_day():
@@ -195,7 +195,7 @@ func _advance_diary() -> void:
 
 func _turn_to_blank_spread() -> void:
 	_is_animating = true
-	_play_diary_turn()
+	_play_diary_page_turn()
 	await _fade_page_text_to(0.0)
 	text1.text = ""
 	text2.text = ""
@@ -206,7 +206,7 @@ func _turn_to_blank_spread() -> void:
 
 func _turn_read_spread() -> void:
 	_is_animating = true
-	_play_diary_turn()
+	_play_diary_page_turn()
 	await _fade_page_text_to(0.0)
 	_show_read_spread()
 	_set_page_text_opacity(0.0)
@@ -241,10 +241,10 @@ func _finish_typing() -> void:
 	_typing_label.visible_characters = -1
 	_typing_label = null
 
-func _play_diary_turn() -> void:
+func _play_diary_page_turn() -> void:
 	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
 	if audio_manager != null:
-		audio_manager.play_diary_turn()
+		audio_manager.play_diary_page_turn()
 
 func _play_diary_scribble() -> void:
 	var audio_manager := get_tree().get_first_node_in_group("audio_manager")

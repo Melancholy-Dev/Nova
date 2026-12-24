@@ -35,7 +35,7 @@ var sound_player: AudioStreamPlayer
 var _footstep_index := 0
 var _open_close_player: AudioStreamPlayer
 var _ui_sound_player: AudioStreamPlayer
-var _diary_player: AudioStreamPlayer
+var _diary_sound_player: AudioStreamPlayer
 var _layers: Dictionary = {}
 var _resume_track := ""
 var _resume_position := 0.0
@@ -55,6 +55,7 @@ const HOME_SCENE := "res://scenes/environments/home.tscn"
 const BUS_STOP_SCENE := "res://scenes/environments/bus_stop.tscn"
 const BUS_SCENE := "res://scenes/environments/bus.tscn"
 const MUSIC_ROOT := "res://assets/audio/music/"
+const DIARY_TRACK := "diary"
 const FADE_SECONDS := 3.0
 const EXIT_FADE_SECONDS := 3.5
 const TRANSITION_SILENCE_SECONDS := 0.4
@@ -77,11 +78,11 @@ func _ready() -> void:
 	_ui_sound_player.bus = SOUND_BUS
 	_ui_sound_player.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(_ui_sound_player)
-	_diary_player = AudioStreamPlayer.new()
-	_diary_player.name = "DiarySoundPlayer"
-	_diary_player.bus = SOUND_BUS
-	_diary_player.process_mode = Node.PROCESS_MODE_ALWAYS
-	add_child(_diary_player)
+	_diary_sound_player = AudioStreamPlayer.new()
+	_diary_sound_player.name = "DiarySoundPlayer"
+	_diary_sound_player.bus = SOUND_BUS
+	_diary_sound_player.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_diary_sound_player)
 	play_menu_music()
 
 func ensure_audio_buses() -> void:
@@ -164,18 +165,18 @@ func play_footstep() -> void:
 	play_sound(FOOTSTEPS[_footstep_index])
 	_footstep_index = (_footstep_index + 1) % FOOTSTEPS.size()
 
-func play_diary_turn() -> void:
+func play_diary_page_turn() -> void:
 	_play_diary_sound(DIARY_PAGE_TURNS.pick_random())
 
 func play_diary_scribble() -> void:
 	_play_diary_sound(DIARY_SCRIBBLES.pick_random())
 
 func _play_diary_sound(stream: AudioStream) -> void:
-	if _diary_player == null or stream == null:
+	if _diary_sound_player == null or stream == null:
 		return
-	_diary_player.stop()
-	_diary_player.stream = stream
-	_diary_player.play()
+	_diary_sound_player.stop()
+	_diary_sound_player.stream = stream
+	_diary_sound_player.play()
 
 static func music_track(scene_path: String, day: int, conversation := false) -> String:
 	if day < 1 or day > 7:
@@ -192,7 +193,7 @@ static func music_track(scene_path: String, day: int, conversation := false) -> 
 	return ""
 
 func menu_track() -> String:
-	return "ending" if SaveManager.get_game_completed() else "main_menu"
+	return DIARY_TRACK if SaveManager.get_game_completed() else "main_menu"
 
 func play_menu_music() -> void:
 	_play_music(menu_track())
@@ -207,8 +208,8 @@ func fade_out_music(next_track := "", duration := FADE_SECONDS) -> void:
 		_resume_position = fposmod(current.player.get_playback_position() + duration + TRANSITION_SILENCE_SECONDS, current.source.get_length())
 	_set_layer(&"music", null, MUSIC_BUS, 0.0, false, duration)
 
-func play_ending_music() -> void:
-	_play_music("ending")
+func play_diary_music() -> void:
+	_play_music(DIARY_TRACK)
 
 func play_scene_music(scene_path: String, conversation := false) -> void:
 	var track := music_track(scene_path, SaveManager.get_current_day(), conversation)

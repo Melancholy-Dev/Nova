@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://b71atkbcxhjyo"
-path="res://.godot/imported/ending.wav-01aa7fe69de2158a39ea330e3b60da58.sample"
+path="res://.godot/imported/diary.wav-de8bdb40bd7f388c1bd2da8ede4320d3.sample"
 
 [deps]
 
-source_file="res://assets/audio/music/ending.wav"
-dest_files=["res://.godot/imported/ending.wav-01aa7fe69de2158a39ea330e3b60da58.sample"]
+source_file="res://assets/audio/music/diary.wav"
+dest_files=["res://.godot/imported/diary.wav-de8bdb40bd7f388c1bd2da8ede4320d3.sample"]
 
 [params]
 

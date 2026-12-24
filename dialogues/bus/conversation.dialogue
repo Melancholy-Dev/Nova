@@ -243,8 +243,88 @@ Sembra vestita con abiti da ristorazione, che lavori in questo settore?
 In ogni caso, sembra l'unico libero sul bus... Mi siedo?
 - Si, mi avvicino
 	Scusa, posso sedermi?
-	Donna appassionata di cucina: Si, nessun problema.
+	Donna appassionata di cucina: Certamente!
 	do begin_conversation()
+	Donna appassionata di cucina: ...
+	...
+	Donna appassionata di cucina: ...
+	Donna appassionata di cucina: Uff...
+	*Sembra scocciata... Mi chiedo che cosa sia successo...*
+	Donna appassionata di cucina: Sono passati 4 giorni, e ancora la pioggia non è cessata...
+	*La capisco...*
+	*Queste giornate mi mettono ancora più tristezza di quanto già non lo faccia questo periodo.*
+	*Non ho nemmeno un ombrello, non che sia difficile procurarsene uno...*
+	Donna appassionata di cucina: Almeno, con queste giornate, mi viene subito voglia di mettermi ai fornelli non appena torno a casa.
+	*Quindi cucina... Beh era intuibile.*
+	Donna appassionata di cucina: Per caso anche a te piace cucinare?
+	- Si, sono una grande cuoca
+		Donna appassionata di cucina: Davvero??? Devi assolutamente insegnarmi qualcosa allora!
+		*Forse sarebbe meglio stato dire la verità...*
+	- Ugh, più o meno
+		Donna appassionata di cucina: Oh, capisco...
+	- Lo faccio perchè devo sopravvivere
+		Donna appassionata di cucina: Ah.
+		Donna appassionata di cucina: Beh, immagino non sia per tutti. Magari potresti comunque tentare qualche ricetta diversa ogni tanto, o semplicemente aggiungere un pizzico di fantasia in ciò che già fai.
+		Donna appassionata di cucina: Provare cose nuove fa parte della vita, ed è un ottimo modo per trovare nuovi hobby, a cui ci si può appassionare.
+	Donna appassionata di cucina: A me è tornata la voglia solo recentemente, anche se da ragazzina passavo ore in cucina con mia sorella.
+	Donna appassionata di cucina: Insieme sognavamo di scrivere un libro e aprire un ristorante...
+	Donna appassionata di cucina: Davvero, era divertente. Entrambe potevamo pensare a nuove combinazioni, e sperimentare, segnando tutto sul manuale che condividevamo insieme.
+	Donna appassionata di cucina: Sono davvero felice di averlo ritrovato, deve essere sicuramente stato un segno del destino.
+	- Lo avevi perso?
+		Donna appassionata di cucina: Purtroppo si...
+	- Mi spiace che vi siate perse con tua sorella
+		Donna appassionata di cucina: Oh... In realtà noi non abbiamo mai litigato... Almeno non seriamente.
+	Donna appassionata di cucina: Mia sorella è morta in un incidente stradale, e quel manuale è uno dei ricordi più importanti che ho con lei.
+	- Condoglianze...
+		Donna appassionata di cucina: Oh ti ringrazio, ma ormai sono passati un bel po' di anni...
+	- Avevate sicuramente un ottimo rapporto
+		Donna appassionata di cucina: Sicuramente... Più ci penso e più mi manca.
+		Donna appassionata di cucina: Nonostante io abbia una buona vita sociale, il suo ruolo nella mia vita era insostituibile.
+	Donna appassionata di cucina: Quando è successo in realtà, ero proprio lì con lei...
+	Donna appassionata di cucina: Stavo guidando, e ho sbandato a causa di un animale che stava attraversando la strada...
+	Donna appassionata di cucina: Mi sono spaventata, non l'ho fatto di proposito... Ma penso che non riuscirò mai a liberarmi da questo senso di colpa che mi affligge da sempre.
+	Donna appassionata di cucina: Possiamo metterla come vogliamo, ma oggettivamente è colpa mia... Stare attenti mentre si è al volante è una delle prime cose che ti dicono quando prendi la patente.
+	Donna appassionata di cucina: Fino a poco tempo fa, ho sempre continuato a cercare di capire il motivo per cui lei se ne sia dovuta andare così presto, e io sia ancora qui.
+	Donna appassionata di cucina: Lo sbaglio è stato commesso da me, sarei dovuta essere io quella a subirne le conseguenze, non lei...
+	- Deve essere straziante... Mi spiace davvero moltissimo...
+		Donna appassionata di cucina: Ti ringrazio per la compasssione...
+	- Non è colpa tua, poteva succedere a chiunque
+		Donna appassionata di cucina: È quello che mi hanno sempre detto...
+		Donna appassionata di cucina: Da una parte hai ragione, gli incidenti possono succedere a chiunque.
+		Donna appassionata di cucina: Ma la dura verità è che sono stata incauta. Se tenevo davvero così tanto a mia sorella, non avrei dovuto fare quella manovra avventata.
+	Donna appassionata di cucina: Comunque, collegandomi a ciò che ho detto inizialmente, da quel giorno ho smesso di cucinare.
+	Donna appassionata di cucina: Facevo il minimo indispensabile per sopravvivere, non volevo più impegnarmi a fare niente che non fosse strettamente necessario.
+	Donna appassionata di cucina: È stata una combinazione di vari motivi. Da una parte il senso di colpa e di debito che avevo nei suoi confronti.
+	Donna appassionata di cucina: Sentivo di non essere meritevole di stare lì, e che se lei non poteva più cucinare, non lo avrei dovuto più fare nemmeno io.
+	Donna appassionata di cucina: Da una parte, è stato anche un riflesso incondizionato. Quella stanza mi ricordava continuamente di lei, e non riuscivo ad andare avanti, stavo troppo male.
+	Donna appassionata di cucina: Sono stata egoista, soffrire sarebbe dovuta essere la mia punzione... Ma non ce la facevo.
+	Donna appassionata di cucina: I primi mesi ho iniziato a mangiare roba pre-confezionata, o semplicemente da riscaldare. La mia salute ha tuttavia iniziato a risentirne, quindi ho deciso di trasferirmi.
+	Donna appassionata di cucina: Cambiando casa, luoghi e persone, sono riuscita a costruirmi pian piano una nuova vita.
+	Donna appassionata di cucina: E senza rendermene conto, stavo lentamente iniziando a dimenticarmi del suo volto...
+	Donna appassionata di cucina: Tutto quello che avevamo creato e i momenti passati insieme... Ricordare faceva troppo male.
+	Donna appassionata di cucina: Il mio cervello ha probabilmente cercato di sostituire quei ricordi con dei nuovi, come meccanismo di difesa per superare il trauma.
+	Donna appassionata di cucina: Tuttavia, un giorno ho riaperto una vecchia scatola, dove ho trovato proprio il nostro manuale.
+	Donna appassionata di cucina: È stato come in un film. Sfogliandolo, mi sono tornati in mente tutti i momenti in cui avevamo scritto le varie pagine.
+	Donna appassionata di cucina: Mi sono tornate in mente le risate che ci siamo fatte insieme, tutti i nostri discorsi, e a volte anche dei piccoli incidenti in cucina.
+	Donna appassionata di cucina: Farlo è stato stranamente meno doloroso di quanto credessi. Ho pensato che fosse un segno del destino.
+	Donna appassionata di cucina: Il periodo affrontato fino ad ora mi è servito per capire me stessa, crescere e maturare. Ma adesso, ho anche ricordato dei nostri sogni, e delle nostre promesse...
+	Donna appassionata di cucina: Soprattutto, ho riflettutto su cosa ho lasciato indietro.
+	Donna appassionata di cucina: È vero, non potevo portare indietro mia sorella, ma punirsi o tentare di scordarsi di lei non era la soluzione, nè ciò che lei avrebbe voluto.
+	Donna appassionata di cucina: Il mondo mi ha concesso un'altra possibilità, proprio per ciò che stavo lasciando indietro sulla mia strada. Questo è il motivo per cui sono ancora viva e devo vivere.
+	Donna appassionata di cucina: Dopo aver chiuso quel manuale, sono subito corsa al supermercato per comprare degli ingredienti nuovi, e quando sono tornata a casa ho preparato una delle prime ricette che avevamo scritto insieme.
+	Donna appassionata di cucina: Non mangiavo qualcosa di così buono da secoli... Non avevo solo scordato lei, ma l'intera gioia del processo, e la soddisfazione di aver finito qualcosa in cui ti sei impegnato e hai dato tutto te stesso.
+	Donna appassionata di cucina: Per questo, ho deciso che realizzerò il mio sogno e quello di mia sorella. Piangersi addosso o scappare non risolverà nulla, e questo è il minimo sindacale che posso, anzi, devo fare per lei.
+	- Questa storia è assurda... Sono veramente contenta per te
+		Donna appassionata di cucina: Grazie, davvero. Sei una persona molto gentile.
+	- Dimmi quando aprirai il ristorante, non vedo l'ora di venire a mangiare da te
+		Donna appassionata di cucina: Ahahah, sarai la prima a cui lo farò sapere.
+	Donna appassionata di cucina: Ho già iniziato, prendendo la mia prima grande decisione, ossia quella di licenziarmi.
+	Donna appassionata di cucina: Dopo averlo fatto, sono effettivamente riuscita ad inserirmi nel settore. Data la mia esperienza pregressa, non è stato difficile.
+	Donna appassionata di cucina: Lavoro in un ristorante. Non è di mia proprietà, e non faccio nulla di speciale per ora, ma si deve pur partire in qualche modo.
+	Donna appassionata di cucina: Userò il tempo a disposizione per togliere un po' di ruggine accumulatasi negli anni.
+	Donna appassionata di cucina: Se continuerò ad impegnarmi, riuscirò davvero a raggiungere il mio obiettivo, e quando rivedrò mia sorella le racconterò tutto quanto.
+	Donna appassionata di cucina: Cavolo... È stata una lunga chiacchierata... Anche se in realtà ho parlato quasi solo io, ahah.
+	Donna appassionata di cucina: La mia fermata è questa, ci vediamo in giro!
 	do return_home()
 - No, controlliamo meglio se ci sono altri posti liberi
 => END
@@ -254,8 +334,9 @@ C'è un posto libero vicino a questa ragazza.
 Sembra avere la mia età... Mi siedo?
 - Si, mi avvicino
 	Scusa, posso sedermi?
-	Ragazza: Si
+	Ragazza: Va bene
 	do begin_conversation()
+	 --Mal d'auto, no patente--
 	do return_home()
 - No, controlliamo meglio se ci sono altri posti liberi
 => END
@@ -265,6 +346,7 @@ C'è un posto libero vicino a questo ragazzo...
 Mi siedo?
 - Si, mi avvicino
 	do begin_conversation()
+	
 	do return_home()
 - No, controlliamo meglio se ci sono altri posti liberi
 => END
