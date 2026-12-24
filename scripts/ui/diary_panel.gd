@@ -41,6 +41,12 @@ const DIARY_TEXTS: Dictionary = {
 @onready var _audio_manager: AudioManager = get_tree().get_first_node_in_group("audio_manager")
 
 # Variables
+@export_group("Animation")
+@export var background_color: Color
+@export var fade_duration: float
+@export var page_text_fade_duration: float
+@export var evening_background_fade_duration: float
+@export var final_diary_hold_seconds: float
 var _entries: Array = []
 var _next_entry_index := 0
 var _entries_on_spread := 0
@@ -53,24 +59,17 @@ var _typing_character_index := 0
 var _typing_seconds_per_step := 0.02
 var _typing_time_until_next_character := 0.0
 var _background_tween: Tween
-const FADE_DURATION := 0.3
-const PAGE_TEXT_FADE_DURATION := 0.2
-const FINAL_DIARY_HOLD_SECONDS := 3.0
+var _background: StyleBoxFlat
+var _background_start_color: Color
+var _typed_characters := 0
+var _total_characters := 0
 const DIALOGUE_PAUSE_CHARACTERS := ".?!"
 const DIALOGUE_PAUSE_DURATION := 0.3
 const COMMA_PAUSE_DURATION := 0.2
 
 
 func _ready() -> void:
-	set_process_input(true)
-	visible = false
-	modulate = Color.WHITE
-	if text1 != null:
-		text1.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
-		text1.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	if text2 != null:
-		text2.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
-		text2.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	hide()
 	_clear_text()
 
 func _process(delta: float) -> void:
@@ -83,19 +82,24 @@ func _process(delta: float) -> void:
 				_advance_diary()
 		return
 	_typing_time_until_next_character -= delta
+	var previous_index := _typing_character_index
 	while _typing_label != null and _typing_character_index < _typing_label.text.length() and _typing_time_until_next_character <= 0.0:
 		var character := _typing_label.text.substr(_typing_character_index, 1)
 		_typing_character_index += 1
+		if _auto_advance:
+			_typed_characters += 1
 		_typing_label.visible_characters = _typing_character_index
 		_typing_time_until_next_character += _typing_seconds_per_step
 		if DIALOGUE_PAUSE_CHARACTERS.contains(character):
 			_typing_time_until_next_character += DIALOGUE_PAUSE_DURATION
 		elif character == ",":
 			_typing_time_until_next_character += COMMA_PAUSE_DURATION
+	if _auto_advance and _background != null and _total_characters > 0 and _typing_character_index != previous_index:
+		_background.bg_color = _background_start_color.lerp(background_color, float(_typed_characters) / _total_characters)
 	if _typing_label != null and _typing_character_index >= _typing_label.text.length():
 		_typing_label = null
 		if _auto_advance:
-			_auto_advance_delay = FINAL_DIARY_HOLD_SECONDS
+			_auto_advance_delay = maxf(final_diary_hold_seconds, 0.001)
 
 func _input(event: InputEvent) -> void:
 	if not visible or not event.is_action_pressed("interact") or event.is_echo():
@@ -120,6 +124,11 @@ func open_diary() -> void:
 	_is_rereading = not _auto_advance and (_state_manager.has_read_diary or _state_manager.is_final_day())
 	_next_entry_index = 0
 	_entries_on_spread = 0
+	_typed_characters = 0
+	_total_characters = 0
+	if _auto_advance:
+		for entry in _entries:
+			_total_characters += str(entry).length()
 	text1.text = ""
 	text2.text = ""
 	_set_page_text_opacity(1.0)
@@ -133,10 +142,12 @@ func open_diary() -> void:
 	await _fade_to(1.0)
 	_is_animating = false
 	if _state_manager.is_final_day():
-		var background := get_theme_stylebox("panel").duplicate() as StyleBoxFlat
-		add_theme_stylebox_override("panel", background)
-		_background_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		_background_tween.tween_property(background, "bg_color", Color("#24083c"), 2.0)
+		_background = get_theme_stylebox("panel").duplicate() as StyleBoxFlat
+		_background_start_color = _background.bg_color
+		add_theme_stylebox_override("panel", _background)
+		if not _auto_advance:
+			_background_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			_background_tween.tween_property(_background, "bg_color", background_color, evening_background_fade_duration)
 	if _auto_advance:
 		_advance_diary()
 
@@ -165,7 +176,9 @@ func reset_diary() -> void:
 	if _background_tween != null:
 		_background_tween.kill()
 		_background_tween = null
+	if _background != null:
 		remove_theme_stylebox_override("panel")
+		_background = null
 	_clear_text()
 	_entries.clear()
 	_set_player_enabled(true)
@@ -253,14 +266,14 @@ func _play_diary_scribble() -> void:
 
 func _fade_to(alpha: float) -> void:
 	var tween := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tween.tween_property(self, "modulate", Color(1.0, 1.0, 1.0, alpha), FADE_DURATION)
+	tween.tween_property(self, "modulate", Color(1.0, 1.0, 1.0, alpha), fade_duration)
 	await tween.finished
 
 func _fade_page_text_to(alpha: float) -> void:
 	var target_color := Color(1.0, 1.0, 1.0, alpha)
 	var tween := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tween.tween_property(text1, "modulate", target_color, PAGE_TEXT_FADE_DURATION)
-	tween.tween_property(text2, "modulate", target_color, PAGE_TEXT_FADE_DURATION)
+	tween.tween_property(text1, "modulate", target_color, page_text_fade_duration)
+	tween.tween_property(text2, "modulate", target_color, page_text_fade_duration)
 	await tween.finished
 
 func _set_page_text_opacity(alpha: float) -> void:

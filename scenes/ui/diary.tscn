@@ -24,6 +24,11 @@ theme = SubResource("Theme_71vrd")
 script = ExtResource("1_rato7")
 text1 = NodePath("CenterContainer/PanelContainer/Content/Image/Text1")
 text2 = NodePath("CenterContainer/PanelContainer/Content/Image/Text2")
+background_color = Color(0.14117648, 0.03137255, 0.23529412, 1)
+fade_duration = 0.3
+page_text_fade_duration = 0.2
+evening_background_fade_duration = 2.0
+final_diary_hold_seconds = 3.0
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=935314324]
 layout_mode = 1
@@ -73,6 +78,7 @@ theme_override_fonts/font = ExtResource("3_71vrd")
 theme_override_font_sizes/font_size = 32
 text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
 autowrap_mode = 3
+visible_characters_behavior = 1
 
 [node name="Text2" type="Label" parent="CenterContainer/PanelContainer/Content/Image" unique_id=236109027]
 layout_mode = 1
@@ -95,6 +101,7 @@ theme_override_fonts/font = ExtResource("3_71vrd")
 theme_override_font_sizes/font_size = 32
 text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
 autowrap_mode = 3
+visible_characters_behavior = 1
 
 [node name="Separator2" type="Control" parent="CenterContainer/PanelContainer/Content" unique_id=633335259]
 layout_mode = 2
