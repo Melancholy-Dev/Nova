@@ -336,9 +336,124 @@ C'è un posto libero vicino a questa ragazza.
 Sembra avere la mia età... Mi siedo?
 - Si, mi avvicino
 	Scusa, posso sedermi?
-	Ragazza: Va bene
+	Ragazza alternativa: Va bene.
 	do begin_conversation()
-	 --Mal d'auto, no patente--
+	...
+	Ragazza alternativa: ...
+	Ragazza alternativa: Ugh...
+	*Non sembra stare molto bene... Ultimamente mi sta capitando un po' troppo spesso o sbaglio?*
+	Ragazza alternativa: ...
+	Ragazza alternativa: Scusa... Per caso hai qualcosa per la nausea?
+	- Soffri di mal d'auto?
+		Ragazza alternativa: Più o meno...
+		- Provo a vedere...
+			Ragazza alternativa: Grazie mille, scusami per l'inconveniente...
+			...
+			...
+			Purtroppo non credo di aver nulla, mi dispiace...
+		- Non ho nulla per aiutarti... Mi dispiace
+	- Provo a vedere...
+		Ragazza alternativa: Grazie mille, scusami per l'inconveniente...
+		...
+		...
+		Purtroppo non credo di aver nulla, mi dispiace...
+	Ragazza alternativa: Capisco... Non fa niente, spero che magari mi passi tra un po'.
+	Ragazza alternativa: Purtroppo, anche se mentalmente sono arrivata ad un punto di accettazione, il mio corpo continua a risentirne.
+	Ragazza alternativa: ...
+	*Che sia successo qualcosa anche a lei?*
+	Ragazza alternativa: Mi chiedo come farò quando mi deciderò a prendere la patente, spero che tutta questa situazione sarà migliorata nel mentre.
+	- È successo qualcosa che ti ha turbato?
+		Ragazza alternativa: Si...
+		*Immaginavo*
+	- Mi spiace molto
+		Ragazza alternativa: Oh... Vai tra...
+		Ragazza alternativa: Non c'è bisogno di preoccuparsi per me.
+	Ragazza alternativa: È iniziato tutto da quel bigliettino.
+	Ragazza alternativa: L'ansia di non sapere cosa le sia davvero successo... Questo ha fortemente risentito sulla mia vita e sul mio corpo.
+	Ragazza alternativa: ...
+	Ragazza alternativa: Forse dovrei darti un po' di contesto, non mi piace fare la misteriosa.
+	Ragazza alternativa: Partiamo dall'inizio, cercherò di essere breve, anche se non è il mio forte.
+	Ragazza alternativa: Sono sempre stata bullizzata, fin dalle elementari... Diciamo che ero quella strana della classe.
+	Ragazza alternativa: Voglio dire, so di essere strana, ma non ho mai capito perchè le persone escludano gli altri solo perchè sono diversi... Credo comunque di essere simpatica e... Sto divagando, perdonami.
+	Ragazza alternativa: Comunque, ero emarginata ed esclusa da tutti, e anche se ne provavo a parlare con le maestre, sembrava non importasse nulla, perchè tanto "sono solo bambini".
+	*Mi sembra come di aver già sentito queste parole...*
+	Ragazza alternativa: A nessuno importava di me... Tranne a questa ragazza, le piacevo, e pur di stare dalla mia parte ha accettato, a quell'età, di dover subire certe conseguenze e cattiverie da parte dei nostri compagni.
+	Ragazza alternativa: Anche a me piaceva... In più di un senso.
+	Ragazza alternativa: Forse lei non la pensava allo stesso modo, e sicuramente non è qualcosa che alle elementari realizzavo.
+	Ragazza alternativa: ...
+	Ragazza alternativa: Sai... Di norma non parlo di questi dettagli con le persone... Hai presente come sono, subito a giudicare e cose del genere.
+	Ragazza alternativa: Ma è con te che sto parlando no? Sono abbastanza sicura che tu sia una tipa piuttosto aperta per queste cose.
+	...
+	Ragazza alternativa: Comunque, le elementari erano tanto tempo fa. Crescendo, abbiamo iniziato a passare sempre più tempo insieme.
+	Ragazza alternativa: Quel periodo è stato il migliore di tutta la mia vita, non lo dimenticherò mai.
+	Ragazza alternativa: Abbiamo avviato insieme numerosi hobby. Viaggiavamo, facevamo foto e video di tutti i tipi...
+	Ragazza alternativa: Disegnavamo, suonavamo e ascoltavamo musica, ballavamo, cantavamo, guardavamo film...
+	Ragazza alternativa: Andavamo ad eventi insieme... Insomma, un vero spasso.
+	Ragazza alternativa: Ho scoperto il mondo in molte delle sue sfaccettature, tutto sembrava avere un senso, e credevo di aver trovato quel tipo di Luce di cui mi ha parlato alcune volte.
+	Ragazza alternativa: Non mi serviva nessun'altro. Non avevo bisogno di altri amici, o di una famiglia. Quando stavo con lei, ogni momento aveva valore e nient'altro aveva importanza.
+	Ragazza alternativa: Lei era il mio mondo... Mi faceva venir voglia di muovermi, faceva cantare il mio corpo e mi faceva suonare le orecchie.
+	Ragazza alternativa: La sua voce, la sua energia, la sua voglia di fare... Era qualcosa di indescrivibile.
+	Ragazza alternativa: Sai già come andrà a finire questa storia, vero?
+	...
+	Ragazza alternativa: Quel biglietto di cui ti parlavo prima... Ecco...
+	Ragazza alternativa: Un giorno lei scomparse, senza avvisarmi o mandarmi qualche segnale prima. Me lo lasciò sul tavolo della cucina.
+	Ragazza alternativa: Era un addio... Io pensavo fosse uno dei suoi scherzi.
+	Ragazza alternativa: Voglio dire, era veramente di cattivo gusto se lo fosse stato realmente, ma avrei voluto comunque lo fosse.
+	Ragazza alternativa: Mi ha scritto che sarebbe andata molto lontano, e che non ci saremmo molto probabilmente più riviste.
+	Ragazza alternativa: Ha scritto un lungo testo sotto, dove diceva che credeva in me, e che ho qualcosa di speciale che gli altri non hanno.
+	Ragazza alternativa: Ha scritto che devo sfruttare queste potenzialità, e che anche se lei non sarà più con me fisicamente, rimarrò sempre nel suo cuore.
+	Ragazza alternativa: Ha scritto...
+	Ragazza alternativa: ...
+	Ragazza alternativa: Ha scritto che è sicura che un giorno troverò la Luce anche senza di lei.
+	Ragazza alternativa: ...
+	- Sei una persona forte, ci ha visto sicuramente bene
+		Ragazza alternativa: Grazie... *Sniff*
+	-  Mi spiace moltissimo
+		Ragazza alternativa: Non... Preoccuparti...
+	Ragazza alternativa: Scusa, cerco di ricompormi... Non è da me.
+	- Prenditi tutto il tempo che ti serve
+	- Non devi preoccuparti
+	Ragazza alternativa: Va bene...
+	Ragazza alternativa: ...
+	Ragazza alternativa: Diciamo che da quel giorno ho iniziato a stare molto male.
+	Ragazza alternativa: Avevo perso tutto ciò che per me era importante, credendo che la mia vita ora non avesse più un senso o uno scopo.
+	Ragazza alternativa: Inoltre, tutta questa situazione ha lasciato qualsiasi cosa in sospeso.
+	Ragazza alternativa: Tutti i piani che ci eravamo fatte... Mi chiedevo "E ora cosa dovrei fare, non riesco sopportare tutto questo da sola".
+	Ragazza alternativa: Non sono riuscita neanche a dirle cosa realmente era per me... Anche se da come ha scritto nel foglietto, penso lo avesse intuito ormai da un pezzo.
+	Ragazza alternativa: E soprattutto, pensarci mi logora, perchè non saprò mai che cosa le sia davvero successo.
+	Ragazza alternativa: Per questo motivo, ho per anni cercato di indagare su di lei. Mi sono confrontata con la polizia, passavo giornate a fare ricerche di qualsiasi tipo...
+	Ragazza alternativa: Il pensiero che potesse essere ancora viva da qualche parte...
+	Ragazza alternativa: ...
+	Ragazza alternativa: Insomma, alla fine tutto questo non è mai servito a niente, ancora oggi non so che cosa sia successo.
+	Ragazza alternativa: Inizialmente, ho pensato che avrei sofferto meno sapendo la realtà dei fatti... Ma lei non è così stupida, se è stata vaga nel bigliettino, un motivo ci sarà stato sicuramente.
+	Ragazza alternativa: Saperlo avrebbe forse scatenato una reazione in me che lei non avrebbe mai voluto vedere.
+	Ragazza alternativa: Questa cosa mi ha fatto disperare per anni, ma la vita va avanti, e cambia di continuo.
+	Ragazza alternativa: Ho iniziato a pensare più spesso a ciò che ci fosse ancora di lei, come le parole che mi aveva lasciato.
+	Ragazza alternativa: Sai, anche se non credo che lei sarà mai sostituibile, non voglio perdere la speranza.
+	Ragazza alternativa: Ci deve essere stato un senso se lei ha creduto in me, e ha riposto così tanta fiducia nella nostra relazione.
+	Ragazza alternativa: Voglio ancora renderla felice, ovunque lei sia in questo momento.
+	Ragazza alternativa: Voglio dimostrarle che non ha sbagliato a riporre in me tutta questa fiducia, e che farò grandi cose, anche se dovrò camminare da sola.
+	Ragazza alternativa: Questa storia è finita in maniera probabilmente tragica... E per un po' di tempo, con il senno di poi, ho pensato a cosa avrei potuto fare per evitare questa situazione.
+	Ragazza alternativa: Sono anche arrivata a pensare che potesse essere colpa mia, e che forse sarebbe stato meglio se alle elementari fossimo finite in classi diverse.
+	Ragazza alternativa: Un giorno però ho visto un film, e sul lungo andare, ho capito che probabilmente sarebbe andata a finire comunque in quel modo.
+	Ragazza alternativa: Se non l'avessi conosciuta, chissà cos'altro avrei fatto.
+	Ragazza alternativa: Dovrei essere grata della linea temporale su cui sto vivendo, perchè sono viva e ho delle ambizioni.
+	Ragazza alternativa: Non fraintendere... Non sono una specie di supereroina.
+	Ragazza alternativa: Anche adesso continuo a starci male, nonostante sia arrivata ad un punto di accettazione della situazione.
+	Ragazza alternativa: È che semplicemente, a volte, basta ricordare delle parole o dei momenti passati per cambiare il presente e il futuro.
+	Ragazza alternativa: La vita non guarda in faccia nessuno, è vero, però forse è proprio questo che la rende preziosa.
+	Ragazza alternativa: Il mondo è pieno di possibilità, a prescindere dalle persone intorno a noi.
+	Ragazza alternativa: Forse alla fine ho davvero trovato un po' di quella Luce di cui mi parlava... Perchè riesco a vedere cose che prima erano invisibili ai miei occhi.
+	Ragazza alternativa: Anche se penso di averti un po' individuata, non ti conosco bene. Nonostante ciò, ricordati sfruttare al meglio tutte le tue potenzialità.
+	Ragazza alternativa: E soprattutto, fai tesoro del tempo che passi insieme agli altri, perchè tutto potrebbe cambiare senza preavviso.
+	Ragazza alternativa: Oddio... Detta così sembra una minaccia.
+	Ragazza alternativa: Ahahah.
+	*Questa ragazza ha un senso dell'umorismo un po' macabro...*
+	*Ma non penso di poterla fraintendere.*
+	Ragazza alternativa: Oh... Devo scendere.
+	Ragazza alternativa: Ti avrei chiesto il numero di telefono, ma non credo che farò in tempo ormai.
+	Ragazza alternativa: Se ci vediamo raccontami anche tu qualcosa, va bene?
+	Ragazza alternativa: A presto!
 	do return_home()
 - No, controlliamo meglio se ci sono altri posti liberi
 => END
