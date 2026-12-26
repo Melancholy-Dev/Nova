@@ -194,6 +194,7 @@ func _on_credits_pressed() -> void:
 		Level design: Melancholy\n
 		Suoni: Melancholy, Alessandro Cellamare\n
 		Musica: Alessandro Cellamare\n
+		Localizzazione: Melancholy\n
 		Ringraziamenti speciali: Nova",
 		credits_button
 	)
