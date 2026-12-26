@@ -20,37 +20,37 @@ C'è un posto libero vicino a questo signore anziano.
 Sembra l'unico libero sul bus... Mi siedo?
 - Si, mi avvicino
 	Scusi, posso sedermi?
-	Signore: Certo cara ragazza, nessun problema.
+	Signore anziano: Certo cara ragazza, nessun problema.
 	Grazie.
 	do begin_conversation()
 	...
 	Oggi ci mancava solo la pioggia... Chissà quando si deciderà a smettere...
-	Signore: La pioggia ti mette tristezza?
+	Signore anziano: La pioggia ti mette tristezza?
 	- Si, un pochino
-		Signore: È normale, purtroppo la vita è fatta di alti e bassi, e questo si riflette anche sul meteo.
+		Signore anziano: È normale, purtroppo la vita è fatta di alti e bassi, e questo si riflette anche sul meteo.
 	- ...
-		Signore: Vedo che non sei di molte parole cara giovane...
-		Signore: Tranquilla, non c'è nulla di cui aver paura... Sono solo un povero signore anziano che sta andando a trovare sua moglie, non mordo mica.
-	Signore: Anche io quando vedo la pioggia mi deprimo.
-	Signore: Era proprio una giornata come questa, il giorno il cui lei se ne andò.
+		Signore anziano: Vedo che non sei di molte parole cara giovane...
+		Signore anziano: Tranquilla, non c'è nulla di cui aver paura... Sono solo un povero signore anziano che sta andando a trovare sua moglie, non mordo mica.
+	Signore anziano: Anche io quando vedo la pioggia mi deprimo.
+	Signore anziano: Era proprio una giornata come questa, il giorno il cui lei se ne andò.
 	- Mi dispiace molto, deve essere dura...
 	- ...
-	Signore: Oh, non ti preoccupare... Ormai ci ho fatto l'abitudine.
-	Signore: È il ciclo della vita, è così e basta.
-	Signore: Dopotutto, siamo esseri mortali, e se ci facciamo dominare dalla solitudine e dalla tristezza, stiamo solamente sprecando il nostro tempo.
-	Signore: Lo dico come se io non ne soffrissi... Ma è così, e lei mi avrebbe detto le stesse cose.
-	Signore: In giornate come queste, vado sempre a trovarla, mi fa sentire molto meno solo.
-	Signore: Non mi rimane molto tempo, e un giorno forse non troppo lontano, andrò finalmente a trovarla.
-	Signore: Ma per ora, voglio dare valore al tempo che mi rimane, anche se le giornate sono dure e la società non è più come una volta.
-	Signore: Il trucco è cercare di vedere sempre il bicchiere mezzo pieno, anche in situazioni dove sembra andare tutto male.
-	Signore: Ad esempio, quando torno a casa, sembra tutto così silenzioso e vuoto. Mi sembra come di essere l'unico al mondo, quando ricordo che non è sempre stato così.
-	Signore: Il passato è ciò che ci ha formati, e ciò di cui è composta la nostra vita.
-	Signore: Il concetto di presente non esiste realmente, e anche il futuro prima o poi diventerà passato.
-	Signore: Pensando a ciò, ricordo a tutti i momenti passati insieme a mia moglie, a quanto eravamo felici insieme...
-	Signore: Quella nostalgia mi da gioia, anche se ora è tutto finito.
-	Signore: La mia casa, anzi, la nostra, non è ne vuota ne silenziosa. È piena di ricordi, risate e momenti costruiti insieme, ha una storia che nessun'altro luogo potrà mai avere...
-	Signore: Cavoli! Questa è la fermata dove devo scendere, ho divagato troppo.
-	Signore: Spero di non averti rimbambito troppo con i miei discorsi da vecchio. Hai ancora una grande strada da fare, non scoraggiarti, andrà tutto bene.
+	Signore anziano: Oh, non ti preoccupare... Ormai ci ho fatto l'abitudine.
+	Signore anziano: È il ciclo della vita, è così e basta.
+	Signore anziano: Dopotutto, siamo esseri mortali, e se ci facciamo dominare dalla solitudine e dalla tristezza, stiamo solamente sprecando il nostro tempo.
+	Signore anziano: Lo dico come se io non ne soffrissi... Ma è così, e lei mi avrebbe detto le stesse cose.
+	Signore anziano: In giornate come queste, vado sempre a trovarla, mi fa sentire molto meno solo.
+	Signore anziano: Non mi rimane molto tempo, e un giorno forse non troppo lontano, andrò finalmente a trovarla.
+	Signore anziano: Ma per ora, voglio dare valore al tempo che mi rimane, anche se le giornate sono dure e la società non è più come una volta.
+	Signore anziano: Il trucco è cercare di vedere sempre il bicchiere mezzo pieno, anche in situazioni dove sembra andare tutto male.
+	Signore anziano: Ad esempio, quando torno a casa, sembra tutto così silenzioso e vuoto. Mi sembra come di essere l'unico al mondo, quando ricordo che non è sempre stato così.
+	Signore anziano: Il passato è ciò che ci ha formati, e ciò di cui è composta la nostra vita.
+	Signore anziano: Il concetto di presente non esiste realmente, e anche il futuro prima o poi diventerà passato.
+	Signore anziano: Pensando a ciò, ricordo a tutti i momenti passati insieme a mia moglie, a quanto eravamo felici insieme...
+	Signore anziano: Quella nostalgia mi da gioia, anche se ora è tutto finito.
+	Signore anziano: La mia casa, anzi, la nostra, non è ne vuota ne silenziosa. È piena di ricordi, risate e momenti costruiti insieme, ha una storia che nessun'altro luogo potrà mai avere...
+	Signore anziano: Cavoli! Questa è la fermata dove devo scendere, ho divagato troppo.
+	Signore anziano: Spero di non averti rimbambito troppo con i miei discorsi da vecchio. Hai ancora una grande strada da fare, non scoraggiarti, andrà tutto bene.
 	do return_home()
 - No, controlliamo meglio se ci sono altri posti liberi
 => END
@@ -89,7 +89,7 @@ Sembra l'unico libero sul bus... Mi siedo?
 	Bambina: ...
 	Bambina: Non voglio diventare adulta. Il futuro mi fa paura...
 	Bambina: Andando avanti dovrò sempre di più adattarmi, e pensare ad un sacco di cose complicate.
-	Bambina: Ho paura che non ce la farò, e che la vita divernerà sempre più noiosa.
+	Bambina: Ho paura che non ce la farò, e che la vita diventerà sempre più noiosa.
 	Bambina: Vorrei solo tornare indietro con il mio Bricio... Lui si che mi capiva.
 	Bambina: Con lui ero felice, perchè non aveva aspettative da me.
 	Bambina: Ci divertivamo passeggiando e giocando, senza pensare a niente.
@@ -462,10 +462,225 @@ Sembra avere la mia età... Mi siedo?
 C'è un posto libero vicino a questo ragazzo...
 Mi siedo?
 - Si, mi avvicino
+	Ciao, posso sedermi?
+	Ragazzo sognatore: Oh si, certo.
 	do begin_conversation()
-	Chi è morto stavolta?
-	Ragazzo: ...Cosa?
-	*Sembra che io lo abbia detto ad alta voce.*
+	Ragazzo sognatore: ...
+	...
+	*Cavolo, questo ragazzo è carino.*
+	*Mi sto annoiando... Forse potrei parlargli.*
+	*I giorni scorsi, ho spesso conversato con persone sul bus... Anche se principalmente non facevo altro che ascoltare.*
+	*Potrebbe essere una buona occasione per uscire dalla mia bolla.*
+	- Uhmm... Questo tempo fa proprio schifo, ahah...
+		Ragazzo sognatore: ...?
+		Ragazzo sognatore: Oh si... Hai proprio ragione.
+		Ragazzo sognatore: Le previsioni dicono che domani dovrebbe tornare il sole comunque.
+		- Ah davvero? Che bella notizia
+			Ragazzo sognatore: Già.
+		- Bene, odio la pioggia sai?
+			Ragazzo sognatore: Mh... Si.
+		...
+		*Sembra che tutto questo non stia portando da nessuna parte.*
+		*Forse dovrei provare a dire qualcos'altro.*
+		- Cavoli... Questo bus è sempre così affollato?
+			Ragazzo sognatore: Di norma si, ma ad una certa ci fai l'abitudine.
+			Eh si...
+	- Cavoli... Questo bus è sempre così affollato?
+		Ragazzo sognatore: ...?
+		Ragazzo sognatore: Di norma si, ma ad una certa ci fai l'abitudine.
+		Eh si...
+		...
+		*Sembra che tutto questo non stia portando da nessuna parte.*
+		*Forse dovrei provare a dire qualcos'altro.*
+		- Uhmm... Questo tempo fa proprio schifo, ahah...
+			Ragazzo sognatore: Oh si... Hai proprio ragione.
+			Ragazzo sognatore: Le previsioni dicono che domani dovrebbe tornare il sole comunque.
+			- Ah davvero? Che bella notizia
+				Ragazzo sognatore: Già.
+			- Bene, odio la pioggia sai?
+				Ragazzo sognatore: Mh... Si.
+	...
+	...
+	*Non so cos'altro dire, o come rispondere.*
+	*Starà pensando che sono una disagiata...*
+	*Forse era meglio che rimanevo in silenzio.*
+	Ragazzo sognatore: ...
+	Ragazzo sognatore: Tranquilla, non c'è bisogno di essere così nervosi.
+	Ragazzo sognatore: Spesso quando ci si crea un certo tipo di situazione in testa, si vuole cercare di colmare tutti i silenzi.
+	Ragazzo sognatore: Ed è normale, ma non è sempre necessario trovare subito un argomento di cui parlare.
+	Ragazzo sognatore: A volte va bene così, e non è per forza necessario per instaurare un rapporto con una persona.
+	*Che vergogna...*
+	*Tuttavia, sembra avermi capito alla perfezione.*
+	Uhm... Si, hai ragione.
+	Ragazzo sognatore: Per caso hai dei sogni?
+	- Perchè questa domanda improvvisa?
+		Ragazzo sognatore: Perchè sono ciò che ci fa andare avanti.
+	- Diciamo di si...
+		Ragazzo sognatore: Non che avessi dubbi.
+		Ragazzo sognatore: Tuttavia, è come se tu pensassi che questi non siano più realizzabili.
+		Ragazzo sognatore: Mi chiedo perchè.
+	Ragazzo sognatore: ...
+	Ragazzo sognatore: È vero, a volte le cose non vanno come ci si aspetta, ma è possibile comunque trovare delle vie alternative.
+	Ragazzo sognatore: E in qualche modo, dare un senso alla nostra vita.
+	Ragazzo sognatore: Solitudine, paura, ansia...
+	Ragazzo sognatore: Futuro, silenzio...
+	Ragazzo sognatore: Il non sapere.
+	Ragazzo sognatore: È così strano, ma serve davvero sapere tutto per avere una vita dignitosa?
+	...
+	Ragazzo sognatore: Se stai pensando a questo, ormai avrai capito che non sei l'unica.
+	Ragazzo sognatore: Iniziando dalla prima parola che ho menzionato, la solitudine.
+	Ragazzo sognatore: Quando si cambia, alcune volte è necessario riparire da 0.
+	Ragazzo sognatore: E questo causa nella nostra testa un senso di impotenza, perchè è come se tutto quello che avessimo creato nel mentre, non fosse servito a niente.
+	Ragazzo sognatore: Ma non è così, perchè il nostro passato, le nostre esperienze, e le persone che ci hanno accompagnato lungo la strada, sono gli strumenti che dobbiamo usare per affrontare il cambiamento.
+	Ragazzo sognatore: Non so a quanti videogiochi tu abbia giocato, ma per spiegarlo in maniera più semplice, è come se giocassi una partita in modalità facile, e poi dovessi passare a quella difficile.
+	Ragazzo sognatore: Ok, forse non era granchè come esempio, e spiegato con questi termine sembro un boomer...
+	Ragazzo sognatore: Quello che voglio dire è che, senza aver prima affrontato certi passaggi, non si può arrivare alla fine, c'è bisogno di maturare e crescere.
+	La fine...
+	Ragazzo sognatore: Il futuro.
+	Ragazzo sognatore: Anche qui, mi chiedo se la fine esista davvero.
+	Ragazzo sognatore: Dopo la fine, c'è comunque l'inizio di qualcos'altro, quindi si torna al concetto di cambiamento.
+	Ragazzo sognatore: La vita muta continuamente, e ciò ci fa paura perchè non possiamo prevederla.
+	Ragazzo sognatore: Quindi arrivo finalmente all'ultimo concetto, ossia il "non sapere".
+	Ragazzo sognatore: L'ignoranza è infatti uno dei problemi più grandi della società. Abbiamo paura di tutto ciò che non comprendiamo, per il medesimo motivo, ossia che è imprevedibile.
+	Ragazzo sognatore: Quando la nostra stabilità viene rotta, è semplicemente difficile gestire le nuove informazioni. Il nostro cervello è progettato in questo modo e non c'è nulla che si possa fare a riguardo.
+	Ragazzo sognatore: Alcune persone hanno imparato a farlo meglio, altri no. Ad esempio, quando qualcuno fa una rivelazione che mette in discussione le nostre convinzioni.
+	Ragazzo sognatore: È come se una parte di noi venisse tagliata via.
+	Ragazzo sognatore: Questo, e tutto l'enorme concetto che ci sta dietro, causa divisioni, conflitti, ansie, e altre sensazioni negative che il nostro cervello cerca di evitare in tutti i modi.
+	Ragazzo sognatore: Per questo, trovare qualcuno che "sappia di non sapere", ascolti e guardi il mondo in maniera diversa, uscendo dalla sua zona di comfort, è così raro.
+	...
+	Ragazzo sognatore: ...
+	Ragazzo sognatore: Chissà come sarebbe se la nostra vita fosse già scritta...
+	Ragazzo sognatore: Sapremmo già quali sarebbero in grandi cambiamenti della nostra vita, e potremmo con tutta calma agire di conseguenza.
+	Ragazzo sognatore: Potremmo sapere la data della nostra morte, ma questo sarebbe terribile, perchè ci renderebbe o estremamente non curanti, oppure incredibilmente paranoici... Per non dire altro.
+	Ragazzo sognatore: Per quanti problemi ci possano essere nella vita e nel mondo in cui viviamo, è già tutto bilanciato così.
+	Ragazzo sognatore: Quando dicono: "La vita è fatta di alti e bassi", è vero.
+	Ragazzo sognatore: Il "Non sapere" non deve essere una limitazione, ma il carburante che fi fa andare avanti.
+	Ragazzo sognatore: Quando le cose vanno male, ci concentriamo su quello che sta succedendo ora, e la nostra mente è come annebbiata.
+	Ragazzo sognatore: Ogni step è importante, per quanto doloroso, e dopotutto, anche rimuovendo un piccolissimo elemento, si verrebbe a creare un enorme effetto farfalla.
+	Ragazzo sognatore: Se esistessero cose come il viaggio nel tempo, sarebbe molto peggio, perchè non potremmo prevederne le conseguenze, e sarebbe potenzialmente disastroso.
+	Ragazzo sognatore: Quando si sta male, non possiamo fare altro che accettare ciò che sta succedendo, e valutare le varie opzioni.
+	Ragazzo sognatore: Se ci pensi, è molto più semplice rispetto a ciò che ci siamo creati nella nostra testa.
+	- Hai studiato filosofia?
+		Ragazzo sognatore: Studiato? Nulla di simile a dire il vero, quando andavo a scuola ho fatto un indirizzo del tutto diverso.
+	- Hai perso anche tu qualcuno?
+		Ragazzo sognatore: Più o meno...
+		*Deve essere uno scherzo del destino...*
+	Ragazzo sognatore: Diciamo che semplicemente, a volte mi capita di ripensare a qualcuno...
+	- Chi è morto stavolta?
+		Ragazzo sognatore: ...
+		Ragazzo sognatore: Cosa?
+		...
+		*Sembra che io lo abbia detto ad alta voce.*
+		Scusa, non volevo essere insensibile. A volte sono senza filtri.
+		Ragazzo sognatore: Non c'è nessun problema, in realtà mi ha fatto molto ridere nella mia testa.
+	- Condoglianze
+		Ragazzo sognatore: Oddio, sembrava come se fosse morto qualcuno?
+		Ragazzo sognatore: Tranquilla, non è successo nulla di simile, non devi preoccuparti.
+	Ragazzo sognatore: È vero che prima ho menzionato la morte, ma era solo una riflessione che stavo facendo.
+	Ragazzo sognatore: Pensare che la perdita sia solo nel concetto di morte è veramente riduttivo.
+	Ragazzo sognatore: La morte non è altro che uno step necessario, a cui tutti, prima o dopo, dobbiamo arrivare.
+	Ragazzo sognatore: Ma il concetto di perdita è più vasto di così.
+	Ragazzo sognatore: Mettiamo che un giorno, sul treno, tu perda la console portatile che ti avevano appena regalato, o i tuo paio di occhiali costosi.
+	Ragazzo sognatore: Ok, un altro esempio terribile... Non volevo confrontare le persone ad oggetti.
+	Ragazzo sognatore: Però si, più o meno dovresti vederla in questo modo. Il fatto che tu non possegga più qualcosa, perchè sia da qualche parte nel mondo al di fuori della tua portata, non vuol dire che essa sia evaportata.
+	Ragazzo sognatore: Perdere qualcuno vuol dire solo che non è più lì con noi, non che non ci sia più veramente.
+	Ragazzo sognatore: Quello che crea la solitudine è la lontananza, non l'esistenza.
+	Ragazzo sognatore: Questo non per sminuire le persone che hanno realmente subito un lutto, chiaramente.
+	...
+	Ragazzo sognatore: Spesso ripenso ai momenti che passavo con il mio gruppo di amici, e la mia ex ragazza.
+	Ragazzo sognatore: Tutto sembrava avere un senso, era divertente, e mi rendeva felice.
+	Ragazzo sognatore: Ma onestamente, non approfondirei nemmeno più di tanto la questione. Penso sia pieno di persone in una situazione simile alla mia, se non peggiore
+	Ragazzo sognatore: Tuttavia, la solitudine è esattamente uguale e dolorosa per tutti quanti.
+	Ragazzo sognatore: La vita va avanti comunque, e come ho già fatto capire, è necessario accettare i cambiamenti e trovare altre vie.
+	Ragazzo sognatore: Per esempio, il mio sogno è quello di diventare un Game Designer.
+	Ragazzo sognatore: La mia vita perfetta sarebbe una in cui posso condividere ciò che faccio con le altre persone, per comunicare dei messaggi, e far provare dei sentimenti.
+	Ragazzo sognatore: Senza scendere nel dettaglio, e anche se non sembra, non è proprio un obiettivo facile. Di base è già un settore molto competitivo, e la vita stessa sta remando contro questo mia ambizione.
+	Ragazzo sognatore: Non ho persone intorno a me che possono aiutarmi, e avere una preparazione a 360 gradi è pressochè impossibile.
+	Ragazzo sognatore: Anche se riuscissi ad arrivare ad un punto in cui sai tra virgolette fare tutto, non saresti comunque specializzato in niente.
+	- Potresti trovare qualcuno online
+		Ragazzo sognatore: Ci ho provato purtroppo, non è così facile come sembra
+	- È grandioso, sono sicura che ce la farai, devi solo insistere
+		Ragazzo sognatore: Ti ringrazio... Ci credo veramente.
+	Ragazzo sognatore: Ho iniziato provando i social media, è la cosa più naturale che ti verrebbe in mente.
+	Ragazzo sognatore: Anche lì, i miei piani non si sono rivelati come me li ero immaginati.
+	Ragazzo sognatore: Dopotutto, ormai viviamo in un mondo sempre più veloce, automatizzato, e meno attento ai dettagli...
+	Ragazzo sognatore: Ho quindi dovuto combattere contro un algoritmo manipolatorio, basato sul tenere incollate il più tempo possibile le persone con tecniche per richiamare l'attenzione.
+	Ragazzo sognatore: Mi sono reso inoltre conto dopo poco tempo, che queste piattaforme sono sature di contenuti, emergere è davvero più difficile di quanto credessi.
+	Ragazzo sognatore: Non dico sia impossibile, ma i social non sono più basati su blog o video lunghi, come una volta.
+	Ragazzo sognatore: Forse ci tornerò un giorno, ma per ora ho rimosso qualsiasi profilo, mi facevano stare male.
+	Ragazzo sognatore: Accendevo in automatico il telefono, anche quando non mi serviva, per controllare continuamente se avevo ricevuto like, o qualcuno mi aveva scritto.
+	Ragazzo sognatore: Questa cosa mi faceva sentire ancora più solo di quanto già non fossi.
+	- Non hai nessuno in famiglia?
+		Ragazzo sognatore: Nell'effettivo si, tuttavia la sola presenza non basa a colmare un vuoto.
+	- Mi dispiace molto, anche io mi sento molto sola
+		Ragazzo sognatore: Ahah, sembra che noi due ci capiamo davvero bene.
+	Ragazzo sognatore: Ho i miei genitori, ma non supportano ciò a cui ambisco perchè lo vedono come una perdita di tempo.
+	Ragazzo sognatore: Dicono che sia inutile, e che dovrei andare a lavorare nell'azienda di mio padre perchè posso fare carriera e guadagnare molti più soldi.
+	Ragazzo sognatore: Voglio dire... Hanno ragione.
+	Ragazzo sognatore: Avrei un lavoro sicuro e stabile... Ma avrebbe senso?
+	Ragazzo sognatore: Secondo me no. I progetti e i sogni su cui sto lavorando mi danno gioia, e per quanto siano importanti la vita non è fatta solo di soldi.
+	Ragazzo sognatore: Inoltre, se non hai tempo libero, è inutile. Non puoi davvero goderti la vita, a meno che il tuo lavoro non sia ciò che ti piaccia davvero, e ti accontenti di due settimane di ferie all'anno.
+	Ragazzo sognatore: E quindi ci ricolleghiamo a ciò che ho detto poco fa, ossia che a sempre meno gente interessa il processo.
+	Ragazzo sognatore: A davvero poche persone interessa davvero il significato che qualcosa ha, o dettagli che noteranno solo una minoranza.
+	Ragazzo sognatore: Alla società e alle aziende, interessa il tempo risparmiato, i soldi e il potere.
+	Ragazzo sognatore: Sarò strano, ma per me tutto ciò non ha significato.
+	Ragazzo sognatore: Mi hanno detto di adattarmi, mi hanno detto che "a volte bisogna spostare la penna, o altrimenti si creerà un'enorme macchia di inchiostro"...
+	Ragazzo sognatore: Quest'ultima frase è vera in molti contesti, ma non credo che sia sempre la cosa giusta da fare.
+	Ragazzo sognatore: Alcune cose escono fuori soltanto sbattendoci la testa.
+	Ragazzo sognatore: Quindi si... Sto cercando di acquisire più indipendenza, per staccarmi dai miei e fare ciò che voglio.
+	Ragazzo sognatore: Cado, mi sento demotivato, sono stanco, mi rialzo, e mi rimetto lì a lavorare, perchè non ho tempo da perdere.
+	Ragazzo sognatore: E soprattutto, perchè il processo conta, e io lo so. È ciò che forma la nostra persona, e il nostro concetto di identità.
+	Ragazzo sognatore: Se ciò che credo è vero, prima o poi mi ritornerà indietro.
+	Ragazzo sognatore: E beh, se mi sbagliavo avrò comunque imparato un'importante lezione che mi servirà in futuro per affrontare nuove situazioni, e capire la realtà.
+	...
+	Il processo conta, eh...
+	...
+	Si ricollega stranamente con ciò che hai detto all'inizio... Sai quella roba sulla difficoltà dei videogiochi...
+	Ragazzo sognatore: Ah oddio... Speravo te ne fossi dimenticata
+	Ahah.
+	...
+	Tuttavia, è vero.
+	Sai... Ho incontrato delle persone in questi giorni, che avevano perso qualcuno.
+	E tutte quante, chi più e chi meno, sono riuscite ad andare avanti verso uno step più difficile del precedente.
+	Quelle tragedie, li hanno aiutati a maturare, e diventare forti.
+	...
+	Sai, è strano parlare di queste cose, perchè le ho sempre viste come un tabù.
+	Qualcosa da tenere nascosto.
+	Ragazzo sognatore: Immagino...
+	In questi giorni, ho spesso pensato a cosa fosse davvero un addio...
+	Ho pensato alla fine di una relazione. È la cosa più naturale che può venirti in mente.
+	Ma questi concetti... Ho capito che la fine non è altro che l'inizio di un nuovo capitolo.
+	E soprattutto, il fatto che sia iniziato qualcosa di nuovo, non vuol dire che quelle persone siano ripartite da 0.
+	Hanno usato le loro esperienze passate come strumento per affrontare nuove situazioni.
+	Non hanno dimenticato, e se lo hanno fatto, è stato solo un periodo che gli è servito per... Salire di livello.
+	Ragazzo sognatore: ...
+	Ragazzo sognatore: Davvero, faresti meglio ad eliminare quell'esempio che ti ho fatto prima.
+	Ahah.
+	...
+	Un addio è anche arrendersi a se stessi, e ai propri sogni, senza valorizzare la propria vita.
+	Dopotutto, ogni persona può andarsene da un momento all'altro.
+	Ovunque loro vadano, non ci saranno comunque più nel nostro percorso.
+	I concetti di addio e fine sono più collegati di quanto pensassi.
+	Anche quella roba sul lavoro... Anche se la situazione è un po' diversa mi ci rivedo molto.
+	È la stessa trappola in cui sono caduta anche io.
+	Ragazzo sognatore: Alla fine, sembra che tu sia riuscita a sbloccarti.
+	...?
+	Ragazzo sognatore: Già, è come se i ruoli si fossero invertiti. Sono molto felice di questo.
+	Oh... Ahahah...
+	Che vergogna.
+	*Quella è la mia fermata...*
+	Ragazzo sognatore: Devi scendere?
+	Si...
+	Non ho voglia... Ma sai cosa?
+	Forse devo davvero solo vedere le cose con occhi diversi.
+	Non devo rimpiangere il passato, prima o poi avrei comunque dovuto cambiare la mia situazione.
+	Avrei solo rimandato il problema.
+	...
+	Grazie.
+	Se ci incontriamo di nuovo, ti andrebbe di uscire da qualche parte, un giorno?
+	Ragazzo sognatore: Certamente!
+	Bene... A presto allora.
+	Ragazzo sognatore: Alla prossima!
 	do return_home()
 - No, controlliamo meglio se ci sono altri posti liberi
 => END
