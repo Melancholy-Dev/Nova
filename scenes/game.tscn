@@ -95,12 +95,9 @@ unique_name_in_owner = true
 script = ExtResource("1_yqjtg")
 animation_player = NodePath("../../UILayers/Transitions/AnimationPlayer")
 
-[node name="AudioManager" type="Node" parent="Managers" unique_id=661747349 node_paths=PackedStringArray("music_player", "ambient_player", "sound_player") groups=["audio_manager"]]
+[node name="AudioManager" type="Node" parent="Managers" unique_id=661747349 groups=["audio_manager"]]
 unique_name_in_owner = true
 script = ExtResource("3_p57ef")
-music_player = NodePath("../../Audio/Music")
-ambient_player = NodePath("../../Audio/Ambient")
-sound_player = NodePath("../../Audio/Sound")
 
 [node name="StateManager" type="Node" parent="Managers" unique_id=1256637796 groups=["state_manager"]]
 unique_name_in_owner = true
@@ -152,11 +149,3 @@ stream = ExtResource("8_0tnpc")
 expand = true
 
 [node name="PauseMenu" parent="UILayers" unique_id=1853238054 instance=ExtResource("5_n2w8v")]
-
-[node name="Audio" type="Node" parent="." unique_id=964348855]
-
-[node name="Music" type="AudioStreamPlayer" parent="Audio" unique_id=279220859]
-
-[node name="Ambient" type="AudioStreamPlayer" parent="Audio" unique_id=320298220]
-
-[node name="Sound" type="AudioStreamPlayer" parent="Audio" unique_id=712708851]

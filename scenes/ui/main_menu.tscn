@@ -8,9 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://dxuss1xwgnun5" path="res://assets/characters/player/player_2.png" id="4_x2yvf"]
 [ext_resource type="Texture2D" uid="uid://cisijruxbqaex" path="res://assets/characters/main_characters/character_2.png" id="5_wb0q5"]
 [ext_resource type="Texture2D" uid="uid://c7hxah8hpj7f4" path="res://assets/characters/main_characters/character_3.png" id="6_q85j6"]
-[ext_resource type="Texture2D" uid="uid://bqssdf2h3w5sx" path="res://assets/characters/base_character/base_character.png" id="6_wb0q5"]
 [ext_resource type="Texture2D" uid="uid://cvhbnpav3386j" path="res://assets/characters/main_characters/character_4.png" id="7_8g5eo"]
 [ext_resource type="Texture2D" uid="uid://de363gxqwviab" path="res://assets/characters/main_characters/character_5.png" id="8_7suek"]
+[ext_resource type="Texture2D" uid="uid://dnfnjrcryfwrd" path="res://assets/characters/main_characters/character_6.png" id="9_7suek"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1g8jr"]
 bg_color = Color(0.23921569, 0.09019608, 0.42745098, 1)
@@ -120,7 +120,7 @@ shadow_size = 8
 shadow_offset = Vector2(-10, 6)
 anti_aliasing = false
 
-[node name="MainMenu" type="Control" unique_id=1667929490 node_paths=PackedStringArray("start_button", "settings_button", "credits_button", "tutorial_button", "quit_button", "settings_menu", "settings_content", "information_content", "panel_close_button", "submenu_panel", "display_option", "text_speed_slider", "text_speed_value", "information_title", "information_text", "master_slider", "master_value", "music_slider", "music_value", "sound_slider", "sound_value", "ambient_slider", "ambient_value", "game_version_label")]
+[node name="MainMenu" type="Control" unique_id=1667929490 node_paths=PackedStringArray("start_button", "settings_button", "credits_button", "tutorial_button", "quit_button", "settings_menu", "settings_content", "information_content", "panel_close_button", "display_option", "text_speed_slider", "text_speed_value", "information_title", "information_text", "master_slider", "master_value", "music_slider", "music_value", "sound_slider", "sound_value", "ambient_slider", "ambient_value", "game_version_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -135,23 +135,22 @@ credits_button = NodePath("Content/Buttons/CreditsButton")
 tutorial_button = NodePath("Content/Buttons/TutorialButton")
 quit_button = NodePath("Content/Buttons/QuitButton")
 settings_menu = NodePath("SubMenu")
-settings_content = NodePath("SubMenu/Panel/PanelContent/SettingsContent")
-information_content = NodePath("SubMenu/Panel/PanelContent/InformationContent")
-panel_close_button = NodePath("SubMenu/Panel/PanelContent/PanelCloseButton")
-submenu_panel = NodePath("SubMenu/Panel")
-display_option = NodePath("SubMenu/Panel/PanelContent/SettingsContent/DisplayRow/DisplayOption")
-text_speed_slider = NodePath("SubMenu/Panel/PanelContent/SettingsContent/TextSpeedRow/TextSpeedSlider")
-text_speed_value = NodePath("SubMenu/Panel/PanelContent/SettingsContent/TextSpeedRow/TextSpeedValue")
-information_title = NodePath("SubMenu/Panel/PanelContent/InformationContent/InformationTitle")
-information_text = NodePath("SubMenu/Panel/PanelContent/InformationContent/InformationText")
-master_slider = NodePath("SubMenu/Panel/PanelContent/SettingsContent/MasterRow/MasterSlider")
-master_value = NodePath("SubMenu/Panel/PanelContent/SettingsContent/MasterRow/MasterValue")
-music_slider = NodePath("SubMenu/Panel/PanelContent/SettingsContent/MusicRow/MusicSlider")
-music_value = NodePath("SubMenu/Panel/PanelContent/SettingsContent/MusicRow/MusicValue")
-sound_slider = NodePath("SubMenu/Panel/PanelContent/SettingsContent/SoundRow/SoundSlider")
-sound_value = NodePath("SubMenu/Panel/PanelContent/SettingsContent/SoundRow/SoundValue")
-ambient_slider = NodePath("SubMenu/Panel/PanelContent/SettingsContent/AmbientRow/AmbientSlider")
-ambient_value = NodePath("SubMenu/Panel/PanelContent/SettingsContent/AmbientRow/AmbientValue")
+settings_content = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent")
+information_content = NodePath("SubMenu/CenterContainer/Panel/PanelContent/InformationContent")
+panel_close_button = NodePath("SubMenu/CenterContainer/Panel/PanelContent/PanelCloseButton")
+display_option = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/DisplayRow/DisplayOption")
+text_speed_slider = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/TextSpeedRow/TextSpeedSlider")
+text_speed_value = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/TextSpeedRow/TextSpeedValue")
+information_title = NodePath("SubMenu/CenterContainer/Panel/PanelContent/InformationContent/InformationTitle")
+information_text = NodePath("SubMenu/CenterContainer/Panel/PanelContent/InformationContent/InformationText")
+master_slider = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/MasterRow/MasterSlider")
+master_value = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/MasterRow/MasterValue")
+music_slider = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/MusicRow/MusicSlider")
+music_value = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/MusicRow/MusicValue")
+sound_slider = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/SoundRow/SoundSlider")
+sound_value = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/SoundRow/SoundValue")
+ambient_slider = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/AmbientRow/AmbientSlider")
+ambient_value = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/AmbientRow/AmbientValue")
 game_version_label = NodePath("Content/GameVersion")
 
 [node name="Background" type="ColorRect" parent="." unique_id=6784070 groups=["background"]]
@@ -274,7 +273,7 @@ texture = ExtResource("8_7suek")
 [node name="Character6" type="TextureRect" parent="Content/Characters/NPCs" unique_id=1709761666]
 visible = false
 layout_mode = 2
-texture = ExtResource("6_wb0q5")
+texture = ExtResource("9_7suek")
 
 [node name="Player2" type="TextureRect" parent="Content/Characters" unique_id=1576690035]
 layout_mode = 2
@@ -299,44 +298,49 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.01, 0.008, 0.02, 0.78)
 
-[node name="Panel" type="PanelContainer" parent="SubMenu" unique_id=1132357813]
-layout_mode = 0
-offset_left = 677.0
-offset_top = 252.0
-offset_right = 1242.0
-offset_bottom = 828.0
+[node name="CenterContainer" type="CenterContainer" parent="SubMenu" unique_id=55478663]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="SubMenu/CenterContainer" unique_id=1132357813]
+layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_1g8jr")
 
-[node name="PanelContent" type="VBoxContainer" parent="SubMenu/Panel" unique_id=216532628]
+[node name="PanelContent" type="VBoxContainer" parent="SubMenu/CenterContainer/Panel" unique_id=216532628]
 layout_mode = 2
 theme_override_constants/separation = 64
 
-[node name="SettingsContent" type="VBoxContainer" parent="SubMenu/Panel/PanelContent" unique_id=1071658854]
+[node name="SettingsContent" type="VBoxContainer" parent="SubMenu/CenterContainer/Panel/PanelContent" unique_id=1071658854]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_constants/separation = 32
 
-[node name="SettingsTitle" type="Label" parent="SubMenu/Panel/PanelContent/SettingsContent" unique_id=845491688]
+[node name="SettingsTitle" type="Label" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent" unique_id=845491688]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Impostazioni"
 horizontal_alignment = 1
 
-[node name="Separator" type="Control" parent="SubMenu/Panel/PanelContent/SettingsContent" unique_id=1456358823]
+[node name="Separator" type="Control" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent" unique_id=1456358823]
 layout_mode = 2
 
-[node name="DisplayRow" type="HBoxContainer" parent="SubMenu/Panel/PanelContent/SettingsContent" unique_id=430793585]
+[node name="DisplayRow" type="HBoxContainer" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent" unique_id=430793585]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="DisplayLabel" type="Label" parent="SubMenu/Panel/PanelContent/SettingsContent/DisplayRow" unique_id=552335179]
+[node name="DisplayLabel" type="Label" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/DisplayRow" unique_id=552335179]
 custom_minimum_size = Vector2(155, 0)
 layout_mode = 2
 text = "Schermo"
 vertical_alignment = 1
 
-[node name="DisplayOption" type="OptionButton" parent="SubMenu/Panel/PanelContent/SettingsContent/DisplayRow" unique_id=164797581]
+[node name="DisplayOption" type="OptionButton" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/DisplayRow" unique_id=164797581]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -348,17 +352,17 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_oa1go")
 theme_override_icons/arrow = ExtResource("4_m1kxf")
 alignment = 1
 
-[node name="TextSpeedRow" type="HBoxContainer" parent="SubMenu/Panel/PanelContent/SettingsContent" unique_id=1574817772]
+[node name="TextSpeedRow" type="HBoxContainer" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent" unique_id=1574817772]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="TextSpeedLabel" type="Label" parent="SubMenu/Panel/PanelContent/SettingsContent/TextSpeedRow" unique_id=233860395]
+[node name="TextSpeedLabel" type="Label" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/TextSpeedRow" unique_id=233860395]
 custom_minimum_size = Vector2(155, 0)
 layout_mode = 2
 text = "Velocità testo   "
 vertical_alignment = 1
 
-[node name="TextSpeedSlider" type="HSlider" parent="SubMenu/Panel/PanelContent/SettingsContent/TextSpeedRow" unique_id=943812968]
+[node name="TextSpeedSlider" type="HSlider" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/TextSpeedRow" unique_id=943812968]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -366,31 +370,31 @@ min_value = 10.0
 max_value = 60.0
 value = 25.0
 
-[node name="TextSpeedValue" type="Label" parent="SubMenu/Panel/PanelContent/SettingsContent/TextSpeedRow" unique_id=955847466]
+[node name="TextSpeedValue" type="Label" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/TextSpeedRow" unique_id=955847466]
 custom_minimum_size = Vector2(55, 0)
 layout_mode = 2
 horizontal_alignment = 2
 
-[node name="Separator2" type="Control" parent="SubMenu/Panel/PanelContent/SettingsContent" unique_id=1393945650]
+[node name="Separator2" type="Control" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent" unique_id=1393945650]
 layout_mode = 2
 
-[node name="AudioLabel" type="Label" parent="SubMenu/Panel/PanelContent/SettingsContent" unique_id=1690369200]
+[node name="AudioLabel" type="Label" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent" unique_id=1690369200]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Audio"
 horizontal_alignment = 1
 
-[node name="MasterRow" type="HBoxContainer" parent="SubMenu/Panel/PanelContent/SettingsContent" unique_id=2135487671]
+[node name="MasterRow" type="HBoxContainer" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent" unique_id=2135487671]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="MasterLabel" type="Label" parent="SubMenu/Panel/PanelContent/SettingsContent/MasterRow" unique_id=1669452829]
+[node name="MasterLabel" type="Label" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/MasterRow" unique_id=1669452829]
 custom_minimum_size = Vector2(155, 0)
 layout_mode = 2
 text = "Generale         "
 vertical_alignment = 1
 
-[node name="MasterSlider" type="HSlider" parent="SubMenu/Panel/PanelContent/SettingsContent/MasterRow" unique_id=1467591378]
+[node name="MasterSlider" type="HSlider" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/MasterRow" unique_id=1467591378]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -398,22 +402,22 @@ max_value = 1.0
 step = 0.01
 value = 1.0
 
-[node name="MasterValue" type="Label" parent="SubMenu/Panel/PanelContent/SettingsContent/MasterRow" unique_id=160773480]
+[node name="MasterValue" type="Label" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/MasterRow" unique_id=160773480]
 custom_minimum_size = Vector2(55, 0)
 layout_mode = 2
 horizontal_alignment = 2
 
-[node name="MusicRow" type="HBoxContainer" parent="SubMenu/Panel/PanelContent/SettingsContent" unique_id=1904899677]
+[node name="MusicRow" type="HBoxContainer" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent" unique_id=1904899677]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="MusicLabel" type="Label" parent="SubMenu/Panel/PanelContent/SettingsContent/MusicRow" unique_id=1505084705]
+[node name="MusicLabel" type="Label" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/MusicRow" unique_id=1505084705]
 custom_minimum_size = Vector2(155, 0)
 layout_mode = 2
 text = "Musica           "
 vertical_alignment = 1
 
-[node name="MusicSlider" type="HSlider" parent="SubMenu/Panel/PanelContent/SettingsContent/MusicRow" unique_id=836981603]
+[node name="MusicSlider" type="HSlider" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/MusicRow" unique_id=836981603]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -421,71 +425,71 @@ max_value = 1.0
 step = 0.01
 value = 1.0
 
-[node name="MusicValue" type="Label" parent="SubMenu/Panel/PanelContent/SettingsContent/MusicRow" unique_id=1518427596]
+[node name="MusicValue" type="Label" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/MusicRow" unique_id=1518427596]
 custom_minimum_size = Vector2(55, 0)
 layout_mode = 2
 horizontal_alignment = 2
 
-[node name="AmbientRow" type="HBoxContainer" parent="SubMenu/Panel/PanelContent/SettingsContent" unique_id=474028345]
+[node name="AmbientRow" type="HBoxContainer" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent" unique_id=474028345]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="AmbientLabel" type="Label" parent="SubMenu/Panel/PanelContent/SettingsContent/AmbientRow" unique_id=1671240918]
+[node name="AmbientLabel" type="Label" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/AmbientRow" unique_id=1671240918]
 custom_minimum_size = Vector2(155, 0)
 layout_mode = 2
 text = "Ambiente         "
 vertical_alignment = 1
 
-[node name="AmbientSlider" type="HSlider" parent="SubMenu/Panel/PanelContent/SettingsContent/AmbientRow" unique_id=1584224124]
+[node name="AmbientSlider" type="HSlider" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/AmbientRow" unique_id=1584224124]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 max_value = 1.0
 step = 0.01
-value = 1.0
+value = 0.5
 
-[node name="AmbientValue" type="Label" parent="SubMenu/Panel/PanelContent/SettingsContent/AmbientRow" unique_id=819071651]
+[node name="AmbientValue" type="Label" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/AmbientRow" unique_id=819071651]
 custom_minimum_size = Vector2(55, 0)
 layout_mode = 2
 horizontal_alignment = 2
 
-[node name="SoundRow" type="HBoxContainer" parent="SubMenu/Panel/PanelContent/SettingsContent" unique_id=2026816546]
+[node name="SoundRow" type="HBoxContainer" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent" unique_id=2026816546]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="SoundLabel" type="Label" parent="SubMenu/Panel/PanelContent/SettingsContent/SoundRow" unique_id=1067404525]
+[node name="SoundLabel" type="Label" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/SoundRow" unique_id=1067404525]
 custom_minimum_size = Vector2(155, 0)
 layout_mode = 2
 text = "Suoni            "
 vertical_alignment = 1
 
-[node name="SoundSlider" type="HSlider" parent="SubMenu/Panel/PanelContent/SettingsContent/SoundRow" unique_id=1166822195]
+[node name="SoundSlider" type="HSlider" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/SoundRow" unique_id=1166822195]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 max_value = 1.0
 step = 0.01
-value = 1.0
+value = 0.5
 
-[node name="SoundValue" type="Label" parent="SubMenu/Panel/PanelContent/SettingsContent/SoundRow" unique_id=201130158]
+[node name="SoundValue" type="Label" parent="SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/SoundRow" unique_id=201130158]
 custom_minimum_size = Vector2(55, 0)
 layout_mode = 2
 horizontal_alignment = 2
 
-[node name="InformationContent" type="VBoxContainer" parent="SubMenu/Panel/PanelContent" unique_id=1004783181]
+[node name="InformationContent" type="VBoxContainer" parent="SubMenu/CenterContainer/Panel/PanelContent" unique_id=1004783181]
 visible = false
 custom_minimum_size = Vector2(560, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 32
 
-[node name="InformationTitle" type="Label" parent="SubMenu/Panel/PanelContent/InformationContent" unique_id=1413014997]
+[node name="InformationTitle" type="Label" parent="SubMenu/CenterContainer/Panel/PanelContent/InformationContent" unique_id=1413014997]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Crediti"
 horizontal_alignment = 1
 
-[node name="InformationText" type="Label" parent="SubMenu/Panel/PanelContent/InformationContent" unique_id=1692744428]
+[node name="InformationText" type="Label" parent="SubMenu/CenterContainer/Panel/PanelContent/InformationContent" unique_id=1692744428]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -494,7 +498,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="PanelCloseButton" type="Button" parent="SubMenu/Panel/PanelContent" unique_id=1663287476]
+[node name="PanelCloseButton" type="Button" parent="SubMenu/CenterContainer/Panel/PanelContent" unique_id=1663287476]
 custom_minimum_size = Vector2(180, 42)
 layout_mode = 2
 size_flags_horizontal = 4

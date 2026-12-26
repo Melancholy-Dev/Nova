@@ -12,7 +12,12 @@ const DIARY_TEXTS: Dictionary = {
 		"Eppure, non capisco perche' ragiono cosi'. Forse sto solo impazzendo, o sono una persona estremamente incoerente che scrive contraddicendosi rispetto al proprio modo di essere. E' tutto cosi' complicato... Quella bambina sul bus aveva ragione. Le persone, me compresa, si riempono di aspettative e si trucidano la testa di pensieri spesso e volentieri superflui. Vorrei che le cose fossero piu' semplici, e che ognuno potesse decidere di vivere come meglio crede, in base a com'e' nato e alle sue esperienze. Mi chiedo se sia per caso un'utopia..."
 	],
 	3: [
-        "Mercoledì 28 ottobre 2026.\n\n"
+		"Mercoledì 28 ottobre 2026.\n\nMi chiedo che cosa sia davvero il cambiamento, e se sia qualcosa di positivo o negativo. Una persona normale direbbe 'Dipende', perche' ci sono cose che vorresti cambiare per migliorare la tua situazione, e altre che vorresti rimanessero cosi'. Di fatto, e' vero che non esiste una risposta 'Si' o 'No', ma non credo che 'Dipende' sia quella giusta. Il mondo e' piu' complicato di cosi'. Facciamo migliaia di previsioni, che alla fine si rivelano inutili perche' la vita va per conto suo. Puoi pensare all'appuntamento perfetto, ma alla fine basta nulla per far si che vada male. Puoi farti tutti i piani del mondo, ma magari quel giorno la persona con cui ti dovevi vedere ti da buca, si mette a piovere, o semplicemente non riuscite a pensare ad argomenti di cui parlare. ",
+		"Questo e' solo un esempio scritto ripensando alla mia vecchia vita, che di fatto sarebbe stato il collegamento piu' naturale alla domanda. Vedevo il cambiamento come positivo prima di trasferirmi, ma ora mi rendo conto che non era come lo avevo immaginato. Pensavo a tutte le uscite ed esperienze che avrei potuto fare, e alla vita da vent'enne che ho sempre sognato. Ho tenuto conto del fatto che mi sarei dovuta prendere delle responsabilita' ovviamente, ma la liberta' ai tempi era qualcosa che desideravo con tutta me stessa. Volevo trovare una situazione stabile per poter crescere, sentirmi realizzata, e forse un giorno anche mettere su famiglia, dal momento che e' qualcosa che mi e' sempre mancato molto. Vedevo nella stabilita' la luce e la possibilita' di ripartire da zero, ora la vedo come la mia tomba.",
+		"Detto questo, oggi ho incontrato un ragazzo delle superiori sul bus, era un tipo un po' strano, mi chiedo se ci stesse provando con me. A parte questo, certe sue parole mi sono rimaste veramente impresse. Questo mondo e' pieno di problemi che con un po' di forza di volonta', potrebbero essere risolti facilmente. La colpa deriva tutta dal fatto che e' veramente difficile agire sulle masse, anche se esse sono composte da persone che se prese singolarmente potrebbero cambiare.",
+		"Sto anche iniziando ad analizzare il concetto di morte, qualcosa su cui fino ad ora non ho mai riflettuto davvero a fondo. Ognuna delle tre persone con cui ho parlato questi giorni ha perso qualcuno, e bene o male sapeva che prima o poi sarebbe successo. Mi chiedo cosa passasse loro per la testa e come si siano comportati fino a quando non li hanno persi davvero. Forse provavano emozioni come ansia, paura e tristezza, oppure hanno cercato di concentrarsi su altro per non pensarci. Una cosa pero' e' certa, si sono goduti ogni giorno trascorso con loro, e forse non l’avrebbero vissuto con la stessa intensita' se non avessero saputo che, prima o poi, quel giorno sarebbe arrivato.",
+		"Per tornare quindi alla domanda che mi sono posta all'inizio di queste pagine, il cambiamento puo' sembrare positivo, per poi rivelarsi negativo, ma anche il contrario. Mi chiedo a questo punto se anche la morte possa, sotto alcune circostanze, essere un cambiamento positivo oltre che negativo. Da una parte e' un avvenimento tragico, dall'altra e' qualcosa che valorizza il nostro tempo insieme a qualcuno, cambiando radicalmente la nostra visione del mondo e il modo in cui facciamo le cose. Dopotutto, e' qualcosa che deve accadere prima o poi, e non possiamo lamentarci con nessuno se non con il destino, quindi accettarla e' qualcosa che puo' solo farci crescere. Chissa', magari un giorno quel ragazzo trovera' il senso della sua vita nella musica, e diventera' un famoso musicista.",
+		"A parte tutto, mi chiedo quando sono diventata cosi' filosofica, e soprattutto mi chiedo se quello che sto scrivendo segua un filo logico. Fino a ieri scrivevo quasi solo sfoghi, ma anche questo puo' essere un modo per liberare le mie emozioni. Scrivere su questo diario mi rende almeno un po' felice, perche' posso condividere riflessioni personali senza sentirmi giudicata o dover avere una laurea per poter esprimere opinioni su un certo argomento"
 	],
 	4: [
         "Giovedì 29 ottobre 2026.\n\n"
@@ -33,58 +38,74 @@ const DIARY_TEXTS: Dictionary = {
 @export var text1: Label
 @export var text2: Label
 @onready var _state_manager: StateManager = get_tree().get_first_node_in_group("state_manager")
+@onready var _audio_manager: AudioManager = get_tree().get_first_node_in_group("audio_manager")
 
 # Variables
+@export_group("Animation")
+@export var background_color: Color
+@export var fade_duration: float
+@export var page_text_fade_duration: float
+@export var evening_background_fade_duration: float
+@export var final_diary_hold_seconds: float
 var _entries: Array = []
 var _next_entry_index := 0
 var _entries_on_spread := 0
 var _is_animating := false
 var _is_rereading := false
+var _auto_advance := false
+var _auto_advance_delay := 0.0
 var _typing_label: Label
 var _typing_character_index := 0
 var _typing_seconds_per_step := 0.02
 var _typing_time_until_next_character := 0.0
 var _background_tween: Tween
-const FADE_DURATION := 0.3
-const PAGE_TEXT_FADE_DURATION := 0.2
+var _background: StyleBoxFlat
+var _background_start_color: Color
+var _typed_characters := 0
+var _total_characters := 0
 const DIALOGUE_PAUSE_CHARACTERS := ".?!"
 const DIALOGUE_PAUSE_DURATION := 0.3
 const COMMA_PAUSE_DURATION := 0.2
 
 
 func _ready() -> void:
-	set_process_input(true)
-	visible = false
-	modulate = Color.WHITE
-	if text1 != null:
-		text1.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
-		text1.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	if text2 != null:
-		text2.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
-		text2.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	hide()
 	_clear_text()
 
 func _process(delta: float) -> void:
-	if _typing_label == null or not visible:
+	if not visible:
+		return
+	if _typing_label == null:
+		if _auto_advance and _auto_advance_delay > 0.0:
+			_auto_advance_delay -= delta
+			if _auto_advance_delay <= 0.0:
+				_advance_diary()
 		return
 	_typing_time_until_next_character -= delta
+	var previous_index := _typing_character_index
 	while _typing_label != null and _typing_character_index < _typing_label.text.length() and _typing_time_until_next_character <= 0.0:
 		var character := _typing_label.text.substr(_typing_character_index, 1)
 		_typing_character_index += 1
+		if _auto_advance:
+			_typed_characters += 1
 		_typing_label.visible_characters = _typing_character_index
 		_typing_time_until_next_character += _typing_seconds_per_step
 		if DIALOGUE_PAUSE_CHARACTERS.contains(character):
 			_typing_time_until_next_character += DIALOGUE_PAUSE_DURATION
 		elif character == ",":
 			_typing_time_until_next_character += COMMA_PAUSE_DURATION
+	if _auto_advance and _background != null and _total_characters > 0 and _typing_character_index != previous_index:
+		_background.bg_color = _background_start_color.lerp(background_color, float(_typed_characters) / _total_characters)
 	if _typing_label != null and _typing_character_index >= _typing_label.text.length():
 		_typing_label = null
+		if _auto_advance:
+			_auto_advance_delay = maxf(final_diary_hold_seconds, 0.001)
 
 func _input(event: InputEvent) -> void:
 	if not visible or not event.is_action_pressed("interact") or event.is_echo():
 		return
 	get_viewport().set_input_as_handled()
-	if _is_animating:
+	if _is_animating or _auto_advance:
 		return
 	if _typing_label != null:
 		_finish_typing()
@@ -94,12 +115,20 @@ func _input(event: InputEvent) -> void:
 func open_diary() -> void:
 	if _state_manager == null or not _state_manager.can_open_diary() or visible or _is_animating:
 		return
+	if _audio_manager != null:
+		_audio_manager.play_diary_music()
 	var current_day := clampi(_state_manager.current_day, 1, 7)
 	var day_entries: Array = DIARY_TEXTS.get(current_day, [])
 	_entries = day_entries.duplicate()
-	_is_rereading = _state_manager.has_read_diary or _state_manager.is_final_day()
+	_auto_advance = _state_manager.is_final_day() and not _state_manager.is_evening
+	_is_rereading = not _auto_advance and (_state_manager.has_read_diary or _state_manager.is_final_day())
 	_next_entry_index = 0
 	_entries_on_spread = 0
+	_typed_characters = 0
+	_total_characters = 0
+	if _auto_advance:
+		for entry in _entries:
+			_total_characters += str(entry).length()
 	text1.text = ""
 	text2.text = ""
 	_set_page_text_opacity(1.0)
@@ -109,14 +138,18 @@ func open_diary() -> void:
 	_is_animating = true
 	modulate = Color(1.0, 1.0, 1.0, 0.0)
 	show()
-	_play_diary_turn()
+	_play_diary_page_turn()
 	await _fade_to(1.0)
 	_is_animating = false
 	if _state_manager.is_final_day():
-		var background := get_theme_stylebox("panel").duplicate() as StyleBoxFlat
-		add_theme_stylebox_override("panel", background)
-		_background_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		_background_tween.tween_property(background, "bg_color", Color("#24083c"), 2.0)
+		_background = get_theme_stylebox("panel").duplicate() as StyleBoxFlat
+		_background_start_color = _background.bg_color
+		add_theme_stylebox_override("panel", _background)
+		if not _auto_advance:
+			_background_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			_background_tween.tween_property(_background, "bg_color", background_color, evening_background_fade_duration)
+	if _auto_advance:
+		_advance_diary()
 
 func close_diary() -> void:
 	if not visible or _is_animating:
@@ -130,13 +163,22 @@ func close_diary() -> void:
 		else:
 			await _fade_to(0.0)
 	else:
+		if _audio_manager != null:
+			_audio_manager.play_scene_music(AudioManager.HOME_SCENE)
 		await _fade_to(0.0)
+	reset_diary()
+
+func reset_diary() -> void:
 	hide()
+	_auto_advance = false
+	_auto_advance_delay = 0.0
 	modulate = Color.WHITE
 	if _background_tween != null:
 		_background_tween.kill()
 		_background_tween = null
+	if _background != null:
 		remove_theme_stylebox_override("panel")
+		_background = null
 	_clear_text()
 	_entries.clear()
 	_set_player_enabled(true)
@@ -166,16 +208,18 @@ func _advance_diary() -> void:
 
 func _turn_to_blank_spread() -> void:
 	_is_animating = true
-	_play_diary_turn()
+	_play_diary_page_turn()
 	await _fade_page_text_to(0.0)
 	text1.text = ""
 	text2.text = ""
 	_entries_on_spread = 0
 	_is_animating = false
+	if _auto_advance:
+		_advance_diary()
 
 func _turn_read_spread() -> void:
 	_is_animating = true
-	_play_diary_turn()
+	_play_diary_page_turn()
 	await _fade_page_text_to(0.0)
 	_show_read_spread()
 	_set_page_text_opacity(0.0)
@@ -210,10 +254,10 @@ func _finish_typing() -> void:
 	_typing_label.visible_characters = -1
 	_typing_label = null
 
-func _play_diary_turn() -> void:
+func _play_diary_page_turn() -> void:
 	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
 	if audio_manager != null:
-		audio_manager.play_diary_turn()
+		audio_manager.play_diary_page_turn()
 
 func _play_diary_scribble() -> void:
 	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
@@ -222,14 +266,14 @@ func _play_diary_scribble() -> void:
 
 func _fade_to(alpha: float) -> void:
 	var tween := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tween.tween_property(self, "modulate", Color(1.0, 1.0, 1.0, alpha), FADE_DURATION)
+	tween.tween_property(self, "modulate", Color(1.0, 1.0, 1.0, alpha), fade_duration)
 	await tween.finished
 
 func _fade_page_text_to(alpha: float) -> void:
 	var target_color := Color(1.0, 1.0, 1.0, alpha)
 	var tween := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tween.tween_property(text1, "modulate", target_color, PAGE_TEXT_FADE_DURATION)
-	tween.tween_property(text2, "modulate", target_color, PAGE_TEXT_FADE_DURATION)
+	tween.tween_property(text1, "modulate", target_color, page_text_fade_duration)
+	tween.tween_property(text2, "modulate", target_color, page_text_fade_duration)
 	await tween.finished
 
 func _set_page_text_opacity(alpha: float) -> void:

@@ -38,6 +38,7 @@ func play_ending(diary: Control) -> void:
 	diary.hide()
 	ending_screen.show()
 	ending_video.loop = false
+	ending_video.bus = AudioManager.MUSIC_BUS
 	if ending_video.stream != null:
 		var texture := ending_video.get_video_texture()
 		if texture != null and texture.get_width() > 0 and texture.get_height() > 0:
@@ -63,20 +64,28 @@ func _transition_to_main_menu(advance_day: bool) -> void:
 	_scene_transition_pending = true
 	if advance_day:
 		state_manager.advance_day()
+	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
+	if audio_manager != null:
+		audio_manager.fade_out_music(audio_manager.menu_track())
+		audio_manager.stop_ambience()
+	_prepare_bus_stop_exit()
 	animation_manager.fade_in_start()
 	await animation_manager.fade_in_finished
+	await get_tree().create_timer(AudioManager.TRANSITION_SILENCE_SECONDS).timeout
 	if ending_screen.visible:
 		ending_screen.hide()
 		ending_video.stop()
+	var diary := get_tree().get_first_node_in_group("diary_panel")
+	if diary != null and diary.visible:
+		diary.reset_diary()
 	for child in world.get_children():
 		world.remove_child(child)
 		child.queue_free()
-	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
-	if audio_manager != null:
-		audio_manager.stop_ambience()
 	main_menu.refresh_for_day(state_manager.current_day, state_manager.game_completed)
 	main_menu.visible = true
-	main_menu.start_button.grab_focus()
+	main_menu.focus_start_silently()
+	if audio_manager != null:
+		audio_manager.play_menu_music()
 	animation_manager.fade_out_start()
 	await animation_manager.fade_out_finished
 	_scene_transition_pending = false
@@ -90,8 +99,18 @@ func change_scene(scene_path: String) -> void:
 		return
 
 	_scene_transition_pending = true
+	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
+	var keep_music := scene_path == AudioManager.BUS_SCENE and world.get_child_count() > 0 and world.get_child(0) is BusStop
+	if audio_manager != null:
+		if not keep_music:
+			var track := AudioManager.music_track(scene_path, SaveManager.get_current_day())
+			audio_manager.fade_out_music(track)
+		audio_manager.stop_ambience()
+	_prepare_bus_stop_exit()
 	animation_manager.fade_in_start()
 	await animation_manager.fade_in_finished
+	if not keep_music:
+		await get_tree().create_timer(AudioManager.TRANSITION_SILENCE_SECONDS).timeout
 	main_menu.visible = false
 	for child in world.get_children():
 		world.remove_child(child)
@@ -101,12 +120,19 @@ func change_scene(scene_path: String) -> void:
 	if state_manager != null and state_manager.is_final_day():
 		_clear_weather(scene)
 	world.add_child(scene)
-	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
 	if audio_manager != null:
+		if not keep_music:
+			audio_manager.play_scene_music(scene_path)
 		audio_manager.play_scene_ambience(scene_path)
 	animation_manager.fade_out_start()
 	await animation_manager.fade_out_finished
 	_scene_transition_pending = false
+
+func _prepare_bus_stop_exit() -> void:
+	if world.get_child_count() > 0:
+		var bus_stop := world.get_child(0) as BusStop
+		if bus_stop != null:
+			bus_stop.prepare_exit()
 
 func _clear_weather(scene: Node) -> void:
 	var environment := scene.get_node_or_null("Environment")

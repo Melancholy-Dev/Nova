@@ -14,7 +14,6 @@ signal settings_closed
 @export var settings_content: Control
 @export var information_content: Control
 @export var panel_close_button: Button
-@export var submenu_panel: PanelContainer
 @export var display_option: OptionButton
 @export var text_speed_slider: HSlider
 @export var text_speed_value: Label
@@ -33,6 +32,7 @@ var _panel_return_button: Button
 
 # Variables
 var _main_menu_focus_modes: Dictionary = {}
+var _silent_focus := false
 var settings_only_mode := false
 var _normal_textures: Array[Texture2D] = []
 var game_version: String = ProjectSettings.get_setting(
@@ -100,7 +100,7 @@ func _ready() -> void:
 	if settings_only_mode:
 		_hide_main_menu_content()
 	elif is_visible_in_tree():
-		start_button.grab_focus()
+		focus_start_silently()
 	_connect_ui_audio(self)
 	var state_manager := get_tree().get_first_node_in_group("state_manager")
 	if state_manager != null:
@@ -136,9 +136,16 @@ func _connect_ui_audio(node: Node) -> void:
 		_connect_ui_audio(child)
 
 func _play_ui_select() -> void:
+	if _silent_focus:
+		return
 	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
 	if audio_manager != null:
 		audio_manager.play_ui_select()
+
+func focus_start_silently() -> void:
+	_silent_focus = true
+	start_button.grab_focus()
+	_silent_focus = false
 
 func _play_ui_click() -> void:
 	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
@@ -155,7 +162,6 @@ func _on_settings_pressed() -> void:
 	settings_content.show()
 	information_content.hide()
 	settings_menu.show()
-	await _center_submenu_panel()
 	panel_close_button.grab_focus()
 
 func open_settings_only() -> void:
@@ -216,14 +222,7 @@ func _show_information(title: String, body: String, return_button: Button) -> vo
 	settings_content.hide()
 	information_content.show()
 	settings_menu.show()
-	await _center_submenu_panel()
 	panel_close_button.grab_focus()
-
-func _center_submenu_panel() -> void:
-	await get_tree().process_frame
-	var panel_size := submenu_panel.get_combined_minimum_size()
-	submenu_panel.size = panel_size
-	submenu_panel.position = (get_viewport_rect().size - panel_size) / 2.0
 
 func _set_main_menu_buttons_focusable(focusable: bool) -> void:
 	for button in [start_button, settings_button, credits_button, tutorial_button, quit_button]:
@@ -259,18 +258,16 @@ func _refresh_volume_control(slider: HSlider, value_label: Label, bus_name: Stri
 		push_warning("Audio bus not found: %s" % bus_name)
 		return
 	var setting_key := "volume_" + bus_name.to_lower().replace(" ", "_")
-	var volume := db_to_linear(AudioServer.get_bus_volume_db(bus_index))
+	var volume := AudioManager.DEFAULT_MASTER_VOLUME if bus_name == "Master" else AudioManager.DEFAULT_VOLUME
 	var saved_volume: Variant = SaveManager.get_setting(setting_key, volume)
 	if typeof(saved_volume) == TYPE_INT or typeof(saved_volume) == TYPE_FLOAT:
 		volume = float(saved_volume)
 	slider.set_value_no_signal(clampf(volume, slider.min_value, slider.max_value))
 	_update_volume_label(slider.value, value_label)
-	AudioServer.set_bus_volume_db(bus_index, linear_to_db(maxf(slider.value, 0.0001)))
+	AudioManager.set_bus_volume(bus_name, slider.value)
 
 func _on_volume_changed(value: float, bus_name: String, value_label: Label) -> void:
-	var bus_index := AudioServer.get_bus_index(bus_name)
-	if bus_index >= 0:
-		AudioServer.set_bus_volume_db(bus_index, linear_to_db(maxf(value, 0.0001)))
+	AudioManager.set_bus_volume(bus_name, value)
 	_update_volume_label(value, value_label)
 	SaveManager.set_setting("volume_" + bus_name.to_lower().replace(" ", "_"), value)
 
@@ -284,6 +281,13 @@ func _on_quit_pressed() -> void:
 			return
 		for button in [start_button, settings_button, credits_button, tutorial_button, quit_button]:
 			button.disabled = true
+		var audio_manager := get_tree().get_first_node_in_group("audio_manager")
+		if audio_manager != null:
+			audio_manager.fade_out_music("", AudioManager.EXIT_FADE_SECONDS)
+			audio_manager.stop_ambience()
 		animation_manager.fade_in_start()
+		var exit_fade := get_tree().create_timer(AudioManager.EXIT_FADE_SECONDS)
 		await animation_manager.fade_in_finished
+		if exit_fade.time_left > 0.0:
+			await exit_fade.timeout
 	get_tree().quit()
