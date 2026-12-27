@@ -29,6 +29,7 @@ const FOOTSTEPS := [
 	preload("res://assets/audio/sounds/footsteps/footsteps_2.wav"),
 	preload("res://assets/audio/sounds/footsteps/footsteps_3.wav"),
 ]
+const FOOTSTEP_VOLUME_DB := -1.5
 
 # Variables
 var sound_player: AudioStreamPlayer
@@ -44,7 +45,7 @@ const CLOSING_SOUND_LEAD := 1.0
 const MUSIC_BUS := "Music"
 const AMBIENT_BUS := "Ambient"
 const SOUND_BUS := "Sound Effects"
-const DEFAULT_BUS_VOLUMES := {"Master": 0.8, MUSIC_BUS: 0.4, AMBIENT_BUS: 1.0, SOUND_BUS: 0.8}
+const DEFAULT_BUS_VOLUMES := {"Master": 0.8, MUSIC_BUS: 0.5, AMBIENT_BUS: 1.0, SOUND_BUS: 0.75}
 const MUSIC_GAIN_DB := -3.0
 const AMBIENT_GAIN_DB := 0.0
 const SOUND_GAIN_DB := 0.0
@@ -102,10 +103,11 @@ func _ensure_audio_bus(bus_name: String) -> void:
 	AudioServer.set_bus_name(bus_index, bus_name)
 	AudioServer.set_bus_send(bus_index, "Master")
 
-func play_sound(stream: AudioStream) -> void:
+func play_sound(stream: AudioStream, volume_db := 0.0) -> void:
 	if sound_player == null:
 		return
 	sound_player.stop()
+	sound_player.volume_db = volume_db
 	sound_player.stream = stream
 	sound_player.play()
 
@@ -161,7 +163,7 @@ func _play_ui_sound(stream: AudioStream) -> void:
 	_ui_sound_player.play()
 
 func play_footstep() -> void:
-	play_sound(FOOTSTEPS[_footstep_index])
+	play_sound(FOOTSTEPS[_footstep_index], FOOTSTEP_VOLUME_DB)
 	_footstep_index = (_footstep_index + 1) % FOOTSTEPS.size()
 
 func play_diary_page_turn() -> void:
