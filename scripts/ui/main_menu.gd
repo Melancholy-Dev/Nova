@@ -258,7 +258,7 @@ func _refresh_volume_control(slider: HSlider, value_label: Label, bus_name: Stri
 		push_warning("Audio bus not found: %s" % bus_name)
 		return
 	var setting_key := "volume_" + bus_name.to_lower().replace(" ", "_")
-	var volume := AudioManager.DEFAULT_MASTER_VOLUME if bus_name == "Master" else AudioManager.DEFAULT_VOLUME
+	var volume := float(AudioManager.DEFAULT_BUS_VOLUMES[bus_name])
 	var saved_volume: Variant = SaveManager.get_setting(setting_key, volume)
 	if typeof(saved_volume) == TYPE_INT or typeof(saved_volume) == TYPE_FLOAT:
 		volume = float(saved_volume)

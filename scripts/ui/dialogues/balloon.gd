@@ -1,6 +1,7 @@
 extends CanvasLayer
 ## A basic dialogue balloon for use with Dialogue Manager.
 
+## Ordered by duration (shortest to longest)
 const DIALOGUE_SOUNDS := [
 	preload("res://assets/audio/sounds/dialogues/dialogue_scribble_1.wav"),
 	preload("res://assets/audio/sounds/dialogues/dialogue_scribble_2.wav"),
@@ -149,7 +150,7 @@ func start(with_dialogue_resource: DialogueResource = null, cue: String = "", ex
 
 ## Apply any changes to the balloon given a new [DialogueLine].
 func apply_dialogue_line() -> void:
-	_play_random_dialogue_sound()
+	audio_stream_player.stop()
 	mutation_cooldown.stop()
 
 	progress.hide()
@@ -162,6 +163,9 @@ func apply_dialogue_line() -> void:
 
 	dialogue_label.hide()
 	dialogue_label.dialogue_line = dialogue_line
+	if not dialogue_line.has_tag("voice") and not dialogue_label.get_parsed_text().strip_edges().is_empty():
+		audio_stream_player.stream = _choose_scribble(dialogue_label.get_parsed_text().strip_edges().length())
+		audio_stream_player.play()
 
 	responses_menu.hide()
 	responses_menu.responses = dialogue_line.responses
@@ -202,11 +206,25 @@ func next(next_id: String) -> void:
 	dialogue_line = await dialogue_resource.get_next_dialogue_line(next_id, temporary_game_states)
 
 
-func _play_random_dialogue_sound() -> void:
-	audio_stream_player.stop()
-	if not dialogue_line.text.is_empty():
-		audio_stream_player.stream = DIALOGUE_SOUNDS.pick_random()
-		audio_stream_player.play()
+static func _choose_scribble(text_length: int) -> AudioStream:
+	var target := clampf(text_length / 100.0, 0.0, 1.0)
+	var shortest: float = DIALOGUE_SOUNDS[0].get_length()
+	var longest: float = DIALOGUE_SOUNDS[-1].get_length()
+	var weights: Array[float] = []
+	var total := 0.0
+	for sound: AudioStream in DIALOGUE_SOUNDS:
+		var duration := inverse_lerp(shortest, longest, sound.get_length())
+		# Treat similar durations alike and keep every recording possible.
+		var distance := maxf(0.0, absf(duration - target) - 0.12)
+		var weight := 0.03 + pow(1.0 - distance, 6)
+		weights.append(weight)
+		total += weight
+	var roll := randf() * total
+	for i in weights.size():
+		roll -= weights[i]
+		if roll <= 0.0:
+			return DIALOGUE_SOUNDS[i]
+	return DIALOGUE_SOUNDS[-1]
 
 
 #region Signals

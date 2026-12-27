@@ -183,7 +183,7 @@ city_ambience = NodePath("CityAmbience")
 bus_arrival_sound = NodePath("BusArrivalSound")
 
 [node name="CityAmbience" type="AudioStreamPlayer" parent="." unique_id=1103791338]
-volume_db = -25.0
+volume_db = -17.0
 
 [node name="BusArrivalSound" type="AudioStreamPlayer" parent="." unique_id=413303527]
 stream = ExtResource("11_g7k2p")
