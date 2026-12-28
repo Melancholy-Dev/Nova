@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c6t5p6cqnl1ny" path="res://scripts/ui/main_menu.gd" id="1_v8h3n"]
 [ext_resource type="Theme" uid="uid://djdo5fdcqeh51" path="res://resources/themes/nova_theme.tres" id="2_q7m5c"]
 [ext_resource type="Texture2D" uid="uid://cqae37iqx17hw" path="res://assets/characters/player/player.png" id="3_1g8jr"]
+[ext_resource type="Texture2D" uid="uid://ckhnc66a47o3m" path="res://assets/ui/title_1.png" id="3_otr3d"]
 [ext_resource type="Texture2D" uid="uid://6uc78jotqi17" path="res://assets/characters/main_characters/character_1.png" id="4_btxxm"]
 [ext_resource type="Texture2D" uid="uid://dxud1yle7ehu4" path="res://assets/ui/arrow.png" id="4_m1kxf"]
 [ext_resource type="Texture2D" uid="uid://dxuss1xwgnun5" path="res://assets/characters/player/player_2.png" id="4_x2yvf"]
@@ -154,6 +155,7 @@ ambient_value = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsCon
 game_version_label = NodePath("Content/GameVersion")
 
 [node name="Background" type="ColorRect" parent="." unique_id=6784070 groups=["background"]]
+z_index = -1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -175,17 +177,28 @@ theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 32
 
-[node name="Title" type="Label" parent="Content" unique_id=365528176]
+[node name="Title" type="TextureRect" parent="Content" unique_id=1464454738]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-theme_override_font_sizes/font_size = 42
-text = "NOVA"
-horizontal_alignment = 1
+offset_transform_enabled = true
+offset_transform_position = Vector2(-74.63, -31.26)
+offset_transform_scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_otr3d")
+
+[node name="Shadow" type="TextureRect" parent="Content/Title" unique_id=543628728]
+modulate = Color(0.14117648, 0.03137255, 0.23529412, 1)
+z_index = -1
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 647.0
+offset_bottom = 283.0
+texture = ExtResource("3_otr3d")
 
 [node name="GameVersion" type="Label" parent="Content" unique_id=1499628999]
 layout_mode = 2
-size_flags_horizontal = 0
+size_flags_horizontal = 8
 size_flags_vertical = 8
 theme_override_font_sizes/font_size = 42
 text = "vx.x.x - Melancholy"
@@ -224,9 +237,9 @@ text = "Esci"
 [node name="Characters" type="HBoxContainer" parent="Content" unique_id=1864413121]
 layout_mode = 2
 size_flags_horizontal = 0
-size_flags_vertical = 4
+size_flags_vertical = 0
 offset_transform_enabled = true
-offset_transform_position = Vector2(230, 0)
+offset_transform_position = Vector2(150, 265)
 theme_override_constants/separation = 64
 
 [node name="Player" type="TextureRect" parent="Content/Characters" unique_id=633899838]
@@ -242,13 +255,11 @@ theme_override_constants/v_separation = 64
 columns = 3
 
 [node name="Character1" type="TextureRect" parent="Content/Characters/NPCs" unique_id=909915823]
-visible = false
 layout_mode = 2
 offset_transform_enabled = true
 texture = ExtResource("4_btxxm")
 
 [node name="Character2" type="TextureRect" parent="Content/Characters/NPCs" unique_id=532975083]
-visible = false
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, 40)
@@ -256,22 +267,18 @@ offset_transform_scale = Vector2(0.75, 0.75)
 texture = ExtResource("5_wb0q5")
 
 [node name="Character3" type="TextureRect" parent="Content/Characters/NPCs" unique_id=931248230]
-visible = false
 layout_mode = 2
 texture = ExtResource("6_q85j6")
 
 [node name="Character4" type="TextureRect" parent="Content/Characters/NPCs" unique_id=1794499077]
-visible = false
 layout_mode = 2
 texture = ExtResource("7_8g5eo")
 
 [node name="Character5" type="TextureRect" parent="Content/Characters/NPCs" unique_id=298713227]
-visible = false
 layout_mode = 2
 texture = ExtResource("8_7suek")
 
 [node name="Character6" type="TextureRect" parent="Content/Characters/NPCs" unique_id=1709761666]
-visible = false
 layout_mode = 2
 texture = ExtResource("9_7suek")
 

@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://bcdtd73jige12" path="res://scripts/managers/audio_manager.gd" id="3_p57ef"]
 [ext_resource type="PackedScene" uid="uid://be0fv10we6l3k" path="res://scenes/ui/pause_menu.tscn" id="5_n2w8v"]
 [ext_resource type="PackedScene" uid="uid://cumiavtiim41h" path="res://scenes/ui/diary.tscn" id="7_gee14"]
-[ext_resource type="VideoStream" uid="uid://k3sln76bs52l" path="res://assets/ui/video.ogv" id="8_0tnpc"]
+[ext_resource type="VideoStream" uid="uid://bqdjpr1ki5rys" path="res://assets/ui/trailer.ogv" id="8_0tnpc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lbhrr"]
 shader = ExtResource("3_lnu2h")

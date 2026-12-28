@@ -208,9 +208,9 @@ func _on_credits_pressed() -> void:
 func _on_tutorial_pressed() -> void:
 	_show_information(
 		"Tutorial",
-		"Movimento: WASD / Frecce\n
-		Interazione / Avanzare nei dialoghi: E, Z, Spazio, Invio, tasto sinistro del mouse\n
-		Pausa: Esc",
+		"Movimento:\nWASD / Frecce\n
+		Interazione:\nE, Z, Spazio, Invio, Click sinistro\n
+		Pausa:\nEsc",
 		tutorial_button
 	)
 
