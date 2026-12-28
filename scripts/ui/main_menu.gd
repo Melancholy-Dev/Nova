@@ -64,7 +64,7 @@ const HAPPY_TEXTURES := [
 func _ready() -> void:
 	for character in _characters:
 		_normal_textures.append(character.texture)
-	game_version_label.text = "v" + game_version + " - Melancholy"
+	game_version_label.text = "v" + game_version + " -\nMelancholy"
 	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
 	if audio_manager != null:
 		audio_manager.ensure_audio_buses()
