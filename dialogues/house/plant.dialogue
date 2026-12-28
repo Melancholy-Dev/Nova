@@ -1,6 +1,11 @@
 ~ start
-Una pianta d'appartamento.
-L'ho messa davanti al mio letto, essendo praticamente l'unica decorazione di questa casa.
-Pensavo che in questo modo, quando mi sarei svegliata, non mi sarei sentita completamente giù.
-La cosa non sembra tuttavia funzionare bene. Probabilmente di questo passo morirà.
+if state_manager.is_final_day() and not state_manager.is_evening:
+	Oggi ho tutto il tempo necessario, appena finisco di fare quello che sto facendo dovrei dargli da bere.
+elif state_manager.current_day >= 4:
+	Si sta seccando...
+else:
+	Una pianta d'appartamento.
+	L'ho messa davanti al mio letto, essendo praticamente l'unica decorazione di questa casa.
+	Pensavo che in questo modo, quando mi sarei svegliata, non mi sarei sentita completamente giù.
+	La cosa non sembra tuttavia funzionare bene. Probabilmente di questo passo morirà.
 => END

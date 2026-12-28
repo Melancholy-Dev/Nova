@@ -1,6 +1,10 @@
 ~ start
-Devo ancora finire di sistemare la mia roba...
-Credevo che trasferendomi, le cose sarebbero migliorate.
-Pensavo alla mia indipendenza, credevo che finalmente avrei avuto la libertà di fare ciò che davvero volevo.
-Prima o poi devo farlo... Se solo non tornassi così stanca la sera non sarebbe nemmeno un problema.
+if state_manager.is_final_day() and not state_manager.is_evening
+	Oggi ho un po' di tempo, potrei pensare di sistemare qualcosa.
+	Il cambiamento si costruisce un passo per volta, non dovrei farmi scoraggiare dall'enorme mole di cose che ho in giro.
+else:
+	Devo ancora finire di sistemare la mia roba...
+	Credevo che trasferendomi, le cose sarebbero migliorate.
+	Pensavo alla mia indipendenza, credevo che finalmente avrei avuto la libertà di fare ciò che davvero volevo.
+	Prima o poi devo farlo... Se solo non tornassi così stanca la sera non sarebbe nemmeno un problema.
 => END

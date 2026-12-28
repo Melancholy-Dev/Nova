@@ -1,6 +1,14 @@
 ~ start
 if state_manager.is_final_day() and not state_manager.is_evening:
 	Ha smesso di piovere.
+elif state_manager.is_evening:
+	È sera...
+	Fuori ormai è buio, ma riesco ancora a vedere la pioggia.
+elif state_manager.current_day > 3:
+	La pioggia sembra non voler cessare...
+elif state_manager.current_day > 1:
+	È la finestra del mio appartamento.
+	Anche oggi c'è una fantastica giornata di sole.
 else:
 	È la finestra del mio appartamento.
 	Fuori c'è una fantastica giornata di sole.

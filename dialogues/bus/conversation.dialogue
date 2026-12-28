@@ -12,7 +12,7 @@ elif state_manager.current_day == 5:
 elif state_manager.current_day == 6:
 	=> day6
 else:
-	Se vedi questo dialogo, o stai vedendo i file di gioco, o hai trovato un bug (se è questo il caso, fallo sapere a Mela per favore)
+	Se vedi questo dialogo, o stai visualizzando o modificando i file di gioco, o hai trovato un bug (se è questo il caso, fallo sapere a Mela per favore)
 	=> END
 
 ~ day1
@@ -580,7 +580,7 @@ Mi siedo?
 	Ragazzo sognatore: Pensare che la perdita sia solo nel concetto di morte è veramente riduttivo.
 	Ragazzo sognatore: La morte non è altro che uno step necessario, a cui tutti, prima o dopo, dobbiamo arrivare.
 	Ragazzo sognatore: Ma il concetto di perdita è più vasto di così.
-	Ragazzo sognatore: Mettiamo che un giorno, sul treno, tu perda la console portatile che ti avevano appena regalato, o i tuo paio di occhiali costosi.
+	Ragazzo sognatore: Mettiamo che un giorno, sul treno, tu perda la console portatile che ti avevano appena regalato, o il tuo paio di occhiali costosi.
 	Ragazzo sognatore: Ok, un altro esempio terribile... Non volevo confrontare le persone ad oggetti.
 	Ragazzo sognatore: Però si, più o meno dovresti vederla in questo modo. Il fatto che tu non possegga più qualcosa, perchè sia da qualche parte nel mondo al di fuori della tua portata, non vuol dire che essa sia evaportata.
 	Ragazzo sognatore: Perdere qualcuno vuol dire solo che non è più lì con noi, non che non ci sia più veramente.

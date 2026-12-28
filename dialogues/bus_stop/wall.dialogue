@@ -1,4 +1,7 @@
 ~ start
 Un muro.
-Molto più interessante della mia vita attuale.
+if state_manager.current_day < 6:
+	Molto più interessante della mia vita attuale.
+else:
+	Non c'è nulla da vedere qui.
 => END

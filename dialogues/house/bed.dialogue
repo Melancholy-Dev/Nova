@@ -1,5 +1,6 @@
 ~ start
 if state_manager.is_final_day() and not state_manager.is_evening:
+	Mi sono appena svegliata. Mi sento finalmente riposata, e ho tutte le energie che mi mancavano.
 	Oggi è domenica, non devo uscire. Posso finalmente prendermi un po' di tempo per me.
 	=> END
 elif state_manager.is_evening:

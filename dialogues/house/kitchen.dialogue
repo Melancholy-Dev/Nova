@@ -1,4 +1,7 @@
 ~ start
 È il mobile della cucina.
 È una delle poche cose che sono riuscita a montare. È comunque un po' spoglio, la maggior parte delle mie cose è negli scatoloni.
+if state_manager.is_final_day() and not state_manager.is_evening:
+	Magari, oggi che ho un po' più di tempo, potrei iniziare a sistemare qualcosa.
+	Il cambiamento si costruisce un passo per volta, non dovrei farmi scoraggiare dall'enorme mole di cose che ho in giro.
 => END

@@ -1,4 +1,6 @@
 ~ start
 È una semplice sedia.
 Purtroppo non ho di meglio.
+if state_manager.is_final_day() and not state_manager.is_evening:
+	Tuttavia, dopo che avrò sistemato tutto, potrei aggiungere dei cuscini per renderla più comoda.
 => END
