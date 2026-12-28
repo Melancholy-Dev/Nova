@@ -42,6 +42,6 @@ if state_manager.can_leave_home():
 		do leave()
 	- Non ancora
 		=> END
-	else:
-		In ogni caso, mi sono appena svegliata, non posso andare in queste condizioni. Devo prima fare colazione e cambiarmi.
-		=> END
+else:
+	In ogni caso, mi sono appena svegliata, non posso andare in queste condizioni. Devo prima fare colazione e cambiarmi.
+	=> END
