@@ -4,6 +4,8 @@ if state_manager.is_final_day() and not state_manager.is_evening:
 elif state_manager.is_evening:
 	È sera...
 	Fuori ormai è buio, ma riesco ancora a vedere la pioggia.
+	if state_manager.current_day == 6:
+		Domani smettererà di piovere, eh?
 elif state_manager.current_day > 3:
 	La pioggia sembra non voler cessare...
 elif state_manager.current_day > 1:
