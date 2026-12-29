@@ -100,6 +100,7 @@ scale_max = 1.35
 collision_mode = 2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mbx0w"]
+transparency = 1
 shading_mode = 0
 albedo_color = Color(0.8156863, 0.85882354, 0.85490197, 1)
 
@@ -287,7 +288,7 @@ amount = 450
 sub_emitter = NodePath("../RainSplash1")
 lifetime = 1.5
 randomness = 0.5
-fixed_fps = 120
+fixed_fps = 30
 collision_base_size = 0.12
 visibility_aabb = AABB(-34, -50, -14, 69, 53, 22)
 trail_enabled = true
@@ -301,7 +302,7 @@ amount = 450
 sub_emitter = NodePath("../RainSplash2")
 lifetime = 1.5
 randomness = 0.5
-fixed_fps = 120
+fixed_fps = 30
 collision_base_size = 0.12
 visibility_aabb = AABB(-34, -50, -14, 69, 53, 22)
 trail_enabled = true
@@ -315,7 +316,7 @@ amount = 450
 sub_emitter = NodePath("../RainSplash3")
 lifetime = 1.5
 randomness = 0.5
-fixed_fps = 120
+fixed_fps = 30
 collision_base_size = 0.12
 visibility_aabb = AABB(-40, -50, -20, 70, 53, 40)
 trail_enabled = true
@@ -326,7 +327,7 @@ draw_pass_1 = SubResource("RibbonTrailMesh_p8t1o")
 [node name="RainSplash3" type="GPUParticles3D" parent="Environment/Rain" unique_id=37658598]
 amount = 2048
 lifetime = 0.25
-fixed_fps = 120
+fixed_fps = 60
 visibility_aabb = AABB(-85, -4, -20, 120, 12, 40)
 process_material = SubResource("ParticleProcessMaterial_hmxqm")
 draw_pass_1 = SubResource("SphereMesh_qsuei")
@@ -334,7 +335,7 @@ draw_pass_1 = SubResource("SphereMesh_qsuei")
 [node name="RainSplash1" type="GPUParticles3D" parent="Environment/Rain" unique_id=1155002298]
 amount = 2048
 lifetime = 0.25
-fixed_fps = 120
+fixed_fps = 60
 visibility_aabb = AABB(-85, -4, -20, 120, 12, 40)
 process_material = SubResource("ParticleProcessMaterial_hmxqm")
 draw_pass_1 = SubResource("SphereMesh_qsuei")
@@ -342,7 +343,7 @@ draw_pass_1 = SubResource("SphereMesh_qsuei")
 [node name="RainSplash2" type="GPUParticles3D" parent="Environment/Rain" unique_id=1229482245]
 amount = 2048
 lifetime = 0.25
-fixed_fps = 120
+fixed_fps = 60
 visibility_aabb = AABB(-85, -4, -20, 120, 12, 40)
 process_material = SubResource("ParticleProcessMaterial_hmxqm")
 draw_pass_1 = SubResource("SphereMesh_qsuei")

@@ -84,6 +84,7 @@ func _ready() -> void:
 	_diary_sound_player.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(_diary_sound_player)
 	play_menu_music()
+	play_menu_ambience()
 
 func ensure_audio_buses() -> void:
 	_ensure_audio_bus(MUSIC_BUS)
@@ -199,6 +200,10 @@ func menu_track() -> String:
 func play_menu_music() -> void:
 	_play_music(menu_track())
 
+func play_menu_ambience() -> void:
+	var rain: AudioStream = null if SaveManager.get_game_completed() else RAIN_OUTSIDE
+	_set_layer(&"rain", rain, AMBIENT_BUS, AMBIENCE_VOLUME_DB)
+
 func fade_out_music(next_track := "", duration := FADE_SECONDS) -> void:
 	var current: Dictionary = _layers.get(&"music", {})
 	_resume_track = ""
@@ -228,11 +233,10 @@ func _play_music(track: String) -> void:
 
 func play_scene_ambience(scene_path: String) -> void:
 	var rain: AudioStream = null
-	if SaveManager.get_current_day() != SaveManager.LAST_DAY:
-		if scene_path in [HOME_SCENE, BUS_SCENE]:
-			rain = RAIN_INSIDE
-		elif scene_path == BUS_STOP_SCENE:
-			rain = RAIN_OUTSIDE
+	if scene_path in [HOME_SCENE, BUS_SCENE]:
+		rain = RAIN_INSIDE
+	elif scene_path == BUS_STOP_SCENE:
+		rain = RAIN_OUTSIDE
 	_set_layer(&"rain", rain, AMBIENT_BUS, AMBIENCE_VOLUME_DB)
 
 func stop_ambience() -> void:

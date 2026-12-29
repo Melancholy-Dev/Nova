@@ -52,6 +52,7 @@ scale_max = 1.35
 collision_mode = 2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mbx0w"]
+transparency = 1
 shading_mode = 0
 albedo_color = Color(0.8156863, 0.85882354, 0.85490197, 1)
 
@@ -201,7 +202,7 @@ shadow_enabled = true
 [node name="RainSplash" type="GPUParticles3D" parent="Environment" unique_id=124434828]
 amount = 2048
 lifetime = 0.25
-fixed_fps = 120
+fixed_fps = 60
 visibility_aabb = AABB(-35, -4, -16, 75, 12, 27)
 process_material = SubResource("ParticleProcessMaterial_c0a4e")
 draw_pass_1 = SubResource("SphereMesh_6h015")
@@ -212,7 +213,6 @@ amount = 450
 sub_emitter = NodePath("../RainSplash")
 lifetime = 1.5
 randomness = 0.5
-fixed_fps = 120
 collision_base_size = 0.12
 visibility_aabb = AABB(-34, -50, -14, 69, 53, 22)
 trail_enabled = true
@@ -511,6 +511,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.3, 0, -12)
 [node name="SidewalkPiece68" parent="Scene/Sidewalk" unique_id=462333947 instance=ExtResource("1_r8xcs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.3, 0, -12)
 
+[node name="SidewalkPiece69" parent="Scene/Sidewalk" unique_id=451867337 instance=ExtResource("1_r8xcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.3, 0, -12)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/Sidewalk" unique_id=415018206]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7854004, 0.10132569, -5.985832)
 shape = SubResource("BoxShape3D_7e6ji")
@@ -640,8 +643,5 @@ transform = Transform3D(1, 0, 0, 0, 0.9063077, 0.42261818, 0, -0.42261824, 0.906
 script = ExtResource("4_47gos")
 tween_resource = SubResource("Resource_ukdcu")
 camera_3d_resource = SubResource("Resource_uwtwj")
-
-[node name="Node3D" type="Node3D" parent="." unique_id=689386528]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 5.5)
 
 [editable path="Player"]

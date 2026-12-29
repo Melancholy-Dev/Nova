@@ -39,16 +39,7 @@ var game_version: String = ProjectSettings.get_setting(
 	"application/config/version",
 	"1.0"
 )
-@onready var _characters := [
-	$Content/Characters/Player,
-	$Content/Characters/NPCs/Character1,
-	$Content/Characters/NPCs/Character2,
-	$Content/Characters/NPCs/Character3,
-	$Content/Characters/NPCs/Character4,
-	$Content/Characters/NPCs/Character5,
-	$Content/Characters/NPCs/Character6,
-	$Content/Characters/Player2,
-]
+var _characters: Array = []
 const HAPPY_TEXTURES := [
 	preload("res://assets/characters/happy/player_happy.png"),
 	preload("res://assets/characters/happy/character_1_happy.png"),
@@ -62,6 +53,18 @@ const HAPPY_TEXTURES := [
 
 
 func _ready() -> void:
+	if has_node("Content/Characters"):
+		_characters = [
+			$Content/Characters/Player,
+			$Content/Characters/NPCs/Character1,
+			$Content/Characters/NPCs/Character2,
+			$Content/Characters/NPCs/Character3,
+			$Content/Characters/NPCs/Character4,
+			$Content/Characters/NPCs/Character5,
+			$Content/Characters/NPCs/Character6,
+			$Content/Characters/Player2,
+		]
+
 	for character in _characters:
 		_normal_textures.append(character.texture)
 	game_version_label.text = "v" + game_version + " -\nMelancholy"
@@ -113,6 +116,10 @@ func refresh_for_day(day: int, game_completed: bool = false) -> void:
 		start_button.text = "Inizia"
 	else:
 		start_button.text = "Continua"
+	var backdrop := get_node_or_null("Background/Viewport/BusStop")
+	if backdrop != null:
+		backdrop.call("refresh_for_day", day, game_completed, HAPPY_TEXTURES)
+		return
 	var npc_grid := get_node_or_null("Content/Characters/NPCs") as GridContainer
 	if npc_grid == null:
 		push_warning("NPC grid is missing from the main menu")
@@ -173,6 +180,8 @@ func open_settings_only() -> void:
 func _hide_main_menu_content() -> void:
 	get_node("Background").hide()
 	get_node("Content").hide()
+	if has_node("MenuShade"):
+		$MenuShade.hide()
 
 func close_settings_only() -> void:
 	if settings_only_mode and settings_menu.visible:

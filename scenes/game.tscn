@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ccd1nitskhjjm" path="res://scripts/managers/state_manager.gd" id="1_dyu2a"]
 [ext_resource type="Script" uid="uid://h8pw6mrfl2i3" path="res://scripts/managers/scene_manager.gd" id="1_lbhrr"]
-[ext_resource type="PackedScene" uid="uid://1xfy65dqbtv1" path="res://scenes/ui/main_menu.tscn" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://ctst7vtq0xcge" path="res://scenes/ui/main_menu.tscn" id="1_uwrxv"]
 [ext_resource type="Script" uid="uid://dlojve67m7sns" path="res://scripts/managers/animation_manager.gd" id="1_yqjtg"]
 [ext_resource type="Shader" uid="uid://be4xngwkk7n7c" path="res://resources/shaders/double_dither.gdshader" id="3_lnu2h"]
 [ext_resource type="Script" uid="uid://bcdtd73jige12" path="res://scripts/managers/audio_manager.gd" id="3_p57ef"]
@@ -107,7 +107,7 @@ script = ExtResource("1_dyu2a")
 
 [node name="UILayers" type="CanvasLayer" parent="." unique_id=79261860]
 
-[node name="MainMenu" parent="UILayers" unique_id=1667929490 instance=ExtResource("1_uwrxv")]
+[node name="MainMenu" parent="UILayers" unique_id=1131343342 instance=ExtResource("1_uwrxv")]
 
 [node name="Transitions" type="Node" parent="UILayers" unique_id=1186510058]
 

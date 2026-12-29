@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b4jgnudl6im4r" path="res://scripts/ui/pause_menu.gd" id="1_p3j8m"]
 [ext_resource type="Theme" uid="uid://djdo5fdcqeh51" path="res://resources/themes/nova_theme.tres" id="2_v8k1n"]
-[ext_resource type="PackedScene" uid="uid://1xfy65dqbtv1" path="res://scenes/ui/main_menu.tscn" id="3_q5r2c"]
+[ext_resource type="PackedScene" uid="uid://1xfy65dqbtv1" path="res://scenes/ui/main_menu_old.tscn" id="3_q5r2c"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q8x3m"]
 bg_color = Color(0.23921569, 0.09019608, 0.42745098, 1)

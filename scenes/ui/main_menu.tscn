@@ -1,17 +1,102 @@
-[gd_scene format=3 uid="uid://1xfy65dqbtv1"]
+[gd_scene format=3 uid="uid://ctst7vtq0xcge"]
 
 [ext_resource type="Script" uid="uid://c6t5p6cqnl1ny" path="res://scripts/ui/main_menu.gd" id="1_v8h3n"]
 [ext_resource type="Theme" uid="uid://djdo5fdcqeh51" path="res://resources/themes/nova_theme.tres" id="2_q7m5c"]
-[ext_resource type="Texture2D" uid="uid://cqae37iqx17hw" path="res://assets/characters/player/player.png" id="3_1g8jr"]
+[ext_resource type="Texture2D" uid="uid://dxuss1xwgnun5" path="res://assets/characters/player/player_2.png" id="3_1g8jr"]
+[ext_resource type="PackedScene" uid="uid://nl25nt6koc0c" path="res://scenes/environments/bus_stop.tscn" id="3_8ekit"]
 [ext_resource type="Texture2D" uid="uid://ckhnc66a47o3m" path="res://assets/ui/title_1.png" id="3_otr3d"]
 [ext_resource type="Texture2D" uid="uid://6uc78jotqi17" path="res://assets/characters/main_characters/character_1.png" id="4_btxxm"]
 [ext_resource type="Texture2D" uid="uid://dxud1yle7ehu4" path="res://assets/ui/arrow.png" id="4_m1kxf"]
-[ext_resource type="Texture2D" uid="uid://dxuss1xwgnun5" path="res://assets/characters/player/player_2.png" id="4_x2yvf"]
+[ext_resource type="Script" uid="uid://blnmyvvnrbg4l" path="res://scripts/ui/menu_backdrop.gd" id="4_n4uci"]
 [ext_resource type="Texture2D" uid="uid://cisijruxbqaex" path="res://assets/characters/main_characters/character_2.png" id="5_wb0q5"]
 [ext_resource type="Texture2D" uid="uid://c7hxah8hpj7f4" path="res://assets/characters/main_characters/character_3.png" id="6_q85j6"]
 [ext_resource type="Texture2D" uid="uid://cvhbnpav3386j" path="res://assets/characters/main_characters/character_4.png" id="7_8g5eo"]
 [ext_resource type="Texture2D" uid="uid://de363gxqwviab" path="res://assets/characters/main_characters/character_5.png" id="8_7suek"]
 [ext_resource type="Texture2D" uid="uid://dnfnjrcryfwrd" path="res://assets/characters/main_characters/character_6.png" id="9_7suek"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p7k3m"]
+resource_local_to_scene = true
+transparency = 2
+alpha_scissor_threshold = 0.6
+alpha_antialiasing_mode = 0
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_1g8jr")
+texture_filter = 0
+stencil_mode = 3
+stencil_flags = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j4v8q"]
+resource_local_to_scene = true
+transparency = 2
+alpha_scissor_threshold = 0.6
+alpha_antialiasing_mode = 0
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4_btxxm")
+texture_filter = 0
+stencil_mode = 3
+stencil_flags = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w6n2c"]
+resource_local_to_scene = true
+transparency = 2
+alpha_scissor_threshold = 0.6
+alpha_antialiasing_mode = 0
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("5_wb0q5")
+texture_filter = 0
+stencil_mode = 3
+stencil_flags = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r9f5x"]
+resource_local_to_scene = true
+transparency = 2
+alpha_scissor_threshold = 0.6
+alpha_antialiasing_mode = 0
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("6_q85j6")
+texture_filter = 0
+stencil_mode = 3
+stencil_flags = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c2m7h"]
+resource_local_to_scene = true
+transparency = 2
+alpha_scissor_threshold = 0.6
+alpha_antialiasing_mode = 0
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("7_8g5eo")
+texture_filter = 0
+stencil_mode = 3
+stencil_flags = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b3q8n"]
+resource_local_to_scene = true
+transparency = 2
+alpha_scissor_threshold = 0.6
+alpha_antialiasing_mode = 0
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("8_7suek")
+texture_filter = 0
+stencil_mode = 3
+stencil_flags = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x5d1p"]
+resource_local_to_scene = true
+transparency = 2
+alpha_scissor_threshold = 0.6
+alpha_antialiasing_mode = 0
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("9_7suek")
+texture_filter = 0
+stencil_mode = 3
+stencil_flags = 2
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1g8jr"]
 bg_color = Color(0.23921569, 0.09019608, 0.42745098, 1)
@@ -121,7 +206,7 @@ shadow_size = 8
 shadow_offset = Vector2(-10, 6)
 anti_aliasing = false
 
-[node name="MainMenu" type="Control" unique_id=1667929490 node_paths=PackedStringArray("start_button", "settings_button", "credits_button", "tutorial_button", "quit_button", "settings_menu", "settings_content", "information_content", "panel_close_button", "display_option", "text_speed_slider", "text_speed_value", "information_title", "information_text", "master_slider", "master_value", "music_slider", "music_value", "sound_slider", "sound_value", "ambient_slider", "ambient_value", "game_version_label")]
+[node name="MainMenu" type="Control" unique_id=1131343342 node_paths=PackedStringArray("start_button", "settings_button", "credits_button", "tutorial_button", "quit_button", "settings_menu", "settings_content", "information_content", "panel_close_button", "display_option", "text_speed_slider", "text_speed_value", "information_title", "information_text", "master_slider", "master_value", "music_slider", "music_value", "sound_slider", "sound_value", "ambient_slider", "ambient_value", "game_version_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -130,11 +215,11 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_q7m5c")
 script = ExtResource("1_v8h3n")
-start_button = NodePath("Content/Buttons/StartButton")
-settings_button = NodePath("Content/Buttons/SettingsButton")
-credits_button = NodePath("Content/Buttons/CreditsButton")
-tutorial_button = NodePath("Content/Buttons/TutorialButton")
-quit_button = NodePath("Content/Buttons/QuitButton")
+start_button = NodePath("Content/Menu/Buttons/StartButton")
+settings_button = NodePath("Content/Menu/Buttons/SettingsButton")
+credits_button = NodePath("Content/Menu/Buttons/CreditsButton")
+tutorial_button = NodePath("Content/Menu/Buttons/TutorialButton")
+quit_button = NodePath("Content/Menu/Buttons/QuitButton")
 settings_menu = NodePath("SubMenu")
 settings_content = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent")
 information_content = NodePath("SubMenu/CenterContainer/Panel/PanelContent/InformationContent")
@@ -152,143 +237,206 @@ sound_slider = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsCont
 sound_value = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/SoundRow/SoundValue")
 ambient_slider = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/AmbientRow/AmbientSlider")
 ambient_value = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/AmbientRow/AmbientValue")
-game_version_label = NodePath("Content/GameVersion")
+game_version_label = NodePath("Content/Menu/GameVersion")
 
-[node name="Background" type="ColorRect" parent="." unique_id=6784070 groups=["background"]]
+[node name="Background" type="SubViewportContainer" parent="." unique_id=1588146729]
 z_index = -1
-layout_mode = 1
-anchors_preset = 15
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.23921569, 0.09019608, 0.42745098, 1)
+stretch = true
 
-[node name="Content" type="MarginContainer" parent="." unique_id=1774296853]
-layout_mode = 1
-anchors_preset = 15
+[node name="Viewport" type="SubViewport" parent="Background" unique_id=1749852363]
+own_world_3d = true
+handle_input_locally = false
+scaling_3d_mode = 5
+anisotropic_filtering_level = 0
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="BusStop" parent="Background/Viewport" unique_id=480995461 instance=ExtResource("3_8ekit")]
+script = ExtResource("4_n4uci")
+
+[node name="Rain" parent="Background/Viewport/BusStop/Environment" parent_id_path=PackedInt32Array(480995461, 246488047) index="3" unique_id=425492764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.185, 15.7, -3.606)
+
+[node name="Camera3D" parent="Background/Viewport/BusStop/Camera" parent_id_path=PackedInt32Array(480995461, 278784149) index="0" unique_id=1288109336]
+transform = Transform3D(1, 0, 0, 0, 0.96592575, 0.25881898, 0, -0.258819, 0.9659256, 1, 6.15, 8)
+
+[node name="PhantomCamera3D" parent="Background/Viewport/BusStop/Camera" parent_id_path=PackedInt32Array(480995461, 278784149) index="1" unique_id=1069194836]
+transform = Transform3D(1, 0, 0, 0, 0.96592575, 0.25881898, 0, -0.258819, 0.9659256, 1, 6.15, 8)
+
+[node name="Characters" type="Node3D" parent="Background/Viewport/BusStop" unique_id=1872230126]
+
+[node name="Player" type="Sprite3D" parent="Background/Viewport/BusStop/Characters" unique_id=1718229788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.645, 2.26, -3.75)
+material_override = SubResource("StandardMaterial3D_p7k3m")
+shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("3_1g8jr")
+
+[node name="Character1" type="Sprite3D" parent="Background/Viewport/BusStop/Characters" unique_id=2077593975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 2.26, -1.3)
+material_override = SubResource("StandardMaterial3D_j4v8q")
+shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("4_btxxm")
+
+[node name="Character2" type="Sprite3D" parent="Background/Viewport/BusStop/Characters" unique_id=103406861]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 9.6, 1.75, -1.3)
+material_override = SubResource("StandardMaterial3D_w6n2c")
+shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("5_wb0q5")
+
+[node name="Character3" type="Sprite3D" parent="Background/Viewport/BusStop/Characters" unique_id=1109522118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 2.26, -4.2)
+material_override = SubResource("StandardMaterial3D_r9f5x")
+shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("6_q85j6")
+
+[node name="Character4" type="Sprite3D" parent="Background/Viewport/BusStop/Characters" unique_id=451807705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.575, 2.26, -1.3)
+material_override = SubResource("StandardMaterial3D_c2m7h")
+shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("7_8g5eo")
+
+[node name="Character5" type="Sprite3D" parent="Background/Viewport/BusStop/Characters" unique_id=1674666830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6, 2.26, -4.2)
+material_override = SubResource("StandardMaterial3D_b3q8n")
+shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("8_7suek")
+
+[node name="Character6" type="Sprite3D" parent="Background/Viewport/BusStop/Characters" unique_id=585780426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.26, -3.75)
+material_override = SubResource("StandardMaterial3D_x5d1p")
+shaded = true
+alpha_cut = 1
+alpha_scissor_threshold = 0.6
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("9_7suek")
+
+[node name="MenuShade" type="ColorRect" parent="." unique_id=766653174]
+layout_mode = 0
+anchor_right = 0.32
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.055, 0.025, 0.105, 0.76)
+
+[node name="Content" type="MarginContainer" parent="." unique_id=1507560795]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 32
-theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 32
+mouse_filter = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 48
 
-[node name="Title" type="TextureRect" parent="Content" unique_id=1464454738]
+[node name="Menu" type="VBoxContainer" parent="Content" unique_id=16586871]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 145
+alignment = 1
+
+[node name="Title" type="TextureRect" parent="Content/Menu" unique_id=126661310]
+custom_minimum_size = Vector2(480, 200)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 offset_transform_enabled = true
-offset_transform_position = Vector2(-74.63, -31.26)
-offset_transform_scale = Vector2(0.75, 0.75)
+offset_transform_position_ratio = Vector2(0, 0.25)
+mouse_filter = 2
 texture = ExtResource("3_otr3d")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Shadow" type="TextureRect" parent="Content/Title" unique_id=543628728]
-modulate = Color(0.14117648, 0.03137255, 0.23529412, 1)
+[node name="Shadow" type="TextureRect" parent="Content/Menu/Title" unique_id=114539742]
+modulate = Color(0.14255999, 0.031199997, 0.24, 0.78039217)
 z_index = -1
 layout_mode = 0
 offset_left = 14.0
 offset_top = 14.0
-offset_right = 647.0
-offset_bottom = 283.0
-texture = ExtResource("3_otr3d")
-
-[node name="GameVersion" type="Label" parent="Content" unique_id=1499628999]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-theme_override_constants/line_spacing = 16
-theme_override_font_sizes/font_size = 42
-text = "vx.x.x -
-Melancholy"
-horizontal_alignment = 2
-
-[node name="Buttons" type="VBoxContainer" parent="Content" unique_id=1516581575]
-layout_mode = 2
-size_flags_horizontal = 8
-theme_override_constants/separation = 14
-
-[node name="StartButton" type="Button" parent="Content/Buttons" unique_id=1891261350]
-custom_minimum_size = Vector2(300, 48)
-layout_mode = 2
-text = "Gioca"
-
-[node name="SettingsButton" type="Button" parent="Content/Buttons" unique_id=516728409]
-custom_minimum_size = Vector2(300, 48)
-layout_mode = 2
-text = "Impostazioni"
-
-[node name="CreditsButton" type="Button" parent="Content/Buttons" unique_id=1739014554]
-custom_minimum_size = Vector2(300, 48)
-layout_mode = 2
-text = "Crediti"
-
-[node name="TutorialButton" type="Button" parent="Content/Buttons" unique_id=934435608]
-custom_minimum_size = Vector2(300, 48)
-layout_mode = 2
-text = "Tutorial"
-
-[node name="QuitButton" type="Button" parent="Content/Buttons" unique_id=1930252879]
-custom_minimum_size = Vector2(300, 48)
-layout_mode = 2
-text = "Esci"
-
-[node name="Characters" type="HBoxContainer" parent="Content" unique_id=1864413121]
-layout_mode = 2
+offset_right = 494.0
+offset_bottom = 214.0
 size_flags_horizontal = 0
 size_flags_vertical = 0
-offset_transform_enabled = true
-offset_transform_position = Vector2(265, 265)
-theme_override_constants/separation = 64
+mouse_filter = 2
+texture = ExtResource("3_otr3d")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Player" type="TextureRect" parent="Content/Characters" unique_id=633899838]
+[node name="Buttons" type="VBoxContainer" parent="Content/Menu" unique_id=2093411087]
+custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("3_1g8jr")
+theme_override_constants/separation = 16
 
-[node name="NPCs" type="GridContainer" parent="Content/Characters" unique_id=962235775]
+[node name="StartButton" type="Button" parent="Content/Menu/Buttons" unique_id=187760575]
+custom_minimum_size = Vector2(420, 76)
 layout_mode = 2
-theme_override_constants/h_separation = 64
-theme_override_constants/v_separation = 64
-columns = 3
+theme_override_font_sizes/font_size = 30
+text = "Gioca"
 
-[node name="Character1" type="TextureRect" parent="Content/Characters/NPCs" unique_id=909915823]
+[node name="SettingsButton" type="Button" parent="Content/Menu/Buttons" unique_id=889044227]
+custom_minimum_size = Vector2(420, 76)
 layout_mode = 2
-offset_transform_enabled = true
-texture = ExtResource("4_btxxm")
+theme_override_font_sizes/font_size = 30
+text = "Impostazioni"
 
-[node name="Character2" type="TextureRect" parent="Content/Characters/NPCs" unique_id=532975083]
+[node name="CreditsButton" type="Button" parent="Content/Menu/Buttons" unique_id=970662458]
+custom_minimum_size = Vector2(420, 76)
 layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 40)
-offset_transform_scale = Vector2(0.75, 0.75)
-texture = ExtResource("5_wb0q5")
+theme_override_font_sizes/font_size = 30
+text = "Crediti"
 
-[node name="Character3" type="TextureRect" parent="Content/Characters/NPCs" unique_id=931248230]
+[node name="TutorialButton" type="Button" parent="Content/Menu/Buttons" unique_id=1352724872]
+custom_minimum_size = Vector2(420, 76)
 layout_mode = 2
-texture = ExtResource("6_q85j6")
+theme_override_font_sizes/font_size = 30
+text = "Tutorial"
 
-[node name="Character4" type="TextureRect" parent="Content/Characters/NPCs" unique_id=1794499077]
+[node name="QuitButton" type="Button" parent="Content/Menu/Buttons" unique_id=397792436]
+custom_minimum_size = Vector2(420, 76)
 layout_mode = 2
-texture = ExtResource("7_8g5eo")
+theme_override_font_sizes/font_size = 30
+text = "Esci"
 
-[node name="Character5" type="TextureRect" parent="Content/Characters/NPCs" unique_id=298713227]
+[node name="GameVersion" type="Label" parent="Content/Menu" unique_id=460901343]
 layout_mode = 2
-texture = ExtResource("8_7suek")
-
-[node name="Character6" type="TextureRect" parent="Content/Characters/NPCs" unique_id=1709761666]
-layout_mode = 2
-texture = ExtResource("9_7suek")
-
-[node name="Player2" type="TextureRect" parent="Content/Characters" unique_id=1576690035]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-texture = ExtResource("4_x2yvf")
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 24
+text = "vX.X.X -
+Melancholy"
 
 [node name="SubMenu" type="Control" parent="." unique_id=616540297]
 visible = false
@@ -512,3 +660,6 @@ custom_minimum_size = Vector2(180, 42)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Indietro"
+
+[editable path="Background/Viewport/BusStop"]
+[editable path="Background/Viewport/BusStop/Player"]
