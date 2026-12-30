@@ -13,6 +13,10 @@ signal settings_closed
 @export var settings_content: Control
 @export var information_content: Control
 @export var panel_close_button: Button
+@export var reset_button: Button
+@export var reset_confirmation: Control
+@export var confirm_reset_button: Button
+@export var cancel_reset_button: Button
 @export var display_option: OptionButton
 @export var text_speed_slider: HSlider
 @export var text_speed_value: Label
@@ -31,14 +35,14 @@ var _panel_return_button: Button
 
 # Variables
 @export var settings_only_mode := false
+const DEFAULT_TEXT_SPEED := 25.0
 var _main_menu_focus_modes: Dictionary = {}
+var _transition_active := false
 var _silent_focus := false
 var game_version: String = ProjectSettings.get_setting(
 	"application/config/version",
 	"1.0"
 )
-var _transition_active := false
-
 
 func _ready() -> void:
 	if not settings_only_mode:
@@ -49,27 +53,18 @@ func _ready() -> void:
 		tutorial_button.pressed.connect(_on_tutorial_pressed)
 		quit_button.pressed.connect(_on_quit_pressed)
 	panel_close_button.pressed.connect(_on_panel_close_pressed)
+	reset_button.pressed.connect(_show_reset_confirmation)
+	confirm_reset_button.pressed.connect(_reset_settings)
+	cancel_reset_button.pressed.connect(_cancel_reset_confirmation)
 	display_option.add_item("A finestra")
 	display_option.add_item("Schermo intero")
 	display_option.item_selected.connect(_on_display_selected)
-	var window_mode := DisplayServer.window_get_mode()
-	var is_fullscreen := window_mode == DisplayServer.WINDOW_MODE_FULLSCREEN or window_mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
-	var saved_fullscreen: Variant = SaveManager.get_setting("fullscreen", null)
-	if typeof(saved_fullscreen) == TYPE_BOOL:
-		is_fullscreen = saved_fullscreen
-		DisplayServer.window_set_mode(
-			DisplayServer.WINDOW_MODE_FULLSCREEN if is_fullscreen else DisplayServer.WINDOW_MODE_WINDOWED
-		)
-	display_option.select(1 if is_fullscreen else 0)
-	var saved_text_speed: Variant = SaveManager.get_setting("text_speed", text_speed_slider.value)
-	if typeof(saved_text_speed) == TYPE_INT or typeof(saved_text_speed) == TYPE_FLOAT:
-		text_speed_slider.set_value_no_signal(float(saved_text_speed))
 	text_speed_slider.value_changed.connect(_on_text_speed_changed)
 	_connect_volume_control(master_slider, master_value, "Master")
 	_connect_volume_control(music_slider, music_value, "Music")
 	_connect_volume_control(sound_slider, sound_value, "Sound Effects")
 	_connect_volume_control(ambient_slider, ambient_value, "Ambient")
-	_apply_text_speed(text_speed_slider.value)
+	_refresh_settings_controls()
 	if not settings_only_mode:
 		for button in [start_button, settings_button, credits_button, tutorial_button, quit_button]:
 			_main_menu_focus_modes[button] = button.focus_mode
@@ -127,7 +122,7 @@ func _on_start_pressed() -> void:
 	GameEvents.start_requested.emit()
 
 func _on_settings_pressed() -> void:
-	_refresh_volume_controls()
+	_refresh_settings_controls()
 	if not settings_only_mode:
 		_set_main_menu_buttons_focusable(false)
 		_panel_return_button = settings_button
@@ -143,7 +138,34 @@ func open_settings_only() -> void:
 
 func close_settings_only() -> void:
 	if settings_only_mode and settings_menu.visible:
-		_on_panel_close_pressed()
+		if reset_confirmation.visible:
+			_cancel_reset_confirmation()
+		else:
+			_on_panel_close_pressed()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not settings_only_mode and reset_confirmation.is_visible_in_tree() and event.is_action_pressed("ui_cancel"):
+		_cancel_reset_confirmation()
+		get_viewport().set_input_as_handled()
+
+func _show_reset_confirmation() -> void:
+	settings_content.hide()
+	panel_close_button.hide()
+	reset_confirmation.show()
+	cancel_reset_button.grab_focus()
+
+func _cancel_reset_confirmation() -> void:
+	reset_confirmation.hide()
+	settings_content.show()
+	panel_close_button.show()
+	reset_button.grab_focus()
+
+func _reset_settings() -> void:
+	SaveManager.reset_settings()
+	var default_mode: DisplayServer.WindowMode = ProjectSettings.get_setting("display/window/size/mode", DisplayServer.WINDOW_MODE_FULLSCREEN)
+	DisplayServer.window_set_mode(default_mode)
+	_refresh_settings_controls()
+	_cancel_reset_confirmation()
 
 func _on_panel_close_pressed() -> void:
 	settings_menu.hide()
@@ -205,13 +227,27 @@ func _on_text_speed_changed(characters_per_second: float) -> void:
 	_apply_text_speed(characters_per_second)
 	SaveManager.set_setting("text_speed", characters_per_second)
 
+func _refresh_settings_controls() -> void:
+	var window_mode := DisplayServer.window_get_mode()
+	var is_fullscreen := window_mode == DisplayServer.WINDOW_MODE_FULLSCREEN or window_mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
+	var saved_fullscreen: Variant = SaveManager.get_setting("fullscreen", null)
+	if typeof(saved_fullscreen) == TYPE_BOOL and saved_fullscreen != is_fullscreen:
+		is_fullscreen = saved_fullscreen
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if is_fullscreen else DisplayServer.WINDOW_MODE_WINDOWED)
+	display_option.select(1 if is_fullscreen else 0)
+	var saved_text_speed: Variant = SaveManager.get_setting("text_speed", DEFAULT_TEXT_SPEED)
+	if typeof(saved_text_speed) != TYPE_INT and typeof(saved_text_speed) != TYPE_FLOAT:
+		saved_text_speed = DEFAULT_TEXT_SPEED
+	text_speed_slider.set_value_no_signal(float(saved_text_speed))
+	_apply_text_speed(text_speed_slider.value)
+	_refresh_volume_controls()
+
 func _apply_text_speed(characters_per_second: float) -> void:
 	text_speed_value.text = "%d car/s" % roundi(characters_per_second)
 	Engine.set_meta(&"dialogue_seconds_per_step", 1.0 / maxf(characters_per_second, 1.0))
 
 func _connect_volume_control(slider: HSlider, value_label: Label, bus_name: String) -> void:
 	slider.value_changed.connect(_on_volume_changed.bind(bus_name, value_label))
-	_refresh_volume_control(slider, value_label, bus_name)
 
 func _refresh_volume_controls() -> void:
 	_refresh_volume_control(master_slider, master_value, "Master")

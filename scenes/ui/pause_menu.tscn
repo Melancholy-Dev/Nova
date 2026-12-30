@@ -4,6 +4,7 @@
 [ext_resource type="Theme" uid="uid://djdo5fdcqeh51" path="res://resources/themes/nova_theme.tres" id="2_v8k1n"]
 [ext_resource type="Script" uid="uid://c6t5p6cqnl1ny" path="res://scripts/ui/main_menu.gd" id="3_ro3c6"]
 [ext_resource type="PackedScene" uid="uid://dqn0suj2jx7gg" path="res://scenes/ui/menu_panel.tscn" id="4_r7qbp"]
+[ext_resource type="Texture2D" uid="uid://d0x2j6nys8ma5" path="res://assets/ui/indicators/disclaimer.png" id="5_deoo0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q8x3m"]
 bg_color = Color(0.23921569, 0.09019608, 0.42745098, 1)
@@ -116,6 +117,16 @@ horizontal_alignment = 1
 [node name="Separator1" type="Control" parent="Overlay/CenterContainer/ConfirmationPanel/Content" unique_id=442894272]
 layout_mode = 2
 
+[node name="Disclaimer" type="TextureRect" parent="Overlay/CenterContainer/ConfirmationPanel/Content" unique_id=924480661]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 104)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("5_deoo0")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="Warning" type="Label" parent="Overlay/CenterContainer/ConfirmationPanel/Content" unique_id=197882162]
 custom_minimum_size = Vector2(620, 0)
 layout_mode = 2
@@ -137,7 +148,7 @@ custom_minimum_size = Vector2(480, 56)
 layout_mode = 2
 text = "Annulla"
 
-[node name="SettingsHost" type="Control" parent="." node_paths=PackedStringArray("settings_menu", "settings_content", "information_content", "panel_close_button", "display_option", "text_speed_slider", "text_speed_value", "information_title", "information_text", "master_slider", "master_value", "music_slider", "music_value", "sound_slider", "sound_value", "ambient_slider", "ambient_value")]
+[node name="SettingsHost" type="Control" parent="." node_paths=PackedStringArray("settings_menu", "settings_content", "information_content", "panel_close_button", "reset_button", "reset_confirmation", "confirm_reset_button", "cancel_reset_button", "display_option", "text_speed_slider", "text_speed_value", "information_title", "information_text", "master_slider", "master_value", "music_slider", "music_value", "sound_slider", "sound_value", "ambient_slider", "ambient_value")]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -150,6 +161,10 @@ settings_menu = NodePath("SubMenu")
 settings_content = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent")
 information_content = NodePath("SubMenu/CenterContainer/Panel/PanelContent/InformationContent")
 panel_close_button = NodePath("SubMenu/CenterContainer/Panel/PanelContent/PanelCloseButton")
+reset_button = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/ResetButton")
+reset_confirmation = NodePath("SubMenu/CenterContainer/Panel/PanelContent/ResetConfirmation")
+confirm_reset_button = NodePath("SubMenu/CenterContainer/Panel/PanelContent/ResetConfirmation/ConfirmButton")
+cancel_reset_button = NodePath("SubMenu/CenterContainer/Panel/PanelContent/ResetConfirmation/CancelButton")
 display_option = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/DisplayRow/DisplayOption")
 text_speed_slider = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/TextSpeedRow/TextSpeedSlider")
 text_speed_value = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/TextSpeedRow/TextSpeedValue")

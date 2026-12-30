@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ctst7vtq0xcge"]
 
+[ext_resource type="PackedScene" uid="uid://dqn0suj2jx7gg" path="res://scenes/ui/menu_panel.tscn" id="1_bmnry"]
 [ext_resource type="Script" uid="uid://c6t5p6cqnl1ny" path="res://scripts/ui/main_menu.gd" id="1_v8h3n"]
 [ext_resource type="Theme" uid="uid://djdo5fdcqeh51" path="res://resources/themes/nova_theme.tres" id="2_q7m5c"]
 [ext_resource type="Texture2D" uid="uid://dxuss1xwgnun5" path="res://assets/characters/player/player_2.png" id="3_1g8jr"]
@@ -7,12 +8,13 @@
 [ext_resource type="Texture2D" uid="uid://ckhnc66a47o3m" path="res://assets/ui/titles/title_1.png" id="3_otr3d"]
 [ext_resource type="Texture2D" uid="uid://6uc78jotqi17" path="res://assets/characters/main_characters/character_1.png" id="4_btxxm"]
 [ext_resource type="Script" uid="uid://blnmyvvnrbg4l" path="res://scripts/ui/menu_backdrop.gd" id="4_n4uci"]
+[ext_resource type="Script" uid="uid://bdqwuc1gog3v6" path="res://scripts/player/player.gd" id="5_877pj"]
 [ext_resource type="Texture2D" uid="uid://cisijruxbqaex" path="res://assets/characters/main_characters/character_2.png" id="5_wb0q5"]
+[ext_resource type="Script" uid="uid://cm33r4yelcbd4" path="res://scripts/player/interact_component.gd" id="6_ayp64"]
 [ext_resource type="Texture2D" uid="uid://c7hxah8hpj7f4" path="res://assets/characters/main_characters/character_3.png" id="6_q85j6"]
 [ext_resource type="Texture2D" uid="uid://cvhbnpav3386j" path="res://assets/characters/main_characters/character_4.png" id="7_8g5eo"]
 [ext_resource type="Texture2D" uid="uid://de363gxqwviab" path="res://assets/characters/main_characters/character_5.png" id="8_7suek"]
 [ext_resource type="Texture2D" uid="uid://dnfnjrcryfwrd" path="res://assets/characters/main_characters/character_6.png" id="9_7suek"]
-[ext_resource type="PackedScene" uid="uid://dqn0suj2jx7gg" path="res://scenes/ui/menu_panel.tscn" id="1_bmnry"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p7k3m"]
 resource_local_to_scene = true
@@ -98,7 +100,7 @@ texture_filter = 0
 stencil_mode = 3
 stencil_flags = 2
 
-[node name="MainMenu" type="Control" unique_id=1131343342 node_paths=PackedStringArray("start_button", "settings_button", "credits_button", "tutorial_button", "quit_button", "settings_menu", "settings_content", "information_content", "panel_close_button", "display_option", "text_speed_slider", "text_speed_value", "information_title", "information_text", "master_slider", "master_value", "music_slider", "music_value", "sound_slider", "sound_value", "ambient_slider", "ambient_value", "game_version_label")]
+[node name="MainMenu" type="Control" unique_id=1131343342 node_paths=PackedStringArray("start_button", "settings_button", "credits_button", "tutorial_button", "quit_button", "settings_menu", "settings_content", "information_content", "panel_close_button", "reset_button", "reset_confirmation", "confirm_reset_button", "cancel_reset_button", "display_option", "text_speed_slider", "text_speed_value", "information_title", "information_text", "master_slider", "master_value", "music_slider", "music_value", "sound_slider", "sound_value", "ambient_slider", "ambient_value", "game_version_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -116,6 +118,10 @@ settings_menu = NodePath("SubMenu")
 settings_content = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent")
 information_content = NodePath("SubMenu/CenterContainer/Panel/PanelContent/InformationContent")
 panel_close_button = NodePath("SubMenu/CenterContainer/Panel/PanelContent/PanelCloseButton")
+reset_button = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/ResetButton")
+reset_confirmation = NodePath("SubMenu/CenterContainer/Panel/PanelContent/ResetConfirmation")
+confirm_reset_button = NodePath("SubMenu/CenterContainer/Panel/PanelContent/ResetConfirmation/ConfirmButton")
+cancel_reset_button = NodePath("SubMenu/CenterContainer/Panel/PanelContent/ResetConfirmation/CancelButton")
 display_option = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/DisplayRow/DisplayOption")
 text_speed_slider = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/TextSpeedRow/TextSpeedSlider")
 text_speed_value = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/TextSpeedRow/TextSpeedValue")
@@ -157,6 +163,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.185, 15.7, -3.606)
 
 [node name="Scene" parent="Background/Viewport/BusStop" index="3" unique_id=1523351166]
 process_mode = 4
+
+[node name="Player" parent="Background/Viewport/BusStop" index="4" unique_id=482957940]
+script = ExtResource("5_877pj")
+
+[node name="InteractComponent" parent="Background/Viewport/BusStop/Player" index="3" unique_id=978761099]
+script = ExtResource("6_ayp64")
 
 [node name="Objects" parent="Background/Viewport/BusStop" index="5" unique_id=1766567538]
 process_mode = 4

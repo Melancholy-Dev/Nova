@@ -24,6 +24,10 @@ func set_setting(key: String, value: Variant) -> void:
 	settings[key] = value
 	_write()
 
+func reset_settings() -> void:
+	settings.clear()
+	_write()
+
 func set_current_day(day: int) -> void:
 	current_day = clampi(day, 1, LAST_DAY)
 	_write()

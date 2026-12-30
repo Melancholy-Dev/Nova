@@ -2,6 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://djdo5fdcqeh51" path="res://resources/themes/nova_theme.tres" id="1_paqj7"]
 [ext_resource type="Texture2D" uid="uid://dxud1yle7ehu4" path="res://assets/ui/indicators/arrow.png" id="4_m1kxf"]
+[ext_resource type="Texture2D" uid="uid://d0x2j6nys8ma5" path="res://assets/ui/indicators/disclaimer.png" id="5_4dq8p"]
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1g8jr"]
 bg_color = Color(0.23921569, 0.09019608, 0.42745098, 1)
 border_width_left = 2
@@ -305,6 +306,50 @@ value = 0.5
 custom_minimum_size = Vector2(55, 0)
 layout_mode = 2
 horizontal_alignment = 2
+
+[node name="ResetButton" type="Button" parent="CenterContainer/Panel/PanelContent/SettingsContent" unique_id=899464289]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Reimposta ai valori predefiniti"
+
+[node name="ResetConfirmation" type="VBoxContainer" parent="CenterContainer/Panel/PanelContent" unique_id=90657885]
+visible = false
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="CenterContainer/Panel/PanelContent/ResetConfirmation" unique_id=106068265]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Reimpostare le impostazioni?"
+horizontal_alignment = 1
+
+[node name="Disclaimer" type="TextureRect" parent="CenterContainer/Panel/PanelContent/ResetConfirmation" unique_id=1411849239]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 104)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("5_4dq8p")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Warning" type="Label" parent="CenterContainer/Panel/PanelContent/ResetConfirmation" unique_id=1614071229]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Tutte le impostazioni torneranno ai valori predefiniti. I progressi di gioco non verranno modificati. Vuoi continuare?"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ConfirmButton" type="Button" parent="CenterContainer/Panel/PanelContent/ResetConfirmation" unique_id=1475496032]
+custom_minimum_size = Vector2(400, 56)
+layout_mode = 2
+text = "Reimposta"
+
+[node name="CancelButton" type="Button" parent="CenterContainer/Panel/PanelContent/ResetConfirmation" unique_id=1533727047]
+custom_minimum_size = Vector2(400, 56)
+layout_mode = 2
+text = "Annulla"
 
 [node name="InformationContent" type="VBoxContainer" parent="CenterContainer/Panel/PanelContent" unique_id=1004783181]
 visible = false
