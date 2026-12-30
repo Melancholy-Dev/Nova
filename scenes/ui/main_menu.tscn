@@ -403,31 +403,31 @@ theme_override_constants/separation = 16
 [node name="StartButton" type="Button" parent="Content/Menu/Buttons" unique_id=187760575]
 custom_minimum_size = Vector2(420, 76)
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 24
 text = "Gioca"
 
 [node name="SettingsButton" type="Button" parent="Content/Menu/Buttons" unique_id=889044227]
 custom_minimum_size = Vector2(420, 76)
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 24
 text = "Impostazioni"
 
 [node name="CreditsButton" type="Button" parent="Content/Menu/Buttons" unique_id=970662458]
 custom_minimum_size = Vector2(420, 76)
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 24
 text = "Crediti"
 
 [node name="TutorialButton" type="Button" parent="Content/Menu/Buttons" unique_id=1352724872]
 custom_minimum_size = Vector2(420, 76)
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 24
 text = "Tutorial"
 
 [node name="QuitButton" type="Button" parent="Content/Menu/Buttons" unique_id=397792436]
 custom_minimum_size = Vector2(420, 76)
 layout_mode = 2
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 24
 text = "Esci"
 
 [node name="GameVersion" type="Label" parent="Content/Menu" unique_id=460901343]

@@ -15,6 +15,7 @@
 [ext_resource type="Resource" uid="uid://buvegpwr3g70b" path="res://dialogues/house/bath_door.dialogue" id="4_rwjdk"]
 [ext_resource type="Shader" uid="uid://flofkj6tr0ys" path="res://resources/shaders/screen_pixelation.gdshader" id="5_6xcmh"]
 [ext_resource type="Resource" uid="uid://dkcunf8w3kg43" path="res://dialogues/house/bed.dialogue" id="5_52xvx"]
+[ext_resource type="PackedScene" uid="uid://cfdq6hc25ylnr" path="res://assets/models/glb/house/curtains.glb" id="5_d8hfr"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_dl4m8"]
 [ext_resource type="PackedScene" uid="uid://bw0s7wgr0ofe5" path="res://assets/models/glb/house/bed.glb" id="5_ivb81"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="6_6xcmh"]
@@ -116,6 +117,9 @@ shader_parameter/border_dash_cell = 15.0
 shader_parameter/border_dash_density = 0.5
 shader_parameter/border_dash_size = 1.0
 shader_parameter/border_dashes_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d8hfr"]
+albedo_color = Color(0.4117647, 0.20392157, 0.58431375, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fvhfe"]
 size = Vector3(1.0468936, 5.0467205, 7.091)
@@ -309,6 +313,26 @@ dialogue_resource = ExtResource("2_2mlg3")
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -12.3, 4.108, 4.471)
 size = Vector3(1, 11.547363, 20.395508)
 material = SubResource("ShaderMaterial_x4d1x")
+
+[node name="Pole" type="Node3D" parent="Scene/Window" unique_id=1983737377]
+
+[node name="Pole1" type="CSGCylinder3D" parent="Scene/Window/Pole" unique_id=1221648908]
+transform = Transform3D(0.43, 0, 0, 0, -1.8795896e-08, -0.43, 0, 0.43, -1.8795896e-08, -11.378451, 6.1, 4.366689)
+material_override = SubResource("StandardMaterial3D_d8hfr")
+height = 17.24414
+
+[node name="Pole2" type="CSGCylinder3D" parent="Scene/Window/Pole" unique_id=1185905590]
+transform = Transform3D(-6.5567085e-09, -0.15, 6.5567085e-09, 0, -6.5567085e-09, -0.15, 0.15, -6.5567085e-09, 2.8660284e-16, -11.663443, 6.1, 7.880435)
+material_override = SubResource("StandardMaterial3D_d8hfr")
+height = 2.1555176
+
+[node name="Pole3" type="CSGCylinder3D" parent="Scene/Window/Pole" unique_id=612970144]
+transform = Transform3D(-6.5567085e-09, -0.15, 6.5567085e-09, 0, -6.5567085e-09, -0.15, 0.15, -6.5567085e-09, 2.8660284e-16, -11.663443, 6.1, 0.880435)
+material_override = SubResource("StandardMaterial3D_d8hfr")
+height = 2.1555176
+
+[node name="Curtains" parent="Scene/Window" unique_id=1438146572 instance=ExtResource("5_d8hfr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.7, 1.1, 1.3000001)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Scene/Window" unique_id=1654869339]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.29471, 3.5525155, 4.547056)
