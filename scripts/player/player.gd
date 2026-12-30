@@ -49,7 +49,7 @@ func _physics_process(delta: float) -> void:
 		_update_sprite_facing()
 		return
 
-	var input_dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var input_dir := _snap_direction(Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down"))
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:
 		interaction_ray.rotation.y = atan2(-input_dir.x, -input_dir.y)
@@ -71,6 +71,11 @@ func _physics_process(delta: float) -> void:
 		_footstep_elapsed = 0.0
 	_was_walking = walking
 	_update_sprite_facing()
+
+static func _snap_direction(direction: Vector2) -> Vector2:
+	if direction.is_zero_approx():
+		return Vector2.ZERO
+	return Vector2.from_angle(snappedf(direction.angle(), TAU / 8.0))
 
 func _update_sprite_facing() -> void:
 	var camera := get_viewport().get_camera_3d()

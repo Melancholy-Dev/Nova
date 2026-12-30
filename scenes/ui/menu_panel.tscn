@@ -3,6 +3,7 @@
 [ext_resource type="Theme" uid="uid://djdo5fdcqeh51" path="res://resources/themes/nova_theme.tres" id="1_paqj7"]
 [ext_resource type="Texture2D" uid="uid://dxud1yle7ehu4" path="res://assets/ui/indicators/arrow.png" id="4_m1kxf"]
 [ext_resource type="Texture2D" uid="uid://d0x2j6nys8ma5" path="res://assets/ui/indicators/disclaimer.png" id="5_4dq8p"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1g8jr"]
 bg_color = Color(0.23921569, 0.09019608, 0.42745098, 1)
 border_width_left = 2
@@ -113,13 +114,13 @@ anti_aliasing = false
 
 [node name="SubMenu" type="Control" unique_id=616540297]
 visible = false
-theme = ExtResource("1_paqj7")
-layout_mode = 1
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_paqj7")
 
 [node name="BackgroundShade" type="ColorRect" parent="." unique_id=110380479]
 layout_mode = 0
@@ -306,6 +307,9 @@ value = 0.5
 custom_minimum_size = Vector2(55, 0)
 layout_mode = 2
 horizontal_alignment = 2
+
+[node name="Separator3" type="Control" parent="CenterContainer/Panel/PanelContent/SettingsContent" unique_id=249131370]
+layout_mode = 2
 
 [node name="ResetButton" type="Button" parent="CenterContainer/Panel/PanelContent/SettingsContent" unique_id=899464289]
 custom_minimum_size = Vector2(0, 42)

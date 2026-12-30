@@ -38,10 +38,7 @@ func _ready() -> void:
 	hide()
 
 func _input(event: InputEvent) -> void:
-	if not event is InputEventKey:
-		return
-	var key_event := event as InputEventKey
-	if key_event.keycode != KEY_ESCAPE or not key_event.pressed or key_event.echo:
+	if not event.is_action_pressed("pause"):
 		return
 	if not _game_active or _ending or _transition_active:
 		return

@@ -39,6 +39,7 @@ const DEFAULT_TEXT_SPEED := 25.0
 var _main_menu_focus_modes: Dictionary = {}
 var _transition_active := false
 var _silent_focus := false
+var _tutorial_open := false
 var game_version: String = ProjectSettings.get_setting(
 	"application/config/version",
 	"1.0"
@@ -46,6 +47,7 @@ var game_version: String = ProjectSettings.get_setting(
 
 func _ready() -> void:
 	if not settings_only_mode:
+		InputDevices.layout_changed.connect(_on_input_layout_changed)
 		game_version_label.text = "v" + game_version + " -\nMelancholy"
 		start_button.pressed.connect(_on_start_pressed)
 		settings_button.pressed.connect(_on_settings_pressed)
@@ -168,6 +170,7 @@ func _reset_settings() -> void:
 	_cancel_reset_confirmation()
 
 func _on_panel_close_pressed() -> void:
+	_tutorial_open = false
 	settings_menu.hide()
 	settings_content.show()
 	information_content.hide()
@@ -195,15 +198,35 @@ func _on_credits_pressed() -> void:
 	)
 
 func _on_tutorial_pressed() -> void:
-	_show_information(
-		"Tutorial",
-		"Movimento:\nWASD / Frecce\n
-		Interazione:\nE, Z, Spazio, Invio, Click sinistro\n
-		Pausa:\nEsc",
-		tutorial_button
-	)
+	_show_information("Tutorial", _tutorial_text(), tutorial_button)
+	_tutorial_open = true
+
+func _on_input_layout_changed() -> void:
+	if _tutorial_open and is_visible_in_tree() and information_content.is_visible_in_tree():
+		information_text.text = _tutorial_text()
+
+func _tutorial_text() -> String:
+	var interact := ""
+	var pause := ""
+	match InputDevices.layout:
+		InputDevices.Layout.KEYBOARD:
+			return "Movimento:\nWASD / Frecce\n\nInterazione:\nE, Z, Spazio, Invio, Click sinistro\n\nPausa:\nEsc"
+		InputDevices.Layout.PLAYSTATION:
+			interact = "Croce, Quadrato, Cerchio, R2"
+			pause = "Options"
+		InputDevices.Layout.XBOX:
+			interact = "A, X, B, RT"
+			pause = "Menu"
+		InputDevices.Layout.NINTENDO:
+			interact = "B, Y, A, ZR"
+			pause = "+"
+		_:
+			interact = "Pulsanti frontali inferiore, sinistro, destro / grilletto destro"
+			pause = "Start"
+	return "Movimento:\nD-pad / levetta sinistra\n\nInterazione:\n%s\n\nPausa:\n%s" % [interact, pause]
 
 func _show_information(title: String, body: String, return_button: Button) -> void:
+	_tutorial_open = false
 	_set_main_menu_buttons_focusable(false)
 	_panel_return_button = return_button
 	information_title.text = title
