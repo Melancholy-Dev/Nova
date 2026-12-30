@@ -42,7 +42,7 @@ const DIARY_TEXTS: Dictionary = {
 	],
 	7: [
 		"Domenica 1 novembre 2026.\n\nL'inizio di un nuovo mese, di una nuova vita, di una prospettiva. Mi sento come rinata, e mi sono svegliata dopo tanto con la gioia di iniziare una nuova giornata. Da oggi ho deciso che  voglio prendere il cambiamento da una prospettiva diversa, recuperando i miei sogni e riprendendo in mano la mia vita. Il fatto che fossi senza energie era solo una scusa, non volevo che le cose cambiassero perche' era troppo faticoso, ed e' come se io avessi voluto dimostrare di star male, per far vedere agli altri che stavo soffrendo.",
-		"Vedendo quelle persone inseguire le proprie ambizioni a costo della propria vita, mi ha fatto ricordare la mia vecchia me alle superiori, e ho compreso davvero quanto queste fossero importanti. Sara' difficile, ma non posso arrendermi. La mia vita e' appena iniziata.\n Non sara' una grazia divina a salvarmi, se voglio cambiare le cose devo muovere io il primo passo, non posso modificare le azioni e i comportamenti degli altri. Tutti hanno difficolta' e difetti, e bisogna andare avanti comprendendo questo concetto. Non possiamo andare d'accordo con tutti, a prescindere che la colpa sia nostra, loro, o di entrambi. Il mondo e' crudele, ma anche imprevedibile. Quando meno te l'aspetti, potresti trovare una persona che ti accetta cosi' come sei, o magari l'hai avuta sotto i tuoi occhi fino a questo momento, e non te ne sei mai accorto.",
+		"Vedendo quelle persone inseguire le proprie ambizioni a costo della propria vita, mi ha fatto ricordare la mia vecchia me alle superiori, e ho compreso davvero quanto queste fossero importanti. Sara' difficile, ma non posso arrendermi. La mia vita e' appena iniziata. Non sara' una grazia divina a salvarmi, se voglio cambiare le cose devo muovere io il primo passo, non posso modificare le azioni e i comportamenti degli altri. Tutti hanno difficolta' e difetti, e bisogna andare avanti comprendendo questo concetto. Non possiamo andare d'accordo con tutti, a prescindere che la colpa sia nostra, loro, o di entrambi. Il mondo e' crudele, ma anche imprevedibile. Quando meno te l'aspetti, potresti trovare una persona che ti accetta cosi' come sei, o magari l'hai avuta sotto i tuoi occhi fino a questo momento, e non te ne sei mai accorto.",
 		"Uomo, donna, bambino, adulto, introverso, estroverso... Tutti quanti, nessuno escluso, soffriamo allo stesso modo perche' siamo esseri umani, tutti uguali seppur con caratteristiche diverse. Spesso ci concentriamo solo su di noi, e su cio' che ci capita, ma la verita' e' che le difficolta' sono un elemento parte della natura intrinseca della vita. A volte, queste ultime riescono comunque ad avere un effetto positivo. Nel mio caso, da domani ricomincera' gia' la mia solita routine ripetitiva, ma se non stessi vivendo tutto cio', questa domenica non sarebbe poi stata cosi' speciale. Vale anche per la morte. Mercoledi' ho scritto che puo' valorizzare il nostro tempo insieme a qualcuno, ma sono stata generica, perche' lo fa con il concetto stesso di tempo, quindi anche su di noi. Il tempo e' collegato alla fine, che puo' essere vista con il concetto di morte.",
 		"Sapere che da un giorno all'altro potrebbe finire tutto potrebbe mettere ansia, ma allo stesso tempo e' inutile pensarci, perche' succedera' comunque. Bisogna invece dare ogni giorno il meglio di noi stessi, accettando che possiamo cadere o fare errori a causa delle difficolta' che la vita ci manda continuamente. La mia, anzi, la vita di ognuno e' speciale, e di vitale importanza. Anche se ora 'non so', con il tempo e la dedizione mi si apriranno altre strade, perche' la vita e' fatta di scelte e treni che passano in continuazione. Ho potuto scegliere di cambiare una volta, non e' andata bene, ma non vuol dire che sia la fine del mondo. Posso ancora farlo, a partire da oggi.",
 		"Oggi il mio appartamento e' sembrato meno silenzioso. Forse per tutte le cose a cui sto pensando, che mi hanno detto, o che faro' dopo aver scritto questa ultima pagina di diario. Ieri con Halloween, la festa dei morti, ho celebrato il mio addio. Dalla fine pero', nasce sempre qualcos'altro. La cima non era poi cosi' lontana come credevo. Benvenuta, me nuova."
@@ -53,7 +53,6 @@ const DIARY_TEXTS: Dictionary = {
 @export var text1: Label
 @export var text2: Label
 @onready var _state_manager: StateManager = get_tree().get_first_node_in_group("state_manager")
-@onready var _audio_manager: AudioManager = get_tree().get_first_node_in_group("audio_manager")
 
 # Variables
 @export_group("Animation")
@@ -84,6 +83,10 @@ const COMMA_PAUSE_DURATION := 0.2
 
 
 func _ready() -> void:
+	GameEvents.diary_requested.connect(open_diary)
+	GameEvents.diary_reset_requested.connect(_on_diary_reset_requested)
+	GameEvents.ending_started.connect(_on_ending_started)
+	set_process(false)
 	hide()
 	_clear_text()
 
@@ -130,8 +133,6 @@ func _input(event: InputEvent) -> void:
 func open_diary() -> void:
 	if _state_manager == null or not _state_manager.can_open_diary() or visible or _is_animating:
 		return
-	if _audio_manager != null:
-		_audio_manager.play_diary_music()
 	var current_day := clampi(_state_manager.current_day, 1, 7)
 	var day_entries: Array = DIARY_TEXTS.get(current_day, [])
 	_entries = day_entries.duplicate()
@@ -149,11 +150,12 @@ func open_diary() -> void:
 	_set_page_text_opacity(1.0)
 	if _is_rereading:
 		_show_read_spread()
-	_set_player_enabled(false)
+	GameEvents.diary_visibility_changed.emit(true)
+	set_process(true)
 	_is_animating = true
 	modulate = Color(1.0, 1.0, 1.0, 0.0)
 	show()
-	_play_diary_page_turn()
+	GameEvents.diary_page_turn.emit()
 	await _fade_to(1.0)
 	_is_animating = false
 	if _state_manager.is_final_day():
@@ -172,14 +174,10 @@ func close_diary() -> void:
 	_is_animating = true
 	_typing_label = null
 	if _state_manager != null and _state_manager.is_final_day():
-		var scene_manager := get_tree().get_first_node_in_group("scene_manager")
-		if scene_manager != null:
-			await scene_manager.play_ending(self)
-		else:
-			await _fade_to(0.0)
+		GameEvents.ending_requested.emit()
+		await GameEvents.ending_finished
 	else:
-		if _audio_manager != null:
-			_audio_manager.play_scene_music(AudioManager.HOME_SCENE)
+		GameEvents.diary_closed.emit()
 		await _fade_to(0.0)
 	reset_diary()
 
@@ -196,13 +194,13 @@ func reset_diary() -> void:
 		_background = null
 	_clear_text()
 	_entries.clear()
-	_set_player_enabled(true)
+	set_process(false)
+	GameEvents.diary_visibility_changed.emit(false)
 	_is_animating = false
 
 func _advance_diary() -> void:
 	if _next_entry_index >= _entries.size():
-		if _state_manager != null:
-			_state_manager.has_read_diary = true
+		GameEvents.diary_read.emit()
 		close_diary()
 		return
 	if _is_rereading:
@@ -219,11 +217,11 @@ func _advance_diary() -> void:
 		_show_entry(text2, entry)
 	_next_entry_index += 1
 	_entries_on_spread += 1
-	_play_diary_scribble()
+	GameEvents.diary_scribble.emit()
 
 func _turn_to_blank_spread() -> void:
 	_is_animating = true
-	_play_diary_page_turn()
+	GameEvents.diary_page_turn.emit()
 	await _fade_page_text_to(0.0)
 	text1.text = ""
 	text2.text = ""
@@ -234,7 +232,7 @@ func _turn_to_blank_spread() -> void:
 
 func _turn_read_spread() -> void:
 	_is_animating = true
-	_play_diary_page_turn()
+	GameEvents.diary_page_turn.emit()
 	await _fade_page_text_to(0.0)
 	_show_read_spread()
 	_set_page_text_opacity(0.0)
@@ -269,15 +267,13 @@ func _finish_typing() -> void:
 	_typing_label.visible_characters = -1
 	_typing_label = null
 
-func _play_diary_page_turn() -> void:
-	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
-	if audio_manager != null:
-		audio_manager.play_diary_page_turn()
+func _on_diary_reset_requested() -> void:
+	if visible:
+		reset_diary()
 
-func _play_diary_scribble() -> void:
-	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
-	if audio_manager != null:
-		audio_manager.play_diary_scribble()
+func _on_ending_started() -> void:
+	hide()
+	set_process(false)
 
 func _fade_to(alpha: float) -> void:
 	var tween := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -304,13 +300,3 @@ func _clear_text() -> void:
 	if text2 != null:
 		text2.text = ""
 		text2.modulate = Color.WHITE
-
-func _set_player_enabled(enabled: bool) -> void:
-	var player_sprite := get_tree().get_first_node_in_group("player_sprite")
-	if player_sprite == null:
-		return
-	var player := player_sprite.get_parent() as Player
-	if player != null:
-		player.velocity = Vector3.ZERO
-		player.set_physics_process(enabled)
-		player.get_node("Components/InteractComponent").set_process_unhandled_input(enabled)

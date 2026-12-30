@@ -26,6 +26,8 @@ const BUS_SOUND_DELAY_SECONDS := 38.0
 
 
 func _ready() -> void:
+	GameEvents.scene_exiting.connect(_on_scene_exiting)
+	GameEvents.menu_transition_started.connect(_prepare_exit)
 	DialogueManager.dialogue_started.connect(_on_dialogue_started)
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 	city_ambience.bus = "Ambient"
@@ -43,7 +45,10 @@ func fade_city_ambience(volume: float) -> void:
 	_city_fade = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_city_fade.tween_property(city_ambience, "volume_db", volume, AudioManager.FADE_SECONDS)
 
-func prepare_exit() -> void:
+func _on_scene_exiting(_path: String, _keep_music: bool) -> void:
+	_prepare_exit()
+
+func _prepare_exit() -> void:
 	_leaving = true
 	bus_arrival_sound.stop()
 	fade_city_ambience(AudioManager.SILENT_DB)
@@ -66,8 +71,7 @@ func _arrive_bus() -> void:
 		await bus_arrival_sound.finished
 	while _active_dialogues > 0:
 		await DialogueManager.dialogue_ended
-	var scene_manager := get_tree().get_first_node_in_group("scene_manager")
-	await scene_manager.change_scene(BUS_SCENE_PATH)
+	GameEvents.scene_requested.emit(BUS_SCENE_PATH)
 
 func _on_dialogue_started(_resource: DialogueResource) -> void:
 	_active_dialogues += 1

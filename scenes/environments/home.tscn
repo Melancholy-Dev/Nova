@@ -172,10 +172,9 @@ script = ExtResource("7_rawwk")
 [sub_resource type="Resource" id="Resource_6nekb"]
 script = ExtResource("8_rwjdk")
 
-[node name="Home" type="Node3D" unique_id=803359707 node_paths=PackedStringArray("directional_light", "player")]
+[node name="Home" type="Node3D" unique_id=803359707 node_paths=PackedStringArray("directional_light")]
 script = ExtResource("9_4qz7p")
 directional_light = NodePath("Environment/DirectionalLight3D")
-player = NodePath("Player")
 
 [node name="Environment" type="Node3D" parent="." unique_id=2024006495]
 
@@ -391,7 +390,7 @@ dialogue_resource = ExtResource("5_52xvx")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0480552, 0.003818512, -0.45750523)
 shape = SubResource("BoxShape3D_g1ehn")
 
-[node name="Closet" type="StaticBody3D" parent="Objects" unique_id=1607334864 groups=["closet"]]
+[node name="Closet" type="StaticBody3D" parent="Objects" unique_id=1607334864]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -4.5, 0.3, -5.5)
 script = ExtResource("7_5tq28")
 dialogue_resource = ExtResource("8_jwrvq")

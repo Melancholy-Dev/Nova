@@ -65,6 +65,23 @@ const SILENT_DB := -80.0
 
 
 func _ready() -> void:
+	GameEvents.object_interacted.connect(play_object_interaction)
+	GameEvents.footstep.connect(play_footstep)
+	GameEvents.ui_select.connect(play_ui_select)
+	GameEvents.ui_click.connect(play_ui_click)
+	GameEvents.diary_page_turn.connect(play_diary_page_turn)
+	GameEvents.diary_scribble.connect(play_diary_scribble)
+	GameEvents.open_close_requested.connect(_play_open_close)
+	GameEvents.menu_entered.connect(play_menu_music)
+	GameEvents.menu_entered.connect(play_menu_ambience)
+	GameEvents.menu_transition_started.connect(_on_menu_transition_started)
+	GameEvents.scene_exiting.connect(_on_scene_exiting)
+	GameEvents.scene_entered.connect(_on_scene_entered)
+	GameEvents.conversation_requested.connect(_on_conversation_requested)
+	GameEvents.conversation_staged.connect(_on_conversation_staged)
+	GameEvents.diary_visibility_changed.connect(_on_diary_visibility_changed)
+	GameEvents.diary_closed.connect(_on_diary_closed)
+	GameEvents.game_exit_requested.connect(_on_game_exit_requested)
 	ensure_audio_buses()
 	sound_player = AudioStreamPlayer.new()
 	sound_player.name = "Sound"
@@ -110,38 +127,49 @@ func play_sound(stream: AudioStream, volume_db := 0.0) -> void:
 	sound_player.stream = stream
 	sound_player.play()
 
-func play_open_close(opening: AudioStream, closing: AudioStream, action: Callable) -> void:
-	var animation_manager := get_tree().get_first_node_in_group("animation_manager") as AnimationManager
-	if animation_manager == null or animation_manager.animation_player == null:
-		await get_tree().create_timer(OPENING_SOUND_DELAY, false).timeout
-		_open_close_player.stream = opening
-		_open_close_player.play()
-		if action.is_valid():
-			await action.call()
-		_open_close_player.stream = closing
-		_open_close_player.play()
-		return
-
-	if action.is_valid():
-		action.call()
+func _play_open_close(opening: AudioStream, closing: AudioStream) -> void:
 	await get_tree().create_timer(OPENING_SOUND_DELAY, false).timeout
 	_open_close_player.stream = opening
 	_open_close_player.play()
-	await animation_manager.fade_in_finished
-	var animation_player := animation_manager.animation_player
-	while animation_player.current_animation != &"fade_out":
-		await get_tree().process_frame
-	var closing_delay := maxf(
-		animation_player.current_animation_length
-		- animation_player.current_animation_position
-		- closing.get_length()
-		- CLOSING_SOUND_LEAD,
-		0.0
-	)
+	var fade_duration: float = await GameEvents.fade_out_started
+	var closing_delay := maxf(fade_duration - closing.get_length() - CLOSING_SOUND_LEAD, 0.0)
 	if closing_delay > 0.0:
 		await get_tree().create_timer(closing_delay, false).timeout
 	_open_close_player.stream = closing
 	_open_close_player.play()
+
+func _on_menu_transition_started() -> void:
+	fade_out_music(menu_track())
+	stop_ambience()
+
+func _on_scene_exiting(path: String, keep_music: bool) -> void:
+	if not keep_music:
+		fade_out_music(music_track(path, SaveManager.get_current_day()))
+	stop_ambience()
+
+func _on_scene_entered(path: String, keep_music: bool) -> void:
+	if not keep_music:
+		play_scene_music(path)
+	play_scene_ambience(path)
+
+func _on_conversation_requested() -> void:
+	fade_out_music(music_track(BUS_SCENE, SaveManager.get_current_day(), true))
+	stop_ambience()
+
+func _on_conversation_staged(_position: Vector3) -> void:
+	play_scene_music(BUS_SCENE, true)
+	play_scene_ambience(BUS_SCENE)
+
+func _on_diary_visibility_changed(open: bool) -> void:
+	if open:
+		play_diary_music()
+
+func _on_diary_closed() -> void:
+	play_scene_music(HOME_SCENE)
+
+func _on_game_exit_requested() -> void:
+	fade_out_music("", EXIT_FADE_SECONDS)
+	stop_ambience()
 
 func play_object_interaction() -> void:
 	play_sound(OBJECT_INTERACTION)
@@ -231,6 +259,9 @@ func _play_music(track: String, duration := FADE_SECONDS) -> void:
 
 func play_scene_ambience(scene_path: String) -> void:
 	var rain: AudioStream = null
+	if SaveManager.get_current_day() == SaveManager.LAST_DAY:
+		_set_layer(&"rain", null, AMBIENT_BUS, AMBIENCE_VOLUME_DB)
+		return
 	if scene_path in [HOME_SCENE, BUS_SCENE]:
 		rain = RAIN_INSIDE
 	elif scene_path == BUS_STOP_SCENE:

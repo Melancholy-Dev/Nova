@@ -1,7 +1,6 @@
 class_name MainMenu extends Control
 
 # Signals
-signal start_requested
 signal settings_closed
 
 # Nodes
@@ -31,51 +30,24 @@ signal settings_closed
 var _panel_return_button: Button
 
 # Variables
+@export var settings_only_mode := false
 var _main_menu_focus_modes: Dictionary = {}
 var _silent_focus := false
-var settings_only_mode := false
-var _normal_textures: Array[Texture2D] = []
 var game_version: String = ProjectSettings.get_setting(
 	"application/config/version",
 	"1.0"
 )
-var _characters: Array = []
-const HAPPY_TEXTURES := [
-	preload("res://assets/characters/happy/player_happy.png"),
-	preload("res://assets/characters/happy/character_1_happy.png"),
-	preload("res://assets/characters/happy/character_2_happy.png"),
-	preload("res://assets/characters/happy/character_3_happy.png"),
-	preload("res://assets/characters/happy/character_4_happy.png"),
-	preload("res://assets/characters/happy/character_5_happy.png"),
-	preload("res://assets/characters/happy/character_6_happy.png"),
-	preload("res://assets/characters/happy/player_2_happy.png"),
-]
+var _transition_active := false
 
 
 func _ready() -> void:
-	if has_node("Content/Characters"):
-		_characters = [
-			$Content/Characters/Player,
-			$Content/Characters/NPCs/Character1,
-			$Content/Characters/NPCs/Character2,
-			$Content/Characters/NPCs/Character3,
-			$Content/Characters/NPCs/Character4,
-			$Content/Characters/NPCs/Character5,
-			$Content/Characters/NPCs/Character6,
-			$Content/Characters/Player2,
-		]
-
-	for character in _characters:
-		_normal_textures.append(character.texture)
-	game_version_label.text = "v" + game_version + " -\nMelancholy"
-	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
-	if audio_manager != null:
-		audio_manager.ensure_audio_buses()
-	start_button.pressed.connect(_on_start_pressed)
-	settings_button.pressed.connect(_on_settings_pressed)
-	credits_button.pressed.connect(_on_credits_pressed)
-	tutorial_button.pressed.connect(_on_tutorial_pressed)
-	quit_button.pressed.connect(_on_quit_pressed)
+	if not settings_only_mode:
+		game_version_label.text = "v" + game_version + " -\nMelancholy"
+		start_button.pressed.connect(_on_start_pressed)
+		settings_button.pressed.connect(_on_settings_pressed)
+		credits_button.pressed.connect(_on_credits_pressed)
+		tutorial_button.pressed.connect(_on_tutorial_pressed)
+		quit_button.pressed.connect(_on_quit_pressed)
 	panel_close_button.pressed.connect(_on_panel_close_pressed)
 	display_option.add_item("A finestra")
 	display_option.add_item("Schermo intero")
@@ -98,16 +70,20 @@ func _ready() -> void:
 	_connect_volume_control(sound_slider, sound_value, "Sound Effects")
 	_connect_volume_control(ambient_slider, ambient_value, "Ambient")
 	_apply_text_speed(text_speed_slider.value)
-	for button in [start_button, settings_button, credits_button, tutorial_button, quit_button]:
-		_main_menu_focus_modes[button] = button.focus_mode
-	if settings_only_mode:
-		_hide_main_menu_content()
-	elif is_visible_in_tree():
-		focus_start_silently()
-	_connect_ui_audio(self)
-	var state_manager := get_tree().get_first_node_in_group("state_manager")
-	if state_manager != null:
-		refresh_for_day(state_manager.current_day, state_manager.game_completed)
+	if not settings_only_mode:
+		for button in [start_button, settings_button, credits_button, tutorial_button, quit_button]:
+			_main_menu_focus_modes[button] = button.focus_mode
+		_connect_ui_audio($Content)
+		if is_visible_in_tree():
+			focus_start_silently()
+	_connect_ui_audio($SubMenu)
+	if not settings_only_mode:
+		GameEvents.menu_shown.connect(_on_menu_shown)
+		GameEvents.menu_hidden.connect(hide)
+		GameEvents.transition_changed.connect(_on_transition_changed)
+		var state := get_tree().get_first_node_in_group("state_manager")
+		if state != null:
+			refresh_for_day(state.current_day, state.game_completed)
 
 func refresh_for_day(day: int, game_completed: bool = false) -> void:
 	if game_completed:
@@ -116,23 +92,15 @@ func refresh_for_day(day: int, game_completed: bool = false) -> void:
 		start_button.text = "Inizia"
 	else:
 		start_button.text = "Continua"
-	var backdrop := get_node_or_null("Background/Viewport/BusStop")
-	if backdrop != null:
-		backdrop.call("refresh_for_day", day, game_completed, HAPPY_TEXTURES)
-		return
-	var npc_grid := get_node_or_null("Content/Characters/NPCs") as GridContainer
-	if npc_grid == null:
-		push_warning("NPC grid is missing from the main menu")
-		return
+	GameEvents.menu_backdrop_changed.emit(day, game_completed)
 
-	for index in range(_characters.size()):
-		_characters[index].texture = HAPPY_TEXTURES[index] if game_completed else _normal_textures[index]
+func _on_menu_shown(day: int, completed: bool) -> void:
+	refresh_for_day(day, completed)
+	show()
+	focus_start_silently()
 
-	var visible_npc_count := npc_grid.get_child_count() if game_completed else clampi(day - 1, 0, npc_grid.get_child_count())
-	for npc_index in range(npc_grid.get_child_count()):
-		var npc := npc_grid.get_child(npc_index) as CanvasItem
-		if npc != null:
-			npc.visible = npc_index < visible_npc_count
+func _on_transition_changed(active: bool) -> void:
+	_transition_active = active
 
 func _connect_ui_audio(node: Node) -> void:
 	if node is Control and node.focus_mode != Control.FOCUS_NONE:
@@ -145,9 +113,7 @@ func _connect_ui_audio(node: Node) -> void:
 func _play_ui_select() -> void:
 	if _silent_focus:
 		return
-	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
-	if audio_manager != null:
-		audio_manager.play_ui_select()
+	GameEvents.ui_select.emit()
 
 func focus_start_silently() -> void:
 	_silent_focus = true
@@ -155,17 +121,16 @@ func focus_start_silently() -> void:
 	_silent_focus = false
 
 func _play_ui_click() -> void:
-	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
-	if audio_manager != null:
-		audio_manager.play_ui_click()
+	GameEvents.ui_click.emit()
 
 func _on_start_pressed() -> void:
-	start_requested.emit()
+	GameEvents.start_requested.emit()
 
 func _on_settings_pressed() -> void:
 	_refresh_volume_controls()
-	_set_main_menu_buttons_focusable(false)
-	_panel_return_button = settings_button
+	if not settings_only_mode:
+		_set_main_menu_buttons_focusable(false)
+		_panel_return_button = settings_button
 	settings_content.show()
 	information_content.hide()
 	settings_menu.show()
@@ -173,15 +138,8 @@ func _on_settings_pressed() -> void:
 
 func open_settings_only() -> void:
 	settings_only_mode = true
-	_hide_main_menu_content()
 	show()
 	_on_settings_pressed()
-
-func _hide_main_menu_content() -> void:
-	get_node("Background").hide()
-	get_node("Content").hide()
-	if has_node("MenuShade"):
-		$MenuShade.hide()
 
 func close_settings_only() -> void:
 	if settings_only_mode and settings_menu.visible:
@@ -191,11 +149,11 @@ func _on_panel_close_pressed() -> void:
 	settings_menu.hide()
 	settings_content.show()
 	information_content.hide()
-	_set_main_menu_buttons_focusable(true)
 	if settings_only_mode:
 		hide()
 		settings_closed.emit()
 		return
+	_set_main_menu_buttons_focusable(true)
 	if is_instance_valid(_panel_return_button):
 		_panel_return_button.grab_focus()
 
@@ -284,19 +242,14 @@ func _update_volume_label(value: float, value_label: Label) -> void:
 	value_label.text = "%d%%" % roundi(value * 100.0)
 
 func _on_quit_pressed() -> void:
-	var animation_manager := get_tree().get_first_node_in_group("animation_manager")
-	if animation_manager != null:
-		if animation_manager.transition_active:
-			return
-		for button in [start_button, settings_button, credits_button, tutorial_button, quit_button]:
-			button.disabled = true
-		var audio_manager := get_tree().get_first_node_in_group("audio_manager")
-		if audio_manager != null:
-			audio_manager.fade_out_music("", AudioManager.EXIT_FADE_SECONDS)
-			audio_manager.stop_ambience()
-		animation_manager.fade_in_start()
-		var exit_fade := get_tree().create_timer(AudioManager.EXIT_FADE_SECONDS)
-		await animation_manager.fade_in_finished
-		if exit_fade.time_left > 0.0:
-			await exit_fade.timeout
+	if _transition_active:
+		return
+	for button in [start_button, settings_button, credits_button, tutorial_button, quit_button]:
+		button.disabled = true
+	GameEvents.game_exit_requested.emit()
+	GameEvents.fade_in_requested.emit()
+	var exit_fade := get_tree().create_timer(AudioManager.EXIT_FADE_SECONDS)
+	await GameEvents.fade_in_finished
+	if exit_fade.time_left > 0.0:
+		await exit_fade.timeout
 	get_tree().quit()

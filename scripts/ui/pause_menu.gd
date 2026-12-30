@@ -12,16 +12,19 @@ class_name PauseMenu extends CanvasLayer
 @export var background_shade: ColorRect
 
 # Variables
-var _scene_manager: SceneManager
-var _animation_manager: AnimationManager
-var _audio_manager: AudioManager
 var _active_dialogues := 0
+var _game_active := false
+var _transition_active := false
+var _diary_open := false
+var _ending := false
 
 
 func _ready() -> void:
-	_scene_manager = get_tree().get_first_node_in_group("scene_manager")
-	_animation_manager = get_tree().get_first_node_in_group("animation_manager")
-	_audio_manager = get_tree().get_first_node_in_group("audio_manager")
+	GameEvents.scene_entered.connect(_on_scene_entered)
+	GameEvents.menu_shown.connect(_on_menu_shown)
+	GameEvents.transition_changed.connect(_on_transition_changed)
+	GameEvents.diary_visibility_changed.connect(_on_diary_visibility_changed)
+	GameEvents.ending_started.connect(_on_ending_started)
 	DialogueManager.dialogue_started.connect(_on_dialogue_started)
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 	_connect_ui_audio(pause_panel)
@@ -32,7 +35,7 @@ func _ready() -> void:
 	confirm_return_button.pressed.connect(_return_to_main_menu)
 	cancel_return_button.pressed.connect(_cancel_return_to_main_menu)
 	settings_host.settings_closed.connect(_on_settings_closed)
-	visible = false
+	hide()
 
 func _input(event: InputEvent) -> void:
 	if not event is InputEventKey:
@@ -40,18 +43,11 @@ func _input(event: InputEvent) -> void:
 	var key_event := event as InputEventKey
 	if key_event.keycode != KEY_ESCAPE or not key_event.pressed or key_event.echo:
 		return
-	if not _has_active_game_scene():
+	if not _game_active or _ending or _transition_active:
 		return
-	if _scene_manager != null and _scene_manager.ending_screen.visible:
+	if _diary_open and SaveManager.get_current_day() == SaveManager.LAST_DAY:
 		return
-	var diary := get_tree().get_first_node_in_group("diary_panel")
-	if diary != null and diary.visible:
-		var state := get_tree().get_first_node_in_group("state_manager")
-		if state != null and state.is_final_day():
-			return
 	if not get_tree().paused and _active_dialogues > 0:
-		return
-	if _animation_manager != null and _animation_manager.transition_active:
 		return
 	get_viewport().set_input_as_handled()
 	if not get_tree().paused:
@@ -62,9 +58,6 @@ func _input(event: InputEvent) -> void:
 		_cancel_return_to_main_menu()
 	else:
 		_resume_game()
-
-func _has_active_game_scene() -> bool:
-	return _scene_manager != null and _scene_manager.world.get_child_count() > 0
 
 func _open_pause_menu() -> void:
 	pause_panel.show()
@@ -102,8 +95,23 @@ func _cancel_return_to_main_menu() -> void:
 func _return_to_main_menu() -> void:
 	get_tree().paused = false
 	hide()
-	if _scene_manager != null:
-		_scene_manager.abandon_to_main_menu()
+	GameEvents.return_to_menu_requested.emit(false)
+
+func _on_scene_entered(_path: String, _keep_music: bool) -> void:
+	_game_active = true
+
+func _on_menu_shown(_day: int, _completed: bool) -> void:
+	_game_active = false
+	_ending = false
+
+func _on_transition_changed(active: bool) -> void:
+	_transition_active = active
+
+func _on_diary_visibility_changed(open: bool) -> void:
+	_diary_open = open
+
+func _on_ending_started() -> void:
+	_ending = true
 
 func _on_dialogue_started(_resource: DialogueResource) -> void:
 	_active_dialogues += 1
@@ -120,9 +128,7 @@ func _connect_ui_audio(node: Node) -> void:
 		_connect_ui_audio(child)
 
 func _play_ui_select() -> void:
-	if _audio_manager != null:
-		_audio_manager.play_ui_select()
+	GameEvents.ui_select.emit()
 
 func _play_ui_click() -> void:
-	if _audio_manager != null:
-		_audio_manager.play_ui_click()
+	GameEvents.ui_click.emit()

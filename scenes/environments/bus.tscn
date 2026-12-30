@@ -13,7 +13,7 @@
 [ext_resource type="Resource" uid="uid://dob5e41ef1b8u" path="res://dialogues/bus/conversation.dialogue" id="5_hfu36"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_o8o6b"]
 [ext_resource type="Resource" uid="uid://dlko00wekmoya" path="res://dialogues/bus/bus_window.dialogue" id="5_qsuei"]
-[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="6_wro8o"]
+[ext_resource type="Script" uid="uid://ds3kiqbn24kmh" path="res://scripts/environments/bus_conversation_camera.gd" id="6_wro8o"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="7_sppp8"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="8_hfu36"]
 [ext_resource type="PackedScene" uid="uid://clfu4pclm5jdw" path="res://assets/models/glb/bus/bus_curtains.glb" id="9_hpdj3"]
@@ -326,25 +326,22 @@ process_material = SubResource("ParticleProcessMaterial_p8t1o")
 draw_pass_1 = SubResource("RibbonTrailMesh_p8t1o")
 
 [node name="RainSplash3" type="GPUParticles3D" parent="Environment/Rain" unique_id=37658598]
-amount = 2048
+amount = 1024
 lifetime = 0.25
-fixed_fps = 60
 visibility_aabb = AABB(-85, -4, -20, 120, 12, 40)
 process_material = SubResource("ParticleProcessMaterial_hmxqm")
 draw_pass_1 = SubResource("SphereMesh_qsuei")
 
 [node name="RainSplash1" type="GPUParticles3D" parent="Environment/Rain" unique_id=1155002298]
-amount = 2048
+amount = 1024
 lifetime = 0.25
-fixed_fps = 60
 visibility_aabb = AABB(-85, -4, -20, 120, 12, 40)
 process_material = SubResource("ParticleProcessMaterial_hmxqm")
 draw_pass_1 = SubResource("SphereMesh_qsuei")
 
 [node name="RainSplash2" type="GPUParticles3D" parent="Environment/Rain" unique_id=1229482245]
-amount = 2048
+amount = 1024
 lifetime = 0.25
-fixed_fps = 60
 visibility_aabb = AABB(-85, -4, -20, 120, 12, 40)
 process_material = SubResource("ParticleProcessMaterial_hmxqm")
 draw_pass_1 = SubResource("SphereMesh_qsuei")
@@ -384,7 +381,6 @@ size = Vector3(105, 15, 1)
 material = SubResource("ShaderMaterial_4qm8f")
 
 [node name="Bus" type="Node3D" parent="Scene" unique_id=181477366]
-script = ExtResource("18_5b2wx")
 
 [node name="Floor" type="CSGBox3D" parent="Scene/Bus" unique_id=2052715718]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
@@ -729,12 +725,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, -2.5)
 [node name="BusSeat14" parent="Scene/Bus/Seats/Seats2" unique_id=429216943 instance=ExtResource("1_xqgtv")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -18, 0, -2.5)
 
-[node name="SeatsValid" type="StaticBody3D" parent="Scene/Bus/Seats" unique_id=285676603 node_paths=PackedStringArray("player", "main_npc", "phantom_camera")]
+[node name="SeatsValid" type="StaticBody3D" parent="Scene/Bus/Seats" unique_id=285676603 node_paths=PackedStringArray("main_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
 script = ExtResource("15_7x6fk")
-player = NodePath("../../../../Player")
 main_npc = NodePath("../../People/MainNPC")
-phantom_camera = NodePath("../../../../Camera/PhantomCamera3D")
 dialogue_resource = ExtResource("5_hfu36")
 
 [node name="BusSeat1" parent="Scene/Bus/Seats/SeatsValid" unique_id=288788601 instance=ExtResource("1_xqgtv")]
@@ -1066,9 +1060,11 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.2
 [node name="Camera" type="Node3D" parent="." unique_id=266372184]
 
 [node name="Camera3D" type="Camera3D" parent="Camera" unique_id=204742419]
+process_priority = 301
 physics_interpolation_mode = 2
 transform = Transform3D(-0.4226089, -0.38302058, 0.8213597, 0, 0.9063039, 0.42260078, -0.90628755, 0.17860547, -0.38300642, 15.855234, 5.3226185, -2.3213937)
 top_level = true
+script = ExtResource("18_5b2wx")
 
 [node name="PixelArtPostProcess" parent="Camera/Camera3D" unique_id=1995416460 instance=ExtResource("3_jnvd8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)

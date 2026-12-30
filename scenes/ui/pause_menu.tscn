@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b4jgnudl6im4r" path="res://scripts/ui/pause_menu.gd" id="1_p3j8m"]
 [ext_resource type="Theme" uid="uid://djdo5fdcqeh51" path="res://resources/themes/nova_theme.tres" id="2_v8k1n"]
-[ext_resource type="PackedScene" uid="uid://1xfy65dqbtv1" path="res://scenes/ui/main_menu_old.tscn" id="3_q5r2c"]
+[ext_resource type="Script" uid="uid://c6t5p6cqnl1ny" path="res://scripts/ui/main_menu.gd" id="3_ro3c6"]
+[ext_resource type="PackedScene" uid="uid://dqn0suj2jx7gg" path="res://scenes/ui/menu_panel.tscn" id="4_r7qbp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q8x3m"]
 bg_color = Color(0.23921569, 0.09019608, 0.42745098, 1)
@@ -136,5 +137,31 @@ custom_minimum_size = Vector2(480, 56)
 layout_mode = 2
 text = "Annulla"
 
-[node name="SettingsHost" parent="." unique_id=875926143 instance=ExtResource("3_q5r2c")]
+[node name="SettingsHost" type="Control" parent="." node_paths=PackedStringArray("settings_menu", "settings_content", "information_content", "panel_close_button", "display_option", "text_speed_slider", "text_speed_value", "information_title", "information_text", "master_slider", "master_value", "music_slider", "music_value", "sound_slider", "sound_value", "ambient_slider", "ambient_value")]
 visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_ro3c6")
+settings_only_mode = true
+settings_menu = NodePath("SubMenu")
+settings_content = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent")
+information_content = NodePath("SubMenu/CenterContainer/Panel/PanelContent/InformationContent")
+panel_close_button = NodePath("SubMenu/CenterContainer/Panel/PanelContent/PanelCloseButton")
+display_option = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/DisplayRow/DisplayOption")
+text_speed_slider = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/TextSpeedRow/TextSpeedSlider")
+text_speed_value = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/TextSpeedRow/TextSpeedValue")
+information_title = NodePath("SubMenu/CenterContainer/Panel/PanelContent/InformationContent/InformationTitle")
+information_text = NodePath("SubMenu/CenterContainer/Panel/PanelContent/InformationContent/InformationText")
+master_slider = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/MasterRow/MasterSlider")
+master_value = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/MasterRow/MasterValue")
+music_slider = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/MusicRow/MusicSlider")
+music_value = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/MusicRow/MusicValue")
+sound_slider = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/SoundRow/SoundSlider")
+sound_value = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/SoundRow/SoundValue")
+ambient_slider = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/AmbientRow/AmbientSlider")
+ambient_value = NodePath("SubMenu/CenterContainer/Panel/PanelContent/SettingsContent/AmbientRow/AmbientValue")
+
+[node name="SubMenu" parent="SettingsHost" instance=ExtResource("4_r7qbp")]

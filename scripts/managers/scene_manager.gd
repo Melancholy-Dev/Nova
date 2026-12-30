@@ -1,50 +1,42 @@
 class_name SceneManager extends Node
 
 # Nodes
-@export var main_menu: MainMenu
 @export var world: Node3D
-@export var animation_manager: AnimationManager
 @export var ending_screen: ColorRect
 @export var ending_video: VideoStreamPlayer
 
 # Variables
-var _scene_transition_pending := false
 const HOME_SCENE_PATH := "res://scenes/environments/home.tscn"
+var _scene_transition_pending := false
+var _transition_active := false
 
 
 func _ready() -> void:
-	main_menu.start_requested.connect(_on_start_requested)
+	GameEvents.start_requested.connect(_on_start_requested)
+	GameEvents.scene_requested.connect(change_scene)
+	GameEvents.return_to_menu_requested.connect(_transition_to_main_menu)
+	GameEvents.ending_requested.connect(_play_ending)
+	GameEvents.transition_changed.connect(_on_transition_changed)
 	_start_menu.call_deferred()
 
 func _start_menu() -> void:
-	var duration := animation_manager.animation_player.get_animation(&"fade_out").length
-	var audio_manager := get_tree().get_first_node_in_group("audio_manager") as AudioManager
-	if audio_manager != null:
-		audio_manager.play_menu_music(duration)
-		audio_manager.play_menu_ambience(duration)
-	animation_manager.fade_out_start()
+	GameEvents.menu_entered.emit(AudioManager.FADE_SECONDS)
+	GameEvents.fade_out_requested.emit()
 
 func _on_start_requested() -> void:
-	if _scene_transition_pending or animation_manager.transition_active:
+	if _scene_transition_pending or _transition_active:
 		return
-	var state_manager := get_tree().get_first_node_in_group("state_manager")
-	if state_manager != null:
-		state_manager.begin_play()
-	await change_scene(HOME_SCENE_PATH)
+	GameEvents.play_started.emit()
+	change_scene(HOME_SCENE_PATH)
 
-func return_to_main_menu() -> void:
-	await _transition_to_main_menu(true)
-
-func abandon_to_main_menu() -> void:
-	await _transition_to_main_menu(false)
-
-func play_ending(diary: Control) -> void:
+func _play_ending() -> void:
 	if _scene_transition_pending:
+		call_deferred("_finish_ending")
 		return
 	_scene_transition_pending = true
-	animation_manager.fade_in_start()
-	await animation_manager.fade_in_finished
-	diary.hide()
+	GameEvents.fade_in_requested.emit()
+	await GameEvents.fade_in_finished
+	GameEvents.ending_started.emit()
 	ending_screen.show()
 	ending_video.loop = false
 	ending_video.bus = AudioManager.MUSIC_BUS
@@ -55,49 +47,35 @@ func play_ending(diary: Control) -> void:
 			ending_video.play()
 		else:
 			push_warning("The ending video could not be loaded")
-	animation_manager.fade_out_start()
+	GameEvents.fade_out_requested.emit()
 	if ending_video.is_playing():
 		await ending_video.finished
-	if animation_manager.transition_active:
-		await animation_manager.fade_out_finished
+	if _transition_active:
+		await GameEvents.fade_out_finished
 	_scene_transition_pending = false
-	await return_to_main_menu()
+	await _transition_to_main_menu(true)
+	GameEvents.ending_finished.emit()
 
 func _transition_to_main_menu(advance_day: bool) -> void:
 	if _scene_transition_pending:
 		return
-	var state_manager := get_tree().get_first_node_in_group("state_manager")
-	if state_manager == null:
-		push_warning("StateManager group is missing")
-		return
 	_scene_transition_pending = true
 	if advance_day:
-		state_manager.advance_day()
-	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
-	if audio_manager != null:
-		audio_manager.fade_out_music(audio_manager.menu_track())
-		audio_manager.stop_ambience()
-	_prepare_bus_stop_exit()
-	animation_manager.fade_in_start()
-	await animation_manager.fade_in_finished
+		GameEvents.day_advance_requested.emit()
+	GameEvents.menu_transition_started.emit()
+	GameEvents.fade_in_requested.emit()
+	await GameEvents.fade_in_finished
 	await get_tree().create_timer(AudioManager.TRANSITION_SILENCE_SECONDS).timeout
 	if ending_screen.visible:
 		ending_screen.hide()
 		ending_video.stop()
-	var diary := get_tree().get_first_node_in_group("diary_panel")
-	if diary != null and diary.visible:
-		diary.reset_diary()
-	for child in world.get_children():
-		world.remove_child(child)
-		child.queue_free()
-	main_menu.refresh_for_day(state_manager.current_day, state_manager.game_completed)
-	main_menu.visible = true
-	main_menu.focus_start_silently()
-	if audio_manager != null:
-		audio_manager.play_menu_music()
-		audio_manager.play_menu_ambience()
-	animation_manager.fade_out_start()
-	await animation_manager.fade_out_finished
+	GameEvents.diary_reset_requested.emit()
+	_clear_world()
+	var state := get_tree().get_first_node_in_group("state_manager")
+	GameEvents.menu_shown.emit(state.current_day, state.game_completed)
+	GameEvents.menu_entered.emit(AudioManager.FADE_SECONDS)
+	GameEvents.fade_out_requested.emit()
+	await GameEvents.fade_out_finished
 	_scene_transition_pending = false
 
 func change_scene(scene_path: String) -> void:
@@ -109,34 +87,26 @@ func change_scene(scene_path: String) -> void:
 		return
 
 	_scene_transition_pending = true
-	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
 	var keep_music := scene_path == AudioManager.BUS_SCENE and world.get_child_count() > 0 and world.get_child(0) is BusStop
-	if audio_manager != null:
-		if not keep_music:
-			var track := AudioManager.music_track(scene_path, SaveManager.get_current_day())
-			audio_manager.fade_out_music(track)
-		audio_manager.stop_ambience()
-	_prepare_bus_stop_exit()
-	animation_manager.fade_in_start()
-	await animation_manager.fade_in_finished
+	GameEvents.scene_exiting.emit(scene_path, keep_music)
+	GameEvents.fade_in_requested.emit()
+	await GameEvents.fade_in_finished
 	if not keep_music:
 		await get_tree().create_timer(AudioManager.TRANSITION_SILENCE_SECONDS).timeout
-	main_menu.visible = false
-	for child in world.get_children():
-		world.remove_child(child)
-		child.queue_free()
-	var scene := packed_scene.instantiate()
-	world.add_child(scene)
-	if audio_manager != null:
-		if not keep_music:
-			audio_manager.play_scene_music(scene_path)
-		audio_manager.play_scene_ambience(scene_path)
-	animation_manager.fade_out_start()
-	await animation_manager.fade_out_finished
+	GameEvents.menu_hidden.emit()
+	_clear_world()
+	world.add_child(packed_scene.instantiate())
+	GameEvents.scene_entered.emit(scene_path, keep_music)
+	GameEvents.fade_out_requested.emit()
+	await GameEvents.fade_out_finished
 	_scene_transition_pending = false
 
-func _prepare_bus_stop_exit() -> void:
-	if world.get_child_count() > 0:
-		var bus_stop := world.get_child(0) as BusStop
-		if bus_stop != null:
-			bus_stop.prepare_exit()
+func _clear_world() -> void:
+	for child in world.get_children():
+		child.free()
+
+func _on_transition_changed(active: bool) -> void:
+	_transition_active = active
+
+func _finish_ending() -> void:
+	GameEvents.ending_finished.emit()

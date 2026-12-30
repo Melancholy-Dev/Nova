@@ -1,5 +1,6 @@
 class_name StateManager extends Node
 
+# Variables
 var current_day: int:
 	get:
 		return SaveManager.get_current_day()
@@ -15,6 +16,31 @@ var has_eaten := false
 var has_eaten_dinner := false
 var has_changed_clothes := false
 var has_read_diary := false
+
+
+func _ready() -> void:
+	GameEvents.play_started.connect(begin_play)
+	GameEvents.day_advance_requested.connect(advance_day)
+	GameEvents.meal_consumed.connect(_on_meal_consumed)
+	GameEvents.clothes_change_applied.connect(_on_clothes_change_applied)
+	GameEvents.evening_started.connect(_on_evening_started)
+	GameEvents.diary_read.connect(_on_diary_read)
+
+func _on_meal_consumed() -> void:
+	if is_evening:
+		has_eaten_dinner = true
+	else:
+		has_eaten = true
+
+func _on_clothes_change_applied() -> void:
+	has_changed_clothes = not has_changed_clothes
+	GameEvents.outfit_changed.emit(has_changed_clothes)
+
+func _on_evening_started() -> void:
+	is_evening = true
+
+func _on_diary_read() -> void:
+	has_read_diary = true
 
 func is_player_dressed() -> bool:
 	return has_changed_clothes

@@ -115,11 +115,6 @@ func _ready() -> void:
 
 
 
-func _process(_delta: float) -> void:
-	if is_instance_valid(dialogue_line):
-		progress.visible = not dialogue_label.is_typing and dialogue_line.responses.size() == 0 and not dialogue_line.has_tag("voice")
-
-
 func _unhandled_input(_event: InputEvent) -> void:
 	# Only the balloon is allowed to handle input while it's showing
 	if will_block_other_input:
@@ -178,6 +173,8 @@ func apply_dialogue_line() -> void:
 	if not dialogue_line.text.is_empty():
 		dialogue_label.type_out()
 		await dialogue_label.finished_typing
+
+	progress.visible = dialogue_line.responses.size() == 0 and not dialogue_line.has_tag("voice")
 
 	# Wait for next line
 	if dialogue_line.has_tag("voice"):
@@ -271,15 +268,11 @@ func _on_response_selected(_response: Variant) -> void:
 
 
 func _play_ui_select() -> void:
-	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
-	if audio_manager != null:
-		audio_manager.play_ui_select()
+	GameEvents.ui_select.emit()
 
 
 func _play_ui_click() -> void:
-	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
-	if audio_manager != null:
-		audio_manager.play_ui_click()
+	GameEvents.ui_click.emit()
 
 
 func _on_responses_menu_response_selected(response: DialogueResponse) -> void:

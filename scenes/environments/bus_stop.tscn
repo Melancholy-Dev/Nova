@@ -200,9 +200,9 @@ light_energy = 0.5
 shadow_enabled = true
 
 [node name="RainSplash" type="GPUParticles3D" parent="Environment" unique_id=124434828]
-amount = 2048
+amount = 1024
 lifetime = 0.25
-fixed_fps = 60
+fixed_fps = 30
 visibility_aabb = AABB(-35, -4, -16, 75, 12, 27)
 process_material = SubResource("ParticleProcessMaterial_c0a4e")
 draw_pass_1 = SubResource("SphereMesh_6h015")

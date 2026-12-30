@@ -2,24 +2,10 @@ class_name Fridge extends Interactable
 
 
 func eat() -> void:
-	if state_manager != null and state_manager.is_final_day() and not state_manager.is_evening:
+	if state_manager.is_final_day() and not state_manager.is_evening:
 		return
-	var animation_manager := get_tree().get_first_node_in_group("animation_manager")
-	if state_manager == null or animation_manager == null:
-		push_warning("StateManager or AnimationManager group is missing")
-		return
-	var action := Callable(self, "_eat_after_open").bind(animation_manager)
-	var audio_manager := get_tree().get_first_node_in_group("audio_manager")
-	if audio_manager != null:
-		await audio_manager.play_open_close(AudioManager.FRIDGE_OPEN, AudioManager.FRIDGE_CLOSE, action)
-	else:
-		await action.call()
-
-func _eat_after_open(animation_manager: AnimationManager) -> void:
-	animation_manager.fade_in_start()
-	await animation_manager.fade_in_finished
-	if state_manager.is_evening:
-		state_manager.has_eaten_dinner = true
-	else:
-		state_manager.has_eaten = true
-	animation_manager.fade_out_start()
+	GameEvents.open_close_requested.emit(AudioManager.FRIDGE_OPEN, AudioManager.FRIDGE_CLOSE)
+	GameEvents.fade_in_requested.emit()
+	await GameEvents.fade_in_finished
+	GameEvents.meal_consumed.emit()
+	GameEvents.fade_out_requested.emit()

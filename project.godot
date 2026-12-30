@@ -25,6 +25,7 @@ config/icon="uid://dfnqr03gkuaik"
 
 [autoload]
 
+GameEvents="*res://scripts/managers/game_events.gd"
 PhantomCameraManager="*uid://duq6jhf6unyis"
 DialogueManager="*uid://c3rodes2l3gxb"
 SaveManager="*res://scripts/managers/save_manager.gd"
@@ -66,12 +67,7 @@ import/blender/enabled=false
 
 [global_group]
 
-player_sprite=""
-scene_manager=""
-animation_manager=""
-audio_manager=""
 state_manager=""
-closet=""
 
 [input]
 

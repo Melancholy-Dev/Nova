@@ -13,7 +13,7 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lbhrr"]
 shader = ExtResource("3_lnu2h")
 shader_parameter/center = Vector2(0.5, 0.5)
-shader_parameter/radius = 2.5
+shader_parameter/radius = 0.0
 shader_parameter/pixel_size = 20.0
 shader_parameter/resolution = Vector2(1920, 1080)
 shader_parameter/dither_offset = Vector2(100, 50)
@@ -81,21 +81,19 @@ _data = {
 
 [node name="Managers" type="Node" parent="." unique_id=1594746143]
 
-[node name="SceneManager" type="Node" parent="Managers" unique_id=2076143890 node_paths=PackedStringArray("main_menu", "world", "animation_manager", "ending_screen", "ending_video") groups=["scene_manager"]]
+[node name="SceneManager" type="Node" parent="Managers" unique_id=2076143890 node_paths=PackedStringArray("world", "ending_screen", "ending_video")]
 unique_name_in_owner = true
 script = ExtResource("1_lbhrr")
-main_menu = NodePath("../../UILayers/MainMenu")
 world = NodePath("../../World")
-animation_manager = NodePath("../AnimationManager")
 ending_screen = NodePath("../../UILayers/EndingVideo")
 ending_video = NodePath("../../UILayers/EndingVideo/Frame/Video")
 
-[node name="AnimationManager" type="Node" parent="Managers" unique_id=816020297 node_paths=PackedStringArray("animation_player") groups=["animation_manager"]]
+[node name="AnimationManager" type="Node" parent="Managers" unique_id=816020297 node_paths=PackedStringArray("animation_player")]
 unique_name_in_owner = true
 script = ExtResource("1_yqjtg")
 animation_player = NodePath("../../UILayers/Transitions/AnimationPlayer")
 
-[node name="AudioManager" type="Node" parent="Managers" unique_id=661747349 groups=["audio_manager"]]
+[node name="AudioManager" type="Node" parent="Managers" unique_id=661747349]
 unique_name_in_owner = true
 script = ExtResource("3_p57ef")
 
