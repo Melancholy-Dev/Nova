@@ -4,7 +4,7 @@
 [ext_resource type="Theme" uid="uid://djdo5fdcqeh51" path="res://resources/themes/nova_theme.tres" id="2_c6pds"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="2_ujumt"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_c6pds"]
-[ext_resource type="Texture2D" uid="uid://dxud1yle7ehu4" path="res://assets/ui/arrow.png" id="4_c6pds"]
+[ext_resource type="Texture2D" uid="uid://dxud1yle7ehu4" path="res://assets/ui/indicators/arrow.png" id="4_c6pds"]
 
 [sub_resource type="Animation" id="Animation_nlsx6"]
 length = 0.001

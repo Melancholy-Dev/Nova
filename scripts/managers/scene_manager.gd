@@ -14,9 +14,18 @@ const HOME_SCENE_PATH := "res://scenes/environments/home.tscn"
 
 func _ready() -> void:
 	main_menu.start_requested.connect(_on_start_requested)
+	_start_menu.call_deferred()
+
+func _start_menu() -> void:
+	var duration := animation_manager.animation_player.get_animation(&"fade_out").length
+	var audio_manager := get_tree().get_first_node_in_group("audio_manager") as AudioManager
+	if audio_manager != null:
+		audio_manager.play_menu_music(duration)
+		audio_manager.play_menu_ambience(duration)
+	animation_manager.fade_out_start()
 
 func _on_start_requested() -> void:
-	if _scene_transition_pending:
+	if _scene_transition_pending or animation_manager.transition_active:
 		return
 	var state_manager := get_tree().get_first_node_in_group("state_manager")
 	if state_manager != null:

@@ -83,8 +83,6 @@ func _ready() -> void:
 	_diary_sound_player.bus = SOUND_BUS
 	_diary_sound_player.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(_diary_sound_player)
-	play_menu_music()
-	play_menu_ambience()
 
 func ensure_audio_buses() -> void:
 	_ensure_audio_bus(MUSIC_BUS)
@@ -197,12 +195,12 @@ static func music_track(scene_path: String, day: int, conversation := false) -> 
 func menu_track() -> String:
 	return DIARY_TRACK if SaveManager.get_game_completed() else "main_menu"
 
-func play_menu_music() -> void:
-	_play_music(menu_track())
+func play_menu_music(duration := FADE_SECONDS) -> void:
+	_play_music(menu_track(), duration)
 
-func play_menu_ambience() -> void:
+func play_menu_ambience(duration := FADE_SECONDS) -> void:
 	var rain: AudioStream = null if SaveManager.get_game_completed() else RAIN_OUTSIDE
-	_set_layer(&"rain", rain, AMBIENT_BUS, AMBIENCE_VOLUME_DB)
+	_set_layer(&"rain", rain, AMBIENT_BUS, AMBIENCE_VOLUME_DB, false, duration)
 
 func fade_out_music(next_track := "", duration := FADE_SECONDS) -> void:
 	var current: Dictionary = _layers.get(&"music", {})
@@ -222,14 +220,14 @@ func play_scene_music(scene_path: String, conversation := false) -> void:
 	if not track.is_empty():
 		_play_music(track)
 
-func _play_music(track: String) -> void:
+func _play_music(track: String, duration := FADE_SECONDS) -> void:
 	var stream := load(MUSIC_ROOT + track + ".wav") as AudioStream
 	if stream != null:
 		var start_at := _resume_position if track == _resume_track else 0.0
 		_resume_track = ""
-		if start_at + FADE_SECONDS + MUSIC_LOOP_FADE_SECONDS >= stream.get_length():
+		if start_at + duration + MUSIC_LOOP_FADE_SECONDS >= stream.get_length():
 			start_at = 0.0
-		_set_layer(&"music", stream, MUSIC_BUS, 0.0, false, FADE_SECONDS, start_at)
+		_set_layer(&"music", stream, MUSIC_BUS, 0.0, false, duration, start_at)
 
 func play_scene_ambience(scene_path: String) -> void:
 	var rain: AudioStream = null

@@ -1,8 +1,8 @@
 [gd_resource type="Theme" format=3 uid="uid://djdo5fdcqeh51"]
 
 [ext_resource type="FontFile" uid="uid://bbcuecdkcfba8" path="res://assets/fonts/public_pixel.ttf" id="1_fbhnf"]
-[ext_resource type="Texture2D" path="res://assets/ui/circle.png" id="2_b1l4u"]
-[ext_resource type="Texture2D" path="res://assets/ui/circle_highlight.png" id="3_ujnt6"]
+[ext_resource type="Texture2D" uid="uid://curx7ixcqcs6k" path="res://assets/ui/indicators/circle.png" id="2_b1l4u"]
+[ext_resource type="Texture2D" uid="uid://xvtifrv5ua8b" path="res://assets/ui/indicators/circle_highlight.png" id="3_ujnt6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqqt6"]
 content_margin_left = 24.0

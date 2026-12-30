@@ -13,7 +13,7 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lbhrr"]
 shader = ExtResource("3_lnu2h")
 shader_parameter/center = Vector2(0.5, 0.5)
-shader_parameter/radius = 0.0
+shader_parameter/radius = 2.5
 shader_parameter/pixel_size = 20.0
 shader_parameter/resolution = Vector2(1920, 1080)
 shader_parameter/dither_offset = Vector2(100, 50)
