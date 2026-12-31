@@ -15,7 +15,7 @@ func _ready() -> void:
 	var state := get_tree().get_first_node_in_group("state_manager")
 	if state == null:
 		return
-	var day := clampi(state.current_day, 1, TEXTURES.size())
+	var day := clampi(state.play_day, 1, TEXTURES.size())
 	texture = TEXTURES[day - 1]
 	var material := material_override as StandardMaterial3D
 	if material != null:

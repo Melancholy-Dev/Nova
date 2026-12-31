@@ -133,7 +133,7 @@ func _input(event: InputEvent) -> void:
 func open_diary() -> void:
 	if _state_manager == null or not _state_manager.can_open_diary() or visible or _is_animating:
 		return
-	var current_day := clampi(_state_manager.current_day, 1, 7)
+	var current_day := clampi(_state_manager.play_day, 1, 7)
 	var day_entries: Array = DIARY_TEXTS.get(current_day, [])
 	_entries = day_entries.duplicate()
 	_auto_advance = _state_manager.is_final_day() and not _state_manager.is_evening

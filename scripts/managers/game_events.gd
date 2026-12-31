@@ -2,8 +2,8 @@ extends Node #Singleton Autoload
 
 @warning_ignore_start("unused_signal")
 
-signal start_requested
-signal play_started
+signal start_requested(day: int)
+signal play_started(day: int)
 signal interaction_requested(target: StaticBody3D)
 signal object_interacted
 signal footstep

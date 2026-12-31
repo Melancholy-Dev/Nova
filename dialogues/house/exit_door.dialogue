@@ -6,7 +6,7 @@ elif state_manager.is_evening:
 	Sono appena tornata a casa... Non ho ne motivo ne le forze necessarie per uscire di nuovo.
 	Prima di dormire dovrei cenare, cambiarmi e scrivere sul diario.
 	=> END
-elif state_manager.current_day == 6:
+elif state_manager.play_day == 6:
 	...
 	Oggi è l'ultimo giorno, finalmente.
 	Alla fine, quelle persone sul bus sono riuscite a rendere questi giorni un po' più leggeri.
@@ -15,13 +15,13 @@ elif state_manager.current_day == 6:
 	Probabilmente non è quello, ho la sensazione di essere stata un po' meno sola, tutto qua.
 	Mi chiedo se anche oggi incontrerò qualcuno.
 	=> leave_confermation
-elif state_manager.current_day >= 4:
+elif state_manager.play_day >= 4:
 	...
 	Basta...
 	...
 	Vero, non ho altra scelta.
 	=> leave_confermation
-elif state_manager.current_day >= 2:
+elif state_manager.play_day >= 2:
 	...
 	Non voglio uscire...
 	Ma che dico, non ho altra scelta, no?
@@ -38,7 +38,7 @@ else:
 if state_manager.can_leave_home():
 	Ho fatto colazione e mi sono cambiata.
 	È ora di uscire. Vado alla fermata?
-	- Si, esco
+	- Sì, esco
 		do leave()
 	- Non ancora
 		=> END

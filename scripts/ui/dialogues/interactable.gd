@@ -19,4 +19,4 @@ func _on_interaction_requested(target: StaticBody3D) -> void:
 	DialogueManager.show_dialogue_balloon(dialogue_resource, dialogue_cue, [self])
 
 func get_current_day() -> int:
-	return state_manager.current_day
+	return state_manager.play_day

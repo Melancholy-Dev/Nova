@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://cvhbnpav3386j" path="res://assets/characters/main_characters/character_4.png" id="7_8g5eo"]
 [ext_resource type="Texture2D" uid="uid://de363gxqwviab" path="res://assets/characters/main_characters/character_5.png" id="8_7suek"]
 [ext_resource type="Texture2D" uid="uid://dnfnjrcryfwrd" path="res://assets/characters/main_characters/character_6.png" id="9_7suek"]
+[ext_resource type="Texture2D" uid="uid://rj0wo8kmtou5" path="res://assets/ui/final_letter.jpg" id="14_n4uci"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p7k3m"]
 resource_local_to_scene = true
@@ -98,7 +99,7 @@ texture_filter = 0
 stencil_mode = 3
 stencil_flags = 2
 
-[node name="MainMenu" type="Control" unique_id=1131343342 node_paths=PackedStringArray("start_button", "settings_button", "credits_button", "tutorial_button", "quit_button", "settings_menu", "settings_content", "information_content", "panel_close_button", "reset_button", "reset_confirmation", "confirm_reset_button", "cancel_reset_button", "display_option", "text_speed_slider", "text_speed_value", "information_title", "information_text", "master_slider", "master_value", "music_slider", "music_value", "sound_slider", "sound_value", "ambient_slider", "ambient_value", "game_version_label")]
+[node name="MainMenu" type="Control" unique_id=1131343342 node_paths=PackedStringArray("start_button", "day_selection_button", "day_selection", "day_buttons", "day_selection_close", "settings_button", "credits_button", "tutorial_button", "quit_button", "settings_menu", "settings_content", "information_content", "panel_close_button", "reset_button", "reset_confirmation", "confirm_reset_button", "cancel_reset_button", "display_option", "text_speed_slider", "text_speed_value", "information_title", "information_text", "master_slider", "master_value", "music_slider", "music_value", "sound_slider", "sound_value", "ambient_slider", "ambient_value", "game_version_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -108,6 +109,10 @@ grow_vertical = 2
 theme = ExtResource("2_q7m5c")
 script = ExtResource("1_v8h3n")
 start_button = NodePath("Content/Menu/Buttons/StartButton")
+day_selection_button = NodePath("Content/Menu/Buttons/DaySelectionButton")
+day_selection = NodePath("DaySelection")
+day_buttons = NodePath("DaySelection/CenterContainer/Row/Panel/Margins/Content/Days")
+day_selection_close = NodePath("DaySelection/CenterContainer/Row/Panel/Margins/Content/CloseButton")
 settings_button = NodePath("Content/Menu/Buttons/SettingsButton")
 credits_button = NodePath("Content/Menu/Buttons/CreditsButton")
 tutorial_button = NodePath("Content/Menu/Buttons/TutorialButton")
@@ -265,7 +270,7 @@ theme_override_constants/margin_bottom = 48
 [node name="Menu" type="VBoxContainer" parent="Content" unique_id=16586871]
 layout_mode = 2
 size_flags_horizontal = 0
-theme_override_constants/separation = 145
+theme_override_constants/separation = 80
 alignment = 1
 
 [node name="Title" type="TextureRect" parent="Content/Menu" unique_id=126661310]
@@ -273,8 +278,6 @@ custom_minimum_size = Vector2(480, 200)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-offset_transform_enabled = true
-offset_transform_position_ratio = Vector2(0, 0.25)
 mouse_filter = 2
 texture = ExtResource("3_otr3d")
 expand_mode = 1
@@ -307,6 +310,13 @@ custom_minimum_size = Vector2(420, 76)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Gioca"
+
+[node name="DaySelectionButton" type="Button" parent="Content/Menu/Buttons" unique_id=1850217124]
+visible = false
+custom_minimum_size = Vector2(420, 76)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Seleziona giorno"
 
 [node name="SettingsButton" type="Button" parent="Content/Menu/Buttons" unique_id=889044227]
 custom_minimum_size = Vector2(420, 76)
@@ -342,6 +352,77 @@ Melancholy"
 
 [node name="SubMenu" parent="." unique_id=690361395 instance=ExtResource("1_bmnry")]
 layout_mode = 1
+
+[node name="DaySelection" type="Control" parent="." unique_id=470423614]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Shade" type="ColorRect" parent="DaySelection" unique_id=1355579223]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01, 0.008, 0.02, 0.78)
+
+[node name="CenterContainer" type="CenterContainer" parent="DaySelection" unique_id=899878812]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="DaySelection/CenterContainer" unique_id=902368550]
+layout_mode = 2
+theme_override_constants/separation = 80
+
+[node name="Panel" type="PanelContainer" parent="DaySelection/CenterContainer/Row" unique_id=1801287096]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Margins" type="MarginContainer" parent="DaySelection/CenterContainer/Row/Panel" unique_id=1665728104]
+layout_mode = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 48
+
+[node name="Content" type="VBoxContainer" parent="DaySelection/CenterContainer/Row/Panel/Margins" unique_id=203733283]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Title" type="Label" parent="DaySelection/CenterContainer/Row/Panel/Margins/Content" unique_id=1349273141]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Seleziona giorno"
+horizontal_alignment = 1
+
+[node name="Days" type="GridContainer" parent="DaySelection/CenterContainer/Row/Panel/Margins/Content" unique_id=748818300]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 24
+columns = 2
+
+[node name="CloseButton" type="Button" parent="DaySelection/CenterContainer/Row/Panel/Margins/Content" unique_id=1884873590]
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+text = "Indietro"
+
+[node name="Letter" type="TextureRect" parent="DaySelection/CenterContainer/Row" unique_id=997961383]
+custom_minimum_size = Vector2(650, 920)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("14_n4uci")
+expand_mode = 1
+stretch_mode = 5
 
 [editable path="Background/Viewport/BusStop"]
 [editable path="Background/Viewport/BusStop/Player"]

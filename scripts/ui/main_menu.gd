@@ -5,6 +5,10 @@ signal settings_closed
 
 # Nodes
 @export var start_button: Button
+@export var day_selection_button: Button
+@export var day_selection: Control
+@export var day_buttons: GridContainer
+@export var day_selection_close: Button
 @export var settings_button: Button
 @export var credits_button: Button
 @export var tutorial_button: Button
@@ -50,6 +54,15 @@ func _ready() -> void:
 		InputDevices.layout_changed.connect(_on_input_layout_changed)
 		game_version_label.text = "v" + game_version + " -\nMelancholy"
 		start_button.pressed.connect(_on_start_pressed)
+		day_selection_button.pressed.connect(_open_day_selection)
+		day_selection_close.pressed.connect(_close_day_selection)
+		for day in range(1, SaveManager.LAST_DAY + 1):
+			var button := Button.new()
+			button.custom_minimum_size = Vector2(220, 76)
+			button.text = "Giorno %d" % day
+			button.pressed.connect(_on_day_pressed.bind(day))
+			day_buttons.add_child(button)
+		_connect_ui_audio(day_selection)
 		settings_button.pressed.connect(_on_settings_pressed)
 		credits_button.pressed.connect(_on_credits_pressed)
 		tutorial_button.pressed.connect(_on_tutorial_pressed)
@@ -68,7 +81,7 @@ func _ready() -> void:
 	_connect_volume_control(ambient_slider, ambient_value, "Ambient")
 	_refresh_settings_controls()
 	if not settings_only_mode:
-		for button in [start_button, settings_button, credits_button, tutorial_button, quit_button]:
+		for button in [start_button, day_selection_button, settings_button, credits_button, tutorial_button, quit_button]:
 			_main_menu_focus_modes[button] = button.focus_mode
 		_connect_ui_audio($Content)
 		if is_visible_in_tree():
@@ -83,6 +96,7 @@ func _ready() -> void:
 			refresh_for_day(state.current_day, state.game_completed)
 
 func refresh_for_day(day: int, game_completed: bool = false) -> void:
+	day_selection_button.visible = SaveManager.day_selection_unlocked
 	if game_completed:
 		start_button.text = "Ricomincia"
 	elif day == 1:
@@ -121,7 +135,23 @@ func _play_ui_click() -> void:
 	GameEvents.ui_click.emit()
 
 func _on_start_pressed() -> void:
-	GameEvents.start_requested.emit()
+	GameEvents.start_requested.emit(0)
+
+func _open_day_selection() -> void:
+	_set_main_menu_buttons_focusable(false)
+	day_selection.show()
+	(day_buttons.get_child(0) as Button).grab_focus()
+
+func _close_day_selection() -> void:
+	day_selection.hide()
+	_set_main_menu_buttons_focusable(true)
+	day_selection_button.grab_focus()
+
+func _on_day_pressed(day: int) -> void:
+	if _transition_active:
+		return
+	_close_day_selection()
+	GameEvents.start_requested.emit(day)
 
 func _on_settings_pressed() -> void:
 	_refresh_settings_controls()
@@ -146,7 +176,12 @@ func close_settings_only() -> void:
 			_on_panel_close_pressed()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not settings_only_mode and reset_confirmation.is_visible_in_tree() and event.is_action_pressed("ui_cancel"):
+	if settings_only_mode or not event.is_action_pressed("ui_cancel"):
+		return
+	if day_selection.is_visible_in_tree():
+		_close_day_selection()
+		get_viewport().set_input_as_handled()
+	elif reset_confirmation.is_visible_in_tree():
 		_cancel_reset_confirmation()
 		get_viewport().set_input_as_handled()
 
@@ -237,7 +272,7 @@ func _show_information(title: String, body: String, return_button: Button) -> vo
 	panel_close_button.grab_focus()
 
 func _set_main_menu_buttons_focusable(focusable: bool) -> void:
-	for button in [start_button, settings_button, credits_button, tutorial_button, quit_button]:
+	for button in [start_button, day_selection_button, settings_button, credits_button, tutorial_button, quit_button]:
 		button.focus_mode = _main_menu_focus_modes[button] if focusable else Control.FOCUS_NONE
 
 func _on_display_selected(index: int) -> void:
@@ -303,7 +338,7 @@ func _update_volume_label(value: float, value_label: Label) -> void:
 func _on_quit_pressed() -> void:
 	if _transition_active:
 		return
-	for button in [start_button, settings_button, credits_button, tutorial_button, quit_button]:
+	for button in [start_button, day_selection_button, settings_button, credits_button, tutorial_button, quit_button]:
 		button.disabled = true
 	GameEvents.game_exit_requested.emit()
 	GameEvents.fade_in_requested.emit()

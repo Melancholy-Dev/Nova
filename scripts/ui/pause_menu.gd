@@ -42,7 +42,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if not _game_active or _ending or _transition_active:
 		return
-	if _diary_open and SaveManager.get_current_day() == SaveManager.LAST_DAY:
+	if _diary_open and SaveManager.get_play_day() == SaveManager.LAST_DAY:
 		return
 	if not get_tree().paused and _active_dialogues > 0:
 		return

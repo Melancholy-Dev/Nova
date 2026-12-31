@@ -1,7 +1,7 @@
 ~ start
 if state_manager.is_final_day() and not state_manager.is_evening:
-	Oggi ho tutto il tempo necessario, appena finisco di fare quello che sto facendo dovrei dargli da bere.
-elif state_manager.current_day >= 4:
+	Oggi ho tutto il tempo necessario, appena ho tempo dovrei dargli da bere.
+elif state_manager.play_day >= 4:
 	Si sta seccando...
 else:
 	Una pianta d'appartamento.

@@ -8,7 +8,7 @@ elif state_manager.is_evening:
 		=> END
 	Dovrei cenare prima di andare a dormire...
 	Mangio qualcosa?
-	- Si, ceno
+	- Sì, ceno
 		do eat()
 	- Lo farò dopo
 		=> END
@@ -19,7 +19,7 @@ else:
 		=> END
 	Dovrei fare colazione prima di uscire...
 	Mangio qualcosa?
-	- Si faccio colazione
+	- Sì, faccio colazione
 		do eat()
 	- Lo farò dopo
 		=> END

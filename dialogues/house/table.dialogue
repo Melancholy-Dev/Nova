@@ -1,7 +1,7 @@
 ~ start
 if state_manager.is_final_day() and not state_manager.is_evening:
 	Scrivo sul diario?
-	- Si, scrivo
+	- Sì, scrivo
 		do open_diary()
 	- Non ancora
 		=> END
@@ -9,21 +9,22 @@ elif state_manager.is_evening:
 	if state_manager.has_read_diary:
 		Ho già scritto sul diario.
 		Rileggo la pagina di oggi?
-		- Si, lo riguardo
+		- Sì, lo riguardo
 			do open_diary()
 		- Sono apposto
 			=> END
-	elif state_manager.current_day == 6:
+	elif state_manager.play_day == 6:
 		Il mio diario...
+		...
 		Scrivo quello che è successo oggi?
-		- Si, scrivo
+		- Sì, scrivo
 			do open_diary()
 		- Non ora
 		=> END
 	else:
 		Il mio diario... La mia unica fonte di sfogo e compagnia.
 		Scrivo quello che è successo oggi?
-		- Si, scrivo
+		- Sì, scrivo
 			do open_diary()
 		- Non ora
 		=> END

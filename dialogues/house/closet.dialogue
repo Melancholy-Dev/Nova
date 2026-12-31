@@ -6,22 +6,22 @@ elif state_manager.is_evening:
 	if state_manager.has_changed_clothes:
 		Vorrei mettermi comoda, almeno per la notte...
 		Mi cambio?
-		- Si
+		- Sì
 			do change_clothes()
 		- Lo farò dopo
 			=> END
 	else:
-		Mi sono già cambiata. Non ha senso rimettersi i vestiti per uscire, e poi adesso sono molto più comoda.
+		Mi sono già cambiata. Non ha senso rimettersi i vestiti per uscire, e poi adesso mi sento molto più comoda.
 		=> END
 else:
 	if is_player_changed():
 		...
 		Per quanto io voglia rimanere in casa, non posso.
-		Mi sono appena cambiata, non ha senso cambiarsi un'altra volta.
+		Mi sono appena cambiata, non ha senso farlo un'altra volta.
 		=> END
 	Qua ci sono i vestiti che devo prendere per uscire.
 	Mi cambio?
-	- Si
+	- Sì
 		do change_clothes()
 	- Lo farò dopo
 		=> END

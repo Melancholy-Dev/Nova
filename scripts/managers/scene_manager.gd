@@ -23,10 +23,12 @@ func _start_menu() -> void:
 	GameEvents.menu_entered.emit(AudioManager.FADE_SECONDS)
 	GameEvents.fade_out_requested.emit()
 
-func _on_start_requested() -> void:
+func _on_start_requested(day: int) -> void:
 	if _scene_transition_pending or _transition_active:
 		return
-	GameEvents.play_started.emit()
+	if day != 0 and (not SaveManager.day_selection_unlocked or day < 1 or day > SaveManager.LAST_DAY):
+		return
+	GameEvents.play_started.emit(day)
 	change_scene(HOME_SCENE_PATH)
 
 func _play_ending() -> void:

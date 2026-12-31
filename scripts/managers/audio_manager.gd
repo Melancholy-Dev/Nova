@@ -144,7 +144,7 @@ func _on_menu_transition_started() -> void:
 
 func _on_scene_exiting(path: String, keep_music: bool) -> void:
 	if not keep_music:
-		fade_out_music(music_track(path, SaveManager.get_current_day()))
+		fade_out_music(music_track(path, SaveManager.get_play_day()))
 	stop_ambience()
 
 func _on_scene_entered(path: String, keep_music: bool) -> void:
@@ -153,7 +153,7 @@ func _on_scene_entered(path: String, keep_music: bool) -> void:
 	play_scene_ambience(path)
 
 func _on_conversation_requested() -> void:
-	fade_out_music(music_track(BUS_SCENE, SaveManager.get_current_day(), true))
+	fade_out_music(music_track(BUS_SCENE, SaveManager.get_play_day(), true))
 	stop_ambience()
 
 func _on_conversation_staged(_position: Vector3) -> void:
@@ -244,7 +244,7 @@ func play_diary_music() -> void:
 	_play_music(DIARY_TRACK)
 
 func play_scene_music(scene_path: String, conversation := false) -> void:
-	var track := music_track(scene_path, SaveManager.get_current_day(), conversation)
+	var track := music_track(scene_path, SaveManager.get_play_day(), conversation)
 	if not track.is_empty():
 		_play_music(track)
 
@@ -259,7 +259,7 @@ func _play_music(track: String, duration := FADE_SECONDS) -> void:
 
 func play_scene_ambience(scene_path: String) -> void:
 	var rain: AudioStream = null
-	if SaveManager.get_current_day() == SaveManager.LAST_DAY:
+	if SaveManager.get_play_day() == SaveManager.LAST_DAY:
 		_set_layer(&"rain", null, AMBIENT_BUS, AMBIENCE_VOLUME_DB)
 		return
 	if scene_path in [HOME_SCENE, BUS_SCENE]:
