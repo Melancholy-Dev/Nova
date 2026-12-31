@@ -5,7 +5,7 @@ elif state_manager.is_evening:
 	È sera...
 	Fuori ormai è buio, ma riesco ancora a vedere la pioggia.
 	if state_manager.play_day == 6:
-		Domani smettererà di piovere, eh?
+		Domani smetterà di piovere, eh?
 elif state_manager.play_day > 3:
 	La pioggia sembra non voler cessare...
 elif state_manager.play_day > 1:

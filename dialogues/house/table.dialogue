@@ -11,7 +11,7 @@ elif state_manager.is_evening:
 		Rileggo la pagina di oggi?
 		- Sì, lo riguardo
 			do open_diary()
-		- Sono apposto
+		- Sono a posto
 			=> END
 	elif state_manager.play_day == 6:
 		Il mio diario...
@@ -22,7 +22,7 @@ elif state_manager.is_evening:
 		- Non ora
 		=> END
 	else:
-		Il mio diario... La mia unica fonte di sfogo e compagnia.
+		Il mio diario... la mia unica fonte di sfogo e compagnia.
 		Scrivo quello che è successo oggi?
 		- Sì, scrivo
 			do open_diary()

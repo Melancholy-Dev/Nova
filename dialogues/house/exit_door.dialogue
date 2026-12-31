@@ -3,14 +3,14 @@ if state_manager.is_final_day() and not state_manager.is_evening:
 	Oggi non devo uscire, posso restare a casa.
 	=> END
 elif state_manager.is_evening:
-	Sono appena tornata a casa... Non ho ne motivo ne le forze necessarie per uscire di nuovo.
+	Sono appena tornata a casa... non ho né motivo né le forze necessarie per uscire di nuovo.
 	Prima di dormire dovrei cenare, cambiarmi e scrivere sul diario.
 	=> END
 elif state_manager.play_day == 6:
 	...
 	Oggi è l'ultimo giorno, finalmente.
 	Alla fine, quelle persone sul bus sono riuscite a rendere questi giorni un po' più leggeri.
-	Leggeri eh...? Forse solo perchè hanno avuto ancora meno fortuna di me.
+	Leggeri eh...? Forse solo perché hanno avuto ancora meno fortuna di me.
 	...
 	Probabilmente non è quello, ho la sensazione di essere stata un po' meno sola, tutto qua.
 	Mi chiedo se anche oggi incontrerò qualcuno.
