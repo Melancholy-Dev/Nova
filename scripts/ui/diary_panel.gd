@@ -53,6 +53,8 @@ const DIARY_TEXTS: Dictionary = {
 @export var text1: Label
 @export var text2: Label
 @onready var _state_manager: StateManager = get_tree().get_first_node_in_group("state_manager")
+@onready var _page_bottom_offset := text1.offset_bottom
+@onready var _line_spacing := text1.get_theme_constant("line_spacing")
 
 # Variables
 @export_group("Animation")
@@ -241,7 +243,7 @@ func _turn_read_spread() -> void:
 
 func _show_read_spread() -> void:
 	_typing_label = null
-	text1.text = str(_entries[_next_entry_index])
+	_set_entry_text(text1, str(_entries[_next_entry_index]))
 	text1.visible_characters = -1
 	text1.modulate = Color.WHITE
 	_next_entry_index += 1
@@ -249,11 +251,22 @@ func _show_read_spread() -> void:
 	text2.visible_characters = -1
 	text2.modulate = Color.WHITE
 	if _next_entry_index < _entries.size():
-		text2.text = str(_entries[_next_entry_index])
+		_set_entry_text(text2, str(_entries[_next_entry_index]))
 		_next_entry_index += 1
 
-func _show_entry(label: Label, entry: String) -> void:
+func _set_entry_text(label: Label, entry: String) -> void:
+	label.add_theme_constant_override("line_spacing", _line_spacing)
+	label.visible_characters = -1
 	label.text = entry
+	var page := label.get_parent() as Control
+	var available_height := page.size.y + _page_bottom_offset - label.offset_top
+	var extra := label.get_minimum_size().y - available_height
+	if extra > 0 and label.get_line_count() > 1:
+		label.add_theme_constant_override("line_spacing", _line_spacing - ceili(extra / (label.get_line_count() - 1)))
+	label.offset_bottom = _page_bottom_offset
+
+func _show_entry(label: Label, entry: String) -> void:
+	_set_entry_text(label, entry)
 	label.visible_characters = 0
 	label.modulate = Color.WHITE
 	_typing_label = label
