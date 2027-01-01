@@ -40,6 +40,7 @@ var _panel_return_button: Button
 # Variables
 @export var settings_only_mode := false
 const DEFAULT_TEXT_SPEED := 25.0
+const WEEKDAYS := ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"]
 var _main_menu_focus_modes: Dictionary = {}
 var _transition_active := false
 var _silent_focus := false
@@ -59,7 +60,7 @@ func _ready() -> void:
 		for day in range(1, SaveManager.LAST_DAY + 1):
 			var button := Button.new()
 			button.custom_minimum_size = Vector2(220, 76)
-			button.text = "Giorno %d" % day
+			button.text = WEEKDAYS[day - 1]
 			button.pressed.connect(_on_day_pressed.bind(day))
 			day_buttons.add_child(button)
 		_connect_ui_audio(day_selection)
